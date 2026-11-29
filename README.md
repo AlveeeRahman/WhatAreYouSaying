@@ -37,6 +37,8 @@ Moonshine [[4]](#ref-4). The reproducibility steps follow two works on re-execut
 [[5]](#ref-5) [[6]](#ref-6) and are summarised under [Reproducibility](#reproducibility). The code
 is MIT licensed, and changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
+The full documentation is at [buildforpeople.dev/docs/whatareyousaying](https://buildforpeople.dev/docs/whatareyousaying/), and [a plain-English guide to the method](https://buildforpeople.dev/articles/whatareyousaying-explainable-speech-recognition) is on BuildForPeople.
+
 **Contributions are welcome.** Open items are a CI workflow, a live vLLM or llama.cpp run, a larger
 model, other languages and new tools. They are listed in [docs/help-wanted.md](docs/help-wanted.md),
 and [CONTRIBUTING.md](CONTRIBUTING.md) covers setup and tests.
