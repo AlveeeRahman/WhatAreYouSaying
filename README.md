@@ -23,9 +23,9 @@
   <br><sub>The 376 patches of one clip in the order the code erases them: left to right along the lowest band, then the next band up. Each patch is erased from the original audio and scored on its own. The surprisal of the word "Ron" rises for a few patches near 2.0 s and barely changes for the others.</sub>
 </p>
 
-WhatAreYouSaying (WAYS) is an attribution tool for speech-to-text models. For every token a model
-wrote, it reports which 100 ms of audio in which frequency band the token depended on, and whether
-that audio was clean or degraded. It runs on local Whisper and Moonshine weights and on any
+A speech-to-text model gets a word wrong and gives you no way to see why. WhatAreYouSaying (WAYS)
+is explainable speech recognition: for every token a model wrote, it reports which 100 ms of audio
+in which frequency band the token depended on, and whether that audio was clean or degraded. It runs on local Whisper and Moonshine weights and on any
 OpenAI-compatible speech server such as vLLM or llama.cpp. It needs no training and no labels. The
 cost is one forward pass per erased patch.
 
@@ -998,3 +998,7 @@ keeps its licence. Whisper weights are Apache-2.0, Moonshine weights MIT, transf
 The VoxCeleb audio and transcripts used in `experiments/` are not part of this repository. Only
 clip ids, per-clip and per-token numbers, and figures are. LibriSpeech and VoiceBank-DEMAND are
 CC BY 4.0.
+
+More about what it does and why: [WhatAreYouSaying](https://buildforpeople.dev/p/ways) on BuildForPeople.
+
+Made by [Mr Pirate](https://buildforpeople.dev).
