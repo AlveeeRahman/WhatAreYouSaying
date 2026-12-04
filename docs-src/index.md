@@ -2,6 +2,8 @@
 
 WhatAreYouSaying (WAYS) is an attribution tool for speech-to-text models. For every token a model wrote, it reports which 100 ms of audio in which frequency band the token depended on, and whether that audio was clean or degraded. It runs on local Whisper and Moonshine weights and on any OpenAI-compatible speech server such as vLLM or llama.cpp. It needs no training and no labels, and the cost is one forward pass per erased patch.
 
+The tool's main page is [WhatAreYouSaying](https://buildforpeople.dev/p/ways) on BuildForPeople.
+
 ```{image} https://raw.githubusercontent.com/AlveeeRahman/WhatAreYouSaying/main/docs/images/erase_sweep.gif
 :alt: One patch at a time is erased from a clip's spectrogram, and the bars show how much less sure whisper-base became of every word
 ```
