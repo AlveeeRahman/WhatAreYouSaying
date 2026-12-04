@@ -1,3 +1,5 @@
+**[WhatAreYouSaying on BuildForPeople](https://buildforpeople.dev/p/ways)** is the main page for this project: what it does, who it is for and how to get it.
+
 <p align="center">
   <img src="docs/images/ways_icon.png" width="180" alt="WhatAreYouSaying: a large ear with a hand cupped behind it and three sound arcs coming in">
 </p>
