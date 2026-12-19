@@ -86,19 +86,28 @@ and [CONTRIBUTING.md](CONTRIBUTING.md) covers setup and tests.
 **Contents:** [Install and use](#install-and-use) · [How it works](#how-it-works) · [What I verified](#what-i-verified) · [100 VoxCeleb clips](#100-voxceleb-clips-three-models) · [Detector backbones](#does-the-detectors-backbone-matter) · [Controlled damage](#controlled-damage-on-librispeech) · [Noise on and off](#real-noise-that-comes-and-goes-voicebank-demand) · [Latent space](#noise-in-the-latent-space) · [The ambiguous clip in depth](docs/ambiguous-clip.md) · [The tool framework](#the-tool-framework-sound-token-aud-cam-and-cross-check) · [The figure](#the-figure-plug-and-play) · [Backends](#backends-local-weights-vllm-llamacpp) · [Reproducibility](#reproducibility) · [Limitations](#limitations-and-future-work) · [Status](#status) · [References](#references) · [Layout](#repository-layout) · [Credits and licence](#credits-and-licence)
 
 <details>
-<summary><b>Stats for nerds</b> (the grid, the scores, the data, the cost)</summary>
+<summary><b>Stats for nerds</b> (the grid, the cost, the data)</summary>
 
-| | |
+| setting | value |
 |---|---|
-| erasure grid | 100 ms x 8 mel-spaced bands (0, 372, 745, 1128, 1657, 2433, 3571, 5244, 8000 Hz), on Whisper's STFT (25 ms Hann window, 10 ms hop) |
-| erased patch, measured in Whisper's log-mel input | down 33 to 36 dB on average over three real clips, worst patch 17 dB, which leaves it below each recording's own 10th-percentile background level |
-| scores per token and patch | surprisal change in nats, Li et al.'s relative change, argmax flip; black-box servers get a 0/1 word-change map |
-| cost | one teacher-forced forward pass per patch, batched 64 at a time; per clip 4.3 s for moonshine-base, 5.5 s for whisper-tiny and 9.8 s for whisper-base on an RTX 4000 Ada (20 GB) |
-| VoxCeleb sample | 100 clips, simple random sample with seed 8001 from a fixed 1 500-clip test slice (sha256 `dfb0451d…`), 862 s of interview audio with human transcripts |
-| controlled set | 60 LibriSpeech test-clean utterances, one 2 s degradation each from AADD's synthesiser, clean and degraded twins, three models |
-| on-and-off set | 100 VoiceBank-DEMAND sentences (CC BY 4.0), real noise at 2.5 to 17.5 dB switched on and off in 4 to 7 segments per sentence, clean and noisy-throughout twins, three models, 30 min cap per model |
-| detectors | AADD v3.1 (whisper-small backbone, 88.6 M parameters); AADD's head on whisper-base and on moonshine-base encoders (21 M each, AADD recipe on LibriSpeech dev-clean); plus AADD v3-lite (CRNN, 1.3 M) and v2 (EfficientNet-B0, 4.0 M) |
-| tests | 49 CPU checks of the operator, the formulas, the figures (overlaps, page edges, repeatability, editable text), the latent view and the tool framework; 3 GPU checks (2 end to end over HTTP against a mock OpenAI-compatible server, 1 of the two attention kernels) |
+| patch length | 100 ms |
+| frequency bands | 8, mel-spaced, 0 to 8 kHz |
+| STFT window | 25 ms Hann, as in Whisper |
+| STFT hop | 10 ms |
+| patches per VoxCeleb clip, mean | 695 |
+| erased clips scored per batch | 64 |
+
+| model | seconds per clip on an RTX 4000 Ada |
+|---|---|
+| moonshine-base | 4.3 |
+| whisper-tiny | 5.5 |
+| whisper-base | 9.8 |
+
+| dataset | clips | degradation |
+|---|---|---|
+| VoxCeleb test slice | 100 | whatever AADD flags |
+| LibriSpeech test-clean | 60 | one known 2 s degradation per clip |
+| VoiceBank-DEMAND | 100 | real noise switched on and off |
 
 </details>
 
@@ -259,10 +268,13 @@ floating-point operations. Moonshine already used the fused kernel.
 I rescored the 100 test-slice clips with the fused kernel and compared them with the saved maps,
 which were made with the step-by-step one (`experiments/check_fast_attention.py`):
 
-| model | transcripts unchanged | top patch unchanged | largest change of any score | flips that differ | largest change of a clip's noise-focus ratio | seconds per clip, before and after |
+| model | transcripts unchanged | top patches unchanged | largest score change (nats) | flips that differ | seconds per clip, step-by-step | seconds per clip, fused |
 |---|---|---|---|---|---|---|
-| whisper-tiny | 100 of 100 | 4 034 of 4 034 tokens | 0.0002 nats | 5 of 4 259 824 | 0.0001 | 7.4 and 5.5 (1.36x) |
-| whisper-base | 100 of 100 | 3 267 of 3 267 tokens | 0.0001 nats | 1 of 3 149 872 | 0.0001 | 14.2 and 9.8 (1.45x) |
+| whisper-tiny | 100 of 100 | 4 034 of 4 034 | 0.0002 | 5 of 4 259 824 | 7.4 | 5.5 |
+| whisper-base | 100 of 100 | 3 267 of 3 267 | 0.0001 | 1 of 3 149 872 | 14.2 | 9.8 |
+
+The fused kernel is 1.36 times faster for whisper-tiny and 1.45 times for whisper-base, and no
+clip's noise-focus ratio moves by more than 0.0001.
 
 The six flips that differ are tokens whose two best candidates were tied to within rounding.
 `load_backend("hf-whisper", ..., fast_attention=False)` restores the old path. Three faster options
@@ -280,22 +292,23 @@ the smoke runs measured on the hardware listed under [Reproducibility](#reproduc
 <details>
 <summary><b>Stats for nerds</b> (every check and its result)</summary>
 
-| check | how | result |
-|---|---|---|
-| ISTFT inverts STFT | random signal through both | max error 1e-5 |
-| bands are disjoint and cover 0 to 8 kHz | bin ranges | 9 edges, 201 bins, no gaps |
-| erasing a 550 Hz tone from band 1 | energy in the patch before and after | 19 dB down; the band-0 neighbour and the waveform outside the patch unchanged |
-| erasing white noise in every band | same | 12.5 to 19.6 dB down |
-| the erased patch in the model's input | Whisper log-mel, 200 random patches on each of 3 real clips | 33 to 36 dB down on average, 17 dB worst, below the clip's own background |
-| the synthetic backend recovers the planted patch | a fake model whose surprisal rises by exactly 2 nats when its patch is erased | top patch found for both tokens; Δ within 0.1 of 2.0; r = Δ / S₀ exact; exactly one flip; other patches move less than 0.3 |
-| mass normalisation and band shares sum to 1 | `token_mass`, `token_summary` | exact |
-| NFR = 1 for uniform mass, 2 when all mass is on the flagged half | synthetic flags | exact |
-| WER counts and normalisation | known sentences | S, D, I, N as expected; punctuation and case ignored |
-| teacher-forced surprisal equals the generation scores | whisper-base and moonshine-base on the example clip | max difference 6.5e-6 (Moonshine); Whisper identical by construction |
-| scoring twice gives the same number | same clip twice | difference 0.0 |
-| black-box word-change map agrees with the white-box flips | mock OpenAI-compatible server backed by whisper-tiny, both routes | every changed word sits at or after a flipped token, 2 tests pass |
-| AADD through the Python API equals the CLI scan | first sample clip, v3.1 | max difference 5e-5, flag agreement 100 % |
-| the figures | synthetic arrays, long titles, 40-word transcripts, known windows | zero overlapping texts, nothing off the page, same bytes twice, every string editable |
+| check | result |
+|---|---|
+| ISTFT inverts STFT on a random signal | max error 1e-5 |
+| the 8 bands cover 0 to 8 kHz | 201 bins, no gaps |
+| a 550 Hz tone erased from band 1 | 19 dB down |
+| white noise erased in every band | 12.5 to 19.6 dB down |
+| an erased patch in Whisper's log-mel, 200 patches on each of 3 clips | 33 to 36 dB down on average |
+| the worst of those patches | 17 dB down |
+| a fake model whose surprisal rises 2 nats when one patch is erased | that patch found for both tokens |
+| evidence and band shares sum to 1 | exact |
+| NFR with evidence spread evenly | exactly 1 |
+| NFR with all evidence on the flagged half | exactly 2 |
+| teacher-forced surprisal against the generation scores | max difference 6.5e-6 |
+| the same clip scored twice | difference 0.0 |
+| black-box word-change map against white-box flips | every changed word at or after a flipped token |
+| AADD through the Python API against the CLI scan | max difference 5e-5 |
+| the figures, with long titles and 40-word transcripts | no overlapping text, same bytes twice |
 
 </details>
 
@@ -336,19 +349,15 @@ over clips.
   whisper-tiny.
 
 <details>
-<summary><b>Stats for nerds</b> (the tables, the paired differences, the band shares, two more clips)</summary>
+<summary><b>Stats for nerds</b> (per model, the band shares, two more clips)</summary>
 
-| model | tokens | WER (mean over clips) | corpus WER | top-patch share | tokens with any flip | noise-focus ratio (v3) | focus, informative clips |
-|---|---|---|---|---|---|---|---|
-| whisper-tiny | 4034 | 0.35 [0.22, 0.55] | 0.383 | 0.30 [0.29, 0.32] | 0.45 [0.41, 0.48] | 0.97 [0.92, 1.03] | 0.93 [0.83, 1.03] (n=22) |
-| whisper-base | 3267 | 0.20 [0.17, 0.22] | 0.182 | 0.26 [0.25, 0.27] | 0.33 [0.30, 0.36] | 1.01 [0.95, 1.10] | 1.04 [0.92, 1.18] (n=22) |
-| moonshine-base | 4055 | 0.32 [0.16, 0.57] | 0.256 | 0.31 [0.29, 0.33] | 0.29 [0.26, 0.32] | 1.02 [0.96, 1.09] | 1.04 [0.93, 1.15] (n=22) |
+| model | tokens | corpus WER | top-patch share | tokens with a flip | NFR, informative clips |
+|---|---|---|---|---|---|
+| whisper-tiny | 4034 | 0.383 | 0.30 | 0.45 | 0.93 |
+| whisper-base | 3267 | 0.182 | 0.26 | 0.33 | 1.04 |
+| moonshine-base | 4055 | 0.256 | 0.31 | 0.29 | 1.04 |
 
-| paired difference | WER | noise-focus ratio (22 informative clips) | top-patch share |
-|---|---|---|---|
-| whisper-base - moonshine-base | -0.124 [-0.380, +0.035] | +0.004 [-0.088, +0.097] | -0.050 [-0.069, -0.032] |
-| whisper-tiny - whisper-base | +0.151 [+0.023, +0.355] | -0.111 [-0.209, -0.026] | +0.043 [+0.029, +0.058] |
-| whisper-tiny - moonshine-base | +0.027 [-0.266, +0.305] | -0.107 [-0.217, -0.024] | -0.007 [-0.031, +0.017] |
+Share of each token's evidence by frequency band:
 
 | model | 0.0-0.4 kHz | 0.4-0.7 kHz | 0.7-1.1 kHz | 1.1-1.7 kHz | 1.7-2.4 kHz | 2.4-3.6 kHz | 3.6-5.2 kHz | 5.2-8.0 kHz |
 |---|---|---|---|---|---|---|---|---|
@@ -356,10 +365,8 @@ over clips.
 | whisper-base | 0.14 | 0.25 | 0.08 | 0.13 | 0.14 | 0.11 | 0.07 | 0.09 |
 | moonshine-base | 0.19 | 0.26 | 0.06 | 0.11 | 0.15 | 0.10 | 0.05 | 0.09 |
 
-The per-clip WER means of moonshine and whisper-tiny have wide intervals because each has one clip
-where the model looped and produced far more words than the reference. Per clip: 7 s for
-whisper-tiny, 14 s for whisper-base and 4 s for moonshine-base when these runs were made, on the GPU in
-[Reproducibility](#reproducibility). A clip AADD rates clean is
+The 95 % intervals, the per-clip WER and the paired differences between models are in
+`experiments/results/comparison.md`. A clip AADD rates clean is
 `figures/vox_clean__id10271_gO805KoL2RM_00006.png` (whisper-base and moonshine-base agree on 25 of
 26 words). A clip it flags end to end is `figures/vox_degraded__id10295_K1gPy1UKmBE_00007.png` (all
 three models get it with one error, and the boxes still sit on the voiced harmonics).
@@ -401,23 +408,28 @@ noise-focus ratio is computed against change.
 <details>
 <summary><b>Stats for nerds</b> (the detectors, and the ratio under each of five)</summary>
 
-| detector | parameters | weights | flags inside the damaged 2 s | flags outside | right class inside |
-|---|---|---|---|---|---|
-| whisper-small detector (AADD v3.1) | 88.6 M | AADD v3.1 release | 0.92 | 0.12 | 0.91 |
-| whisper-base detector | 21.0 M | AADD recipe on LibriSpeech dev-clean | 0.835 | 0.175 | 0.77 |
-| moonshine-base detector | 21.0 M | AADD recipe on LibriSpeech dev-clean | 0.74 | 0.20 | 0.58 |
+How often each detector flags the 60 controlled clips:
 
-| detector | whisper-tiny | whisper-base | moonshine-base | paired whisper-base − moonshine-base |
+| detector | parameters | flagged inside the damaged 2 s | flagged outside | right class inside |
 |---|---|---|---|---|
-| whisper-small detector (AADD v3.1) | 0.93 [0.83, 1.03] (n=22) | 1.04 [0.92, 1.18] (n=22) | 1.04 [0.93, 1.15] (n=22) | +0.004 [-0.088, +0.097] |
-| whisper-base detector | 1.01 [0.96, 1.07] (n=65) | 1.03 [0.99, 1.07] (n=65) | 1.02 [0.97, 1.07] (n=65) | +0.007 [-0.023, +0.036] |
-| moonshine-base detector | 0.84 [0.78, 0.91] (n=67) | 0.90 [0.84, 0.96] (n=67) | 0.86 [0.79, 0.92] (n=67) | +0.043 [+0.002, +0.086] |
-| AADD v3-lite (CRNN, 1.3 M) | 1.04 [0.94, 1.16] (n=17) | 1.00 [0.90, 1.14] (n=17) | 1.00 [0.88, 1.15] (n=17) | +0.000 [-0.050, +0.060] |
-| AADD v2 (EfficientNet-B0, 4.0 M, 1 s) | 0.94 [0.85, 1.03] (n=46) | 0.94 [0.85, 1.03] (n=46) | 0.93 [0.84, 1.02] (n=46) | +0.009 [-0.059, +0.076] |
+| AADD v3.1 (whisper-small) | 88.6 M | 0.92 | 0.12 | 0.91 |
+| whisper-base detector | 21.0 M | 0.835 | 0.175 | 0.77 |
+| moonshine-base detector | 21.0 M | 0.74 | 0.20 | 0.58 |
 
-Both extra detectors were trained with AADD's event sampler, coloured noise and a crowd of other
-speakers for noise, synthetic room responses for reverb, 4 000 steps of 12 windows each, never on
-test-clean (which the controlled set uses).
+Mean noise-focus ratio on the VoxCeleb clips that each detector leaves informative:
+
+| detector | informative clips | whisper-tiny | whisper-base | moonshine-base |
+|---|---|---|---|---|
+| AADD v3.1 (whisper-small) | 22 | 0.93 | 1.04 | 1.04 |
+| whisper-base detector | 65 | 1.01 | 1.03 | 1.02 |
+| moonshine-base detector | 67 | 0.84 | 0.90 | 0.86 |
+| AADD v3-lite (CRNN) | 17 | 1.04 | 1.00 | 1.00 |
+| AADD v2 (EfficientNet-B0) | 46 | 0.94 | 0.94 | 0.93 |
+
+The intervals are in `experiments/results/detector_backbones.md`. Both extra detectors were trained
+with AADD's event sampler, coloured noise and a crowd of other speakers for noise, synthetic room
+responses for reverb, 4 000 steps of 12 windows each, never on test-clean (which the controlled set
+uses).
 
 </details>
 
@@ -453,24 +465,58 @@ half their evidence from the window when the audio was clean.
 <details>
 <summary><b>Stats for nerds</b> (per model and per kind of damage)</summary>
 
-| model | WER clean | WER degraded | paired rise | tokens kept | in-window tokens: mass in window, clean -> degraded | paired change | surprisal rise in / out |
-|---|---|---|---|---|---|---|---|
-| whisper-tiny | 0.08 [0.06, 0.11] | 0.15 [0.11, 0.20] | +0.066 [+0.029, +0.109] | 0.88 [0.84, 0.92] | 0.76 [0.74, 0.78] -> 0.83 [0.81, 0.85] | +0.066 [+0.045, +0.087] | 0.13 [0.08, 0.18] / 0.03 [0.02, 0.05] |
-| whisper-base | 0.06 [0.04, 0.08] | 0.09 [0.06, 0.11] | +0.029 [+0.014, +0.046] | 0.93 [0.91, 0.95] | 0.73 [0.72, 0.75] -> 0.82 [0.80, 0.84] | +0.088 [+0.067, +0.110] | 0.10 [0.06, 0.14] / 0.02 [0.01, 0.03] |
-| moonshine-base | 0.05 [0.03, 0.07] | 0.09 [0.06, 0.12] | +0.037 [+0.016, +0.061] | 0.94 [0.92, 0.97] | 0.76 [0.74, 0.78] -> 0.84 [0.81, 0.86] | +0.072 [+0.047, +0.099] | 0.09 [0.05, 0.13] / 0.01 [-0.00, 0.02] |
+Per model, over all 60 clips. The two share columns are for in-window tokens: the share of their
+evidence inside the damaged 2 s.
 
-| degradation | AADD flags inside | outside | right class inside | whisper-tiny: WER clean -> deg, mass in window clean -> deg | whisper-base: WER clean -> deg, mass in window clean -> deg | moonshine-base: WER clean -> deg, mass in window clean -> deg |
-|---|---|---|---|---|---|---|
-| noise | 1.00 | 0.03 | 1.00 | 0.09 -> 0.24, 0.73 -> 0.90 | 0.08 -> 0.16, 0.72 -> 0.89 | 0.07 -> 0.19, 0.73 -> 0.92 |
-| reverb | 1.00 | 0.20 | 1.00 | 0.15 -> 0.37, 0.76 -> 0.84 | 0.07 -> 0.14, 0.75 -> 0.90 | 0.06 -> 0.16, 0.76 -> 0.88 |
-| clipping | 0.90 | 0.15 | 0.89 | 0.06 -> 0.08, 0.75 -> 0.82 | 0.05 -> 0.07, 0.73 -> 0.81 | 0.07 -> 0.06, 0.77 -> 0.84 |
-| lowpass | 1.00 | 0.05 | 1.00 | 0.04 -> 0.07, 0.77 -> 0.84 | 0.04 -> 0.03, 0.73 -> 0.83 | 0.02 -> 0.04, 0.76 -> 0.84 |
-| hum | 0.92 | 0.23 | 0.91 | 0.11 -> 0.08, 0.79 -> 0.79 | 0.07 -> 0.07, 0.75 -> 0.75 | 0.05 -> 0.05, 0.77 -> 0.76 |
-| clicks | 0.70 | 0.10 | 0.68 | 0.06 -> 0.07, 0.77 -> 0.77 | 0.04 -> 0.04, 0.71 -> 0.75 | 0.04 -> 0.04, 0.79 -> 0.79 |
+| model | WER clean | WER degraded | tokens unchanged | share in window, clean | share in window, degraded |
+|---|---|---|---|---|---|
+| whisper-tiny | 0.08 | 0.15 | 0.88 | 0.76 | 0.83 |
+| whisper-base | 0.06 | 0.09 | 0.93 | 0.73 | 0.82 |
+| moonshine-base | 0.05 | 0.09 | 0.94 | 0.76 | 0.84 |
 
-"Mass in window" is the share of the in-window tokens' evidence that lies inside the damaged 2 s,
-averaged over the clips of each class. Reverberation uses synthetic room impulse responses with RT60 0.6 to 1.0 s, and 88 to 94 % of tokens
-survive the degradation unchanged. On clean LibriSpeech all three models sit at 0.05 to 0.08 WER.
+How much less sure each model gets of a token when the clip is degraded, in nats:
+
+| model | in-window tokens | out-of-window tokens |
+|---|---|---|
+| whisper-tiny | 0.13 | 0.03 |
+| whisper-base | 0.10 | 0.02 |
+| moonshine-base | 0.09 | 0.01 |
+
+How AADD flags each kind of damage, 10 clips each:
+
+| degradation | flagged inside the window | flagged outside | right class inside |
+|---|---|---|---|
+| noise | 1.00 | 0.03 | 1.00 |
+| reverb | 1.00 | 0.20 | 1.00 |
+| clipping | 0.90 | 0.15 | 0.89 |
+| lowpass | 1.00 | 0.05 | 1.00 |
+| hum | 0.92 | 0.23 | 0.91 |
+| clicks | 0.70 | 0.10 | 0.68 |
+
+Rise in word error rate, degraded minus clean:
+
+| degradation | whisper-tiny | whisper-base | moonshine-base |
+|---|---|---|---|
+| noise | +0.15 | +0.08 | +0.12 |
+| reverb | +0.22 | +0.08 | +0.09 |
+| clipping | +0.02 | +0.03 | -0.01 |
+| lowpass | +0.03 | -0.01 | +0.02 |
+| hum | -0.03 | 0.00 | 0.00 |
+| clicks | +0.01 | 0.00 | -0.01 |
+
+Rise in the share of in-window tokens' evidence inside the damaged 2 s, degraded minus clean:
+
+| degradation | whisper-tiny | whisper-base | moonshine-base |
+|---|---|---|---|
+| noise | +0.17 | +0.17 | +0.19 |
+| reverb | +0.08 | +0.15 | +0.11 |
+| clipping | +0.08 | +0.08 | +0.07 |
+| lowpass | +0.07 | +0.10 | +0.08 |
+| hum | 0.00 | 0.00 | -0.01 |
+| clicks | 0.00 | +0.03 | 0.00 |
+
+Reverberation uses synthetic room impulse responses with RT60 0.6 to 1.0 s. The intervals and the
+paired differences are in `experiments/results/controlled/summary.md`.
 
 </details>
 
@@ -553,19 +599,19 @@ held at the original clip's value, it changes by at most 0.002 at any layer
 <details>
 <summary><b>Stats for nerds</b> (whisper-base per layer on the controlled set)</summary>
 
-| layer | spill-over outside | shift inside | CAM focus on degraded | rho(CAM, loudness) |
+| layer | spill-over outside | shift inside | CAM focus on degraded | rank correlation of CAM with loudness |
 |---|---|---|---|---|
-| 0 | 0.00 [0.00, 0.01] | 0.35 [0.34, 0.35] | 0.98 [0.81, 1.17] | -0.05 [-0.11, 0.01] |
-| 1 | 0.04 [0.04, 0.05] | 0.49 [0.48, 0.50] | 0.89 [0.78, 1.00] | 0.00 [-0.06, 0.07] |
-| 2 | 0.06 [0.05, 0.06] | 0.51 [0.50, 0.52] | 0.82 [0.73, 0.90] | -0.03 [-0.09, 0.02] |
-| 3 | 0.09 [0.08, 0.09] | 0.66 [0.66, 0.67] | 0.85 [0.76, 0.95] | -0.12 [-0.18, -0.07] |
-| 4 | 0.13 [0.12, 0.14] | 1.42 [1.35, 1.49] | 0.99 [0.87, 1.13] | -0.02 [-0.07, 0.03] |
-| 5 | 0.15 [0.14, 0.16] | 1.29 [1.25, 1.34] | 0.85 [0.76, 0.94] | -0.03 [-0.09, 0.02] |
-| 6 | 0.20 [0.19, 0.22] | 1.01 [1.00, 1.02] | 1.08 [0.97, 1.19] | -0.02 [-0.07, 0.02] |
+| 0 | 0.00 | 0.35 | 0.98 | -0.05 |
+| 1 | 0.04 | 0.49 | 0.89 | 0.00 |
+| 2 | 0.06 | 0.51 | 0.82 | -0.03 |
+| 3 | 0.09 | 0.66 | 0.85 | -0.12 |
+| 4 | 0.13 | 1.42 | 0.99 | -0.02 |
+| 5 | 0.15 | 1.29 | 0.85 | -0.03 |
+| 6 | 0.20 | 1.01 | 1.08 | -0.02 |
 
-The one exception on CAM focus is Moonshine's layer 3 on the VoxCeleb clips (1.6, interval 0.9 to
-2.2), and no loudness correlation has an interval edge beyond 0.35. Tables for every model, on the
-VoxCeleb clips and the controlled set: `experiments/results/latent/<model>/summary.md`.
+The one exception on CAM focus is Moonshine's layer 3 on the VoxCeleb clips (1.6). No loudness
+correlation has an interval edge beyond 0.35. Tables for every model with intervals, on the VoxCeleb
+clips and the controlled set: `experiments/results/latent/<model>/summary.md`.
 
 </details>
 

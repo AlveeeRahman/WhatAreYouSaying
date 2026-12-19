@@ -86,18 +86,20 @@ has its top patch in the window, so the figure counts 2 of 6 right where that se
   alone does not show.
 
 <details>
-<summary><b>Stats for nerds</b> (the clean-to-degraded change per model)</summary>
+<summary><b>Stats for nerds</b> (the clean and the degraded recording per model)</summary>
 
-| model | WER clean -> degraded | words on the noisy stretch | right on it | right outside it | shared words | evidence in the noise, window words | evidence in the noise, outside words |
-|---|---|---|---|---|---|---|---|
-| whisper-tiny | 27% -> 45% | 4 -> 4 | 2 of 4 -> 1 of 4 | 6 of 7 -> 5 of 6 | 8 | 0.76 -> 0.89 | 0.21 -> 0.20 |
-| whisper-base | 45% -> 45% | 4 -> 6 | 2 of 4 -> 2 of 6 | 5 of 8 -> 4 of 5 | 6 | 0.72 -> 0.88 | 0.23 -> 0.26 |
-| moonshine-base | 36% -> 55% | 4 -> 3 | 1 of 4 -> 0 of 3 | 6 of 7 -> 5 of 7 | 7 | 0.71 -> 0.90 | 0.21 -> 0.36 |
+| model | recording | WER | words on the noisy stretch | right there | words outside it | right outside | evidence in the noise, words on the stretch | evidence in the noise, words outside |
+|---|---|---|---|---|---|---|---|---|
+| whisper-tiny | clean | 27 % | 4 | 2 | 7 | 6 | 0.76 | 0.21 |
+| whisper-tiny | degraded | 45 % | 4 | 1 | 6 | 5 | 0.89 | 0.20 |
+| whisper-base | clean | 45 % | 4 | 2 | 8 | 5 | 0.72 | 0.23 |
+| whisper-base | degraded | 45 % | 6 | 2 | 5 | 4 | 0.88 | 0.26 |
+| moonshine-base | clean | 36 % | 4 | 1 | 7 | 6 | 0.71 | 0.21 |
+| moonshine-base | degraded | 55 % | 3 | 0 | 7 | 5 | 0.90 | 0.36 |
 
-Words "on the noisy stretch" are those whose top patch lies inside 0.6 to 2.6 s on
-that recording. "told" moves in or out of the window between the two recordings, which is why the
-outside counts are not the same size. Evidence in the noise is the mean share of a word's erasure
-mass inside the window.
+Words "on the noisy stretch" are those whose top patch lies inside 0.6 to 2.6 s on that recording.
+"told" moves in or out of the window between the two recordings, which is why the outside counts
+differ. Evidence in the noise is the mean share of a word's erasure mass inside the window.
 
 </details>
 
@@ -198,121 +200,121 @@ print(table(res, only_degraded=True))
 <details>
 <summary><b>Stats for nerds</b> (the three placements, every token under both readings, the clean-recording control)</summary>
 
-Three ways of placing each token in time. The tokens are in spoken order, so rho(order) near 1 means the placement follows the speech. Width is the median effective width of a token's map at the top layer.
+Three ways of placing each token in time. The tokens are in spoken order, so a rank correlation near 1 between token order and placed time means the placement follows the speech. Width is the median width of a token's map at the top layer.
 
-| model | recording | method | rho(order) | median width (s) | tokens placed in the window |
+| model | recording | method | rank correlation with spoken order | median width (s) | tokens placed in the window |
 |---|---|---|---|---|---|
 | whisper-tiny | degraded | erasure | 0.99 | 0.10 | 38% |
-| whisper-tiny | degraded | grad x act | 0.86 | 0.87 | 46% |
-| whisper-tiny | degraded | Grad-CAM | -0.30 | 1.78 | 54% |
+| whisper-tiny | degraded | gradient map | 0.86 | 0.87 | 46% |
+| whisper-tiny | degraded | Grad-CAM (pooled over time) | -0.30 | 1.78 | 54% |
 | whisper-base | degraded | erasure | 0.85 | 0.10 | 50% |
-| whisper-base | degraded | grad x act | 0.89 | 0.73 | 50% |
-| whisper-base | degraded | Grad-CAM | -0.35 | 1.76 | 64% |
+| whisper-base | degraded | gradient map | 0.89 | 0.73 | 50% |
+| whisper-base | degraded | Grad-CAM (pooled over time) | -0.35 | 1.76 | 64% |
 | moonshine-base | degraded | erasure | 0.64 | 0.10 | 50% |
-| moonshine-base | degraded | grad x act | 0.94 | 1.22 | 50% |
-| moonshine-base | degraded | Grad-CAM | 0.46 | 2.58 | 25% |
+| moonshine-base | degraded | gradient map | 0.94 | 1.22 | 50% |
+| moonshine-base | degraded | Grad-CAM (pooled over time) | 0.46 | 2.58 | 25% |
 | whisper-tiny | clean | erasure | 0.98 | 0.10 | 47% |
-| whisper-tiny | clean | grad x act | 0.90 | 0.65 | 59% |
-| whisper-tiny | clean | Grad-CAM | -0.25 | 1.53 | 41% |
+| whisper-tiny | clean | gradient map | 0.90 | 0.65 | 59% |
+| whisper-tiny | clean | Grad-CAM (pooled over time) | -0.25 | 1.53 | 41% |
 | whisper-base | clean | erasure | 0.99 | 0.10 | 44% |
-| whisper-base | clean | grad x act | 0.93 | 0.67 | 50% |
-| whisper-base | clean | Grad-CAM | 0.16 | 1.21 | 62% |
+| whisper-base | clean | gradient map | 0.93 | 0.67 | 50% |
+| whisper-base | clean | Grad-CAM (pooled over time) | 0.16 | 1.21 | 62% |
 | moonshine-base | clean | erasure | 0.98 | 0.10 | 44% |
-| moonshine-base | clean | grad x act | 0.94 | 1.18 | 56% |
-| moonshine-base | clean | Grad-CAM | -0.03 | 2.43 | 44% |
+| moonshine-base | clean | gradient map | 0.94 | 1.18 | 56% |
+| moonshine-base | clean | Grad-CAM (pooled over time) | -0.03 | 2.43 | 44% |
 
-Every token under both readings on the degraded recording, from the cross-check tool. The erasure patch and band are the top patch of the token's map, the ones the figures draw.
+Every token under both readings on the degraded recording, from the cross-check tool. "Share on the noise" is the share of the token's erasure mass, or of its gradient map at the top layer, inside 0.6 to 2.6 s.
 
-**whisper-tiny: 'Money, clients quite told. Please put it down to warm.'**  
+whisper-tiny wrote 'Money, clients quite told. Please put it down to warm.'
 
-| k | token | erasure patch (s) | band | erasure share on degraded | gradient centre (s) | width (s) | gradient share, top layer | lowest share over layers | reading |
-|---|---|---|---|---|---|---|---|---|---|
-| 0 | Money | 0.75 | 4 | 0.92 | 1.53 | 0.76 | 0.44 | 0.17 | split |
-| 1 | , | 0.95 | 5 | 0.93 | 1.76 | 0.77 | 0.79 | 0.68 | degraded |
-| 2 | clients | 1.55 | 1 | 0.95 | 1.74 | 0.76 | 0.84 | 0.73 | degraded |
-| 3 | quite | 2.25 | 5 | 0.93 | 2.13 | 1.15 | 0.76 | 0.75 | diffuse |
-| 4 | told | 2.45 | 5 | 0.93 | 2.29 | 1.14 | 0.64 | 0.54 | diffuse |
-| 5 | . | 2.75 | 1 | 0.47 | 2.28 | 0.87 | 0.38 | 0.26 | clean |
-| 6 | Please | 3.45 | 5 | 0.09 | 3.25 | 0.31 | 0.08 | 0.03 | clean |
-| 7 | put | 3.75 | 4 | 0.36 | 3.37 | 0.55 | 0.13 | 0.13 | clean |
-| 8 | it | 3.95 | 4 | 0.25 | 2.79 | 0.95 | 0.27 | 0.17 | clean |
-| 9 | down | 3.95 | 4 | 0.03 | 3.51 | 0.90 | 0.10 | 0.10 | clean |
-| 10 | to | 4.35 | 1 | 0.13 | 3.30 | 1.01 | 0.18 | 0.12 | diffuse |
-| 11 | warm | 4.65 | 3 | 0.11 | 3.77 | 0.66 | 0.11 | 0.10 | clean |
-| 12 | . | 4.45 | 1 | 0.48 | 3.03 | 1.59 | 0.24 | 0.24 | diffuse |
+| token | erasure top patch (s) | erasure share on the noise | gradient centre (s) | gradient share on the noise | reading |
+|---|---|---|---|---|---|
+| Money | 0.75 | 0.92 | 1.53 | 0.44 | split |
+| , | 0.95 | 0.93 | 1.76 | 0.79 | degraded |
+| clients | 1.55 | 0.95 | 1.74 | 0.84 | degraded |
+| quite | 2.25 | 0.93 | 2.13 | 0.76 | diffuse |
+| told | 2.45 | 0.93 | 2.29 | 0.64 | diffuse |
+| . | 2.75 | 0.47 | 2.28 | 0.38 | clean |
+| Please | 3.45 | 0.09 | 3.25 | 0.08 | clean |
+| put | 3.75 | 0.36 | 3.37 | 0.13 | clean |
+| it | 3.95 | 0.25 | 2.79 | 0.27 | clean |
+| down | 3.95 | 0.03 | 3.51 | 0.10 | clean |
+| to | 4.35 | 0.13 | 3.30 | 0.18 | diffuse |
+| warm | 4.65 | 0.11 | 3.77 | 0.11 | clean |
+| . | 4.45 | 0.48 | 3.03 | 0.24 | diffuse |
 
-Tokens on the degraded audio: {'n_erase': 5, 'n_grad': 4, 'n_both': 4}
+Tokens on the noise: 5 by erasure (top patch inside the window), 4 by the gradient map (at least half of it inside), 4 by both.
 
-**whisper-base: 'Money, fire and sprite told. Please put it down to warm.'**  
+whisper-base wrote 'Money, fire and sprite told. Please put it down to warm.'
 
-| k | token | erasure patch (s) | band | erasure share on degraded | gradient centre (s) | width (s) | gradient share, top layer | lowest share over layers | reading |
-|---|---|---|---|---|---|---|---|---|---|
-| 0 | Money | 0.75 | 5 | 0.98 | 2.21 | 1.05 | 0.46 | 0.46 | diffuse |
-| 1 | , | 1.85 | 3 | 0.91 | 1.89 | 0.47 | 0.89 | 0.71 | degraded |
-| 2 | fire | 1.55 | 1 | 0.93 | 1.61 | 0.70 | 0.88 | 0.64 | degraded |
-| 3 | and | 1.85 | 0 | 0.94 | 2.11 | 0.78 | 0.86 | 0.62 | degraded |
-| 4 | sprite | 2.25 | 4 | 0.95 | 1.91 | 0.57 | 0.90 | 0.60 | degraded |
-| 5 | told | 2.55 | 1 | 0.95 | 2.26 | 0.69 | 0.70 | 0.39 | degraded |
-| 6 | . | 2.65 | 1 | 0.69 | 2.57 | 1.05 | 0.26 | 0.23 | diffuse |
-| 7 | Please | 3.45 | 5 | 0.14 | 3.36 | 1.00 | 0.11 | 0.04 | clean |
-| 8 | put | 3.65 | 5 | 0.42 | 3.48 | 0.47 | 0.09 | 0.06 | clean |
-| 9 | it | 1.55 | 1 | 0.62 | 3.33 | 0.50 | 0.11 | 0.11 | split |
-| 10 | down | 3.95 | 4 | 0.29 | 3.63 | 0.39 | 0.08 | 0.08 | clean |
-| 11 | to | 4.35 | 1 | 0.04 | 3.03 | 0.87 | 0.18 | 0.13 | clean |
-| 12 | warm | 4.55 | 3 | 0.07 | 3.65 | 0.75 | 0.22 | 0.15 | clean |
-| 13 | . | 4.55 | 2 | 0.61 | 4.01 | 1.02 | 0.12 | 0.11 | diffuse |
+| token | erasure top patch (s) | erasure share on the noise | gradient centre (s) | gradient share on the noise | reading |
+|---|---|---|---|---|---|
+| Money | 0.75 | 0.98 | 2.21 | 0.46 | diffuse |
+| , | 1.85 | 0.91 | 1.89 | 0.89 | degraded |
+| fire | 1.55 | 0.93 | 1.61 | 0.88 | degraded |
+| and | 1.85 | 0.94 | 2.11 | 0.86 | degraded |
+| sprite | 2.25 | 0.95 | 1.91 | 0.90 | degraded |
+| told | 2.55 | 0.95 | 2.26 | 0.70 | degraded |
+| . | 2.65 | 0.69 | 2.57 | 0.26 | diffuse |
+| Please | 3.45 | 0.14 | 3.36 | 0.11 | clean |
+| put | 3.65 | 0.42 | 3.48 | 0.09 | clean |
+| it | 1.55 | 0.62 | 3.33 | 0.11 | split |
+| down | 3.95 | 0.29 | 3.63 | 0.08 | clean |
+| to | 4.35 | 0.04 | 3.03 | 0.18 | clean |
+| warm | 4.55 | 0.07 | 3.65 | 0.22 | clean |
+| . | 4.55 | 0.61 | 4.01 | 0.12 | diffuse |
 
-Tokens on the degraded audio: {'n_erase': 7, 'n_grad': 5, 'n_both': 5}
+Tokens on the noise: 7 by erasure (top patch inside the window), 5 by the gradient map (at least half of it inside), 5 by both.
 
-**moonshine-base: 'Money, lions, fight cold. These put it down to warm.'**  
+moonshine-base wrote 'Money, lions, fight cold. These put it down to warm.'
 
-| k | token | erasure patch (s) | band | erasure share on degraded | gradient centre (s) | width (s) | gradient share, top layer | lowest share over layers | reading |
-|---|---|---|---|---|---|---|---|---|---|
-| 0 | M | 0.85 | 0 | 0.85 | 1.47 | 1.55 | 0.14 | 0.14 | diffuse |
-| 1 | oney | 0.95 | 0 | 0.97 | 1.67 | 1.37 | 0.67 | 0.45 | diffuse |
-| 2 | , | 1.15 | 7 | 0.85 | 2.23 | 1.41 | 0.69 | 0.56 | diffuse |
-| 3 | l | 1.95 | 4 | 0.87 | 2.06 | 1.58 | 0.69 | 0.50 | diffuse |
-| 4 | ions | 1.85 | 0 | 0.94 | 2.37 | 1.48 | 0.73 | 0.47 | diffuse |
-| 5 | , | 2.25 | 5 | 0.73 | 2.02 | 1.20 | 0.74 | 0.43 | diffuse |
-| 6 | fight | 2.25 | 4 | 0.93 | 2.37 | 1.41 | 0.57 | 0.52 | diffuse |
-| 7 | cold | 2.65 | 1 | 0.59 | 2.09 | 0.85 | 0.63 | 0.23 | degraded |
-| 8 | . | 2.65 | 1 | 0.42 | 2.87 | 1.34 | 0.18 | 0.18 | diffuse |
-| 9 | These | 3.45 | 5 | 0.09 | 3.71 | 1.23 | 0.05 | 0.05 | diffuse |
-| 10 | put | 3.75 | 4 | 0.08 | 3.59 | 0.85 | 0.06 | 0.05 | clean |
-| 11 | it | 3.75 | 4 | 0.44 | 3.57 | 0.73 | 0.04 | 0.04 | clean |
-| 12 | down | 3.95 | 4 | 0.43 | 3.76 | 0.80 | 0.03 | 0.03 | clean |
-| 13 | to | 4.35 | 1 | 0.29 | 3.74 | 0.83 | 0.04 | 0.04 | clean |
-| 14 | warm | 4.35 | 1 | 0.07 | 4.01 | 1.10 | 0.09 | 0.04 | diffuse |
-| 15 | . | 0.65 | 1 | 0.58 | 4.38 | 1.01 | 0.06 | 0.06 | diffuse |
+| token | erasure top patch (s) | erasure share on the noise | gradient centre (s) | gradient share on the noise | reading |
+|---|---|---|---|---|---|
+| M | 0.85 | 0.85 | 1.47 | 0.14 | diffuse |
+| oney | 0.95 | 0.97 | 1.67 | 0.67 | diffuse |
+| , | 1.15 | 0.85 | 2.23 | 0.69 | diffuse |
+| l | 1.95 | 0.87 | 2.06 | 0.69 | diffuse |
+| ions | 1.85 | 0.94 | 2.37 | 0.73 | diffuse |
+| , | 2.25 | 0.73 | 2.02 | 0.74 | diffuse |
+| fight | 2.25 | 0.93 | 2.37 | 0.57 | diffuse |
+| cold | 2.65 | 0.59 | 2.09 | 0.63 | degraded |
+| . | 2.65 | 0.42 | 2.87 | 0.18 | diffuse |
+| These | 3.45 | 0.09 | 3.71 | 0.05 | diffuse |
+| put | 3.75 | 0.08 | 3.59 | 0.06 | clean |
+| it | 3.75 | 0.44 | 3.57 | 0.04 | clean |
+| down | 3.95 | 0.43 | 3.76 | 0.03 | clean |
+| to | 4.35 | 0.29 | 3.74 | 0.04 | clean |
+| warm | 4.35 | 0.07 | 4.01 | 0.09 | diffuse |
+| . | 0.65 | 0.58 | 4.38 | 0.06 | diffuse |
 
-Tokens on the degraded audio: {'n_erase': 8, 'n_grad': 7, 'n_both': 6}
+Tokens on the noise: 8 by erasure (top patch inside the window), 7 by the gradient map (at least half of it inside), 6 by both.
 
-Control: tokens that appear in both transcripts of a model, and how far the erasure test and the gradient map moved them between the clean and the degraded recording. After the noise the audio is identical, so the anchors should stay.
+The clean recording as control. Tokens that appear in both transcripts of a model, and how far each method moved them between the clean and the degraded recording. After the noise the audio is identical, so these anchors should stay put.
 
-| model | token | erase_t clean | erase_t degraded | cam_t clean | cam_t degraded | moved (erasure, ms) | moved (gradient, ms) |
-|---|---|---|---|---|---|---|---|
-| whisper-tiny | Money | 0.95 | 0.75 | 1.33 | 1.53 | -200 | +208 |
-| whisper-tiny | told | 2.65 | 2.45 | 2.51 | 2.29 | -200 | -217 |
-| whisper-tiny | Please | 3.45 | 3.45 | 3.22 | 3.25 | +0 | +33 |
-| whisper-tiny | put | 3.75 | 3.75 | 3.22 | 3.37 | +0 | +145 |
-| whisper-tiny | it | 3.95 | 3.95 | 2.93 | 2.79 | +0 | -132 |
-| whisper-tiny | down | 3.95 | 3.95 | 3.55 | 3.51 | +0 | -44 |
-| whisper-tiny | to | 4.35 | 4.35 | 3.07 | 3.30 | +0 | +235 |
-| whisper-tiny | warm | 4.35 | 4.65 | 3.90 | 3.77 | +300 | -128 |
-| whisper-base | Money | 0.95 | 0.75 | 1.65 | 2.21 | -200 | +562 |
-| whisper-base | , | 1.55 | 1.85 | 1.89 | 1.89 | +300 | +5 |
-| whisper-base | Please | 3.35 | 3.45 | 3.24 | 3.36 | +100 | +116 |
-| whisper-base | put | 3.65 | 3.65 | 3.30 | 3.48 | +0 | +182 |
-| whisper-base | it | 3.75 | 1.55 | 3.18 | 3.33 | -2200 | +143 |
-| whisper-base | down | 3.95 | 3.95 | 3.46 | 3.63 | +0 | +164 |
-| whisper-base | warm | 4.35 | 4.55 | 3.70 | 3.65 | +200 | -50 |
-| moonshine-base | M | 1.55 | 0.85 | 1.49 | 1.47 | -700 | -24 |
-| moonshine-base | oney | 0.75 | 0.95 | 1.09 | 1.67 | +200 | +578 |
-| moonshine-base | These | 3.35 | 3.45 | 3.49 | 3.71 | +100 | +217 |
-| moonshine-base | put | 3.75 | 3.75 | 3.43 | 3.59 | +0 | +157 |
-| moonshine-base | it | 3.75 | 3.75 | 3.43 | 3.57 | +0 | +145 |
-| moonshine-base | down | 3.95 | 3.95 | 3.37 | 3.76 | +0 | +387 |
-| moonshine-base | to | 4.35 | 4.35 | 3.32 | 3.74 | +0 | +422 |
-| moonshine-base | warm | 4.35 | 4.35 | 4.08 | 4.01 | +0 | -63 |
+| model | token | erasure moved (ms) | gradient map moved (ms) |
+|---|---|---|---|
+| whisper-tiny | Money | -200 | +208 |
+| whisper-tiny | told | -200 | -217 |
+| whisper-tiny | Please | +0 | +33 |
+| whisper-tiny | put | +0 | +145 |
+| whisper-tiny | it | +0 | -132 |
+| whisper-tiny | down | +0 | -44 |
+| whisper-tiny | to | +0 | +235 |
+| whisper-tiny | warm | +300 | -128 |
+| whisper-base | Money | -200 | +562 |
+| whisper-base | , | +300 | +5 |
+| whisper-base | Please | +100 | +116 |
+| whisper-base | put | +0 | +182 |
+| whisper-base | it | -2200 | +143 |
+| whisper-base | down | +0 | +164 |
+| whisper-base | warm | +200 | -50 |
+| moonshine-base | M | -700 | -24 |
+| moonshine-base | oney | +200 | +578 |
+| moonshine-base | These | +100 | +217 |
+| moonshine-base | put | +0 | +157 |
+| moonshine-base | it | +0 | +145 |
+| moonshine-base | down | +0 | +387 |
+| moonshine-base | to | +0 | +422 |
+| moonshine-base | warm | +0 | -63 |
 
 </details>
