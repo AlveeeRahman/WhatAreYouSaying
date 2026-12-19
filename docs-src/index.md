@@ -57,8 +57,8 @@ Local Whisper and Moonshine weights, vLLM and llama.cpp servers.
 ## What it answers
 
 ```{include} ../README.md
-:start-after: "## What it answers"
-:end-before: "## How it works"
+:start-after: "<!-- docs:intro-start -->"
+:end-before: "<!-- docs:intro-end -->"
 ```
 
 ```{toctree}

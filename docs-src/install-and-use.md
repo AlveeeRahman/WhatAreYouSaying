@@ -3,7 +3,7 @@
 
 ```{include} ../README.md
 :start-after: "## Install and use"
-:end-before: "## The tool framework: sound-token, aud-cam and cross-check"
+:end-before: "## How it works"
 ```
 
 [Command line](cli.md) lists every command and option.

@@ -3,5 +3,5 @@
 
 ```{include} ../README.md
 :start-after: "## Controlled damage on LibriSpeech"
-:end-before: "## One ambiguous clip, read in depth"
+:end-before: "## Real noise that comes and goes: VoiceBank-DEMAND"
 ```
