@@ -61,8 +61,9 @@ OpenAI-compatible speech server such as vLLM or llama.cpp. Three tools package i
 One clip shows what the method can separate, and the measured results cover 260 clips and three
 models. No model shows a preference for degraded audio on 100 VoxCeleb interviews (noise-focus
 ratios 0.93 to 1.04 on the informative clips, every interval containing 1). In 60 LibriSpeech clips
-with one known degradation each, the damage raises the share of evidence that tokens draw from the
-damaged window, from 0.73 to 0.82 for whisper-base's in-window tokens. With real noise switched on
+with one known degradation each, the damage raises the share of evidence drawn from the damaged window,
+from 0.73 to 0.82 for whisper-base's tokens that drew at least half their evidence from that window
+on the clean recording. With real noise switched on
 and off in 100 VoiceBank-DEMAND sentences, 78 to 79 % of words keep their evidence on the kind of
 audio they were spoken on, against 52 % by chance. The token-by-token reading of the clip above,
 with the clean twin as control, is in [docs/ambiguous-clip.md](docs/ambiguous-clip.md).
@@ -83,7 +84,7 @@ it does, who it is for and how to get it.
 model, other languages and new tools. They are listed in [docs/help-wanted.md](docs/help-wanted.md),
 and [CONTRIBUTING.md](CONTRIBUTING.md) covers setup and tests.
 
-**Contents:** [Install and use](#install-and-use) · [How it works](#how-it-works) · [What I verified](#what-i-verified) · [100 VoxCeleb clips](#100-voxceleb-clips-three-models) · [Detector backbones](#does-the-detectors-backbone-matter) · [Controlled damage](#controlled-damage-on-librispeech) · [Noise on and off](#real-noise-that-comes-and-goes-voicebank-demand) · [Latent space](#noise-in-the-latent-space) · [The ambiguous clip in depth](docs/ambiguous-clip.md) · [The tool framework](#the-tool-framework-sound-token-aud-cam-and-cross-check) · [The figure](#the-figure-plug-and-play) · [Backends](#backends-local-weights-vllm-llamacpp) · [Reproducibility](#reproducibility) · [Limitations](#limitations-and-future-work) · [Status](#status) · [References](#references) · [Layout](#repository-layout) · [Credits and licence](#credits-and-licence)
+**Contents:** [Install and use](#install-and-use) · [How it works](#how-it-works) · [What I verified](#what-i-verified) · [100 VoxCeleb clips](#100-voxceleb-clips-three-models) · [Detector backbones](#does-the-detectors-backbone-matter) · [Noise on and off](#real-noise-that-comes-and-goes-voicebank-demand) · [Latent space](#noise-in-the-latent-space) · [The ambiguous clip in depth](docs/ambiguous-clip.md) · [The tool framework](#the-tool-framework-sound-token-aud-cam-and-cross-check) · [The figure](#the-figure-plug-and-play) · [Backends](#backends-local-weights-vllm-llamacpp) · [Reproducibility](#reproducibility) · [Limitations](#limitations-and-future-work) · [Status](#status) · [References](#references) · [Layout](#repository-layout) · [Credits and licence](#credits-and-licence)
 
 <details>
 <summary><b>Stats for nerds</b> (the grid, the cost, the data)</summary>
@@ -222,7 +223,7 @@ The figures and tables below use a few more terms:
   degraded (flagged) when any of the 12 is at or above 0.5, which is AADD's own threshold. The
   damage strip above each clip figure has one row for each kind that reaches 0.5 somewhere in the
   clip and a "max" row, the highest of the 12 probabilities per frame.
-* Where the degraded stretch is known, as in the controlled set, the figures count against that
+* Where the degraded stretch is known, as in the 60 LibriSpeech clips with one known degradation, the figures count against that
   window instead of the detector's flags.
 * A clip figure's row title compares the number of tokens whose top patch lies on degraded audio
   with chance, the number of tokens times the share of the clip that is degraded.
@@ -278,7 +279,7 @@ clip's noise-focus ratio moves by more than 0.0001.
 
 The six flips that differ are tokens whose two best candidates were tied to within rounding.
 `load_backend("hf-whisper", ..., fast_attention=False)` restores the old path. Three faster options
-were measured on 12 controlled clips and not adopted, because they change the maps: half precision
+were measured on 12 LibriSpeech clips with known damage and not adopted, because they change the maps: half precision
 (3.4x, same top patch, scores off by 0.006 nats), running the encoder without Whisper's 30 s padding
 (4x, top patch kept for 83 % of tokens) and the gradient approximation known as attribution patching
 (7x, rank correlation 0.30 with true erasure).
@@ -321,10 +322,6 @@ transcripts. Every patch of every clip was erased once per model, which is 695 p
 average and 69 456 teacher-forced forward passes per model. Brackets are 95 % bootstrap intervals
 over clips.
 
-<p align="center">
-  <img src="figures/comparison_100clips.png" width="860" alt="Three panels: word error rate per clip for the three models; the noise-focus ratio per clip on the informative clips, centred on 1; the mean share of each token's evidence in each of the eight frequency bands">
-</p>
-
 * **The maps are concentrated and differ between models.** A token's top patch carries 30 %
   (whisper-tiny), 26 % (whisper-base) and 31 % (moonshine-base) of its evidence on average, out of
   about 700 patches. whisper-tiny concentrates more than whisper-base (paired difference +0.043
@@ -344,7 +341,7 @@ over clips.
   whisper-tiny's ratio is 0.11 below each of the other two, with intervals that exclude 0, so it
   draws less of its evidence from flagged audio than they do. The flat result reflects the data
   as much as the models. AADD flags 59 % of all frames, every frame in 32 clips and none in 22, so
-  the flag varies little within a clip. The two datasets below were added for that reason.
+  the flag varies little within a clip. The two datasets with known damage were added for that reason.
 * **Word error rate.** Corpus WER is 0.182 for whisper-base, 0.256 for moonshine-base and 0.383 for
   whisper-tiny.
 
@@ -392,7 +389,7 @@ noise-focus ratio is computed against change.
   <img src="figures/detector_backbones.png" width="860" alt="Two panels: how often each of the three detectors flags frames inside and outside the known damaged window on the 60 LibriSpeech clips, and the noise-focus ratio of each speech-to-text model under each detector on the 100 VoxCeleb clips with 95 percent intervals">
 </p>
 
-* On the controlled clips, where the damaged 2 s is known, AADD's own detector is the best of the
+* On the 60 LibriSpeech clips, where the damaged 2 s is known, AADD's own detector is the best of the
   three (92 % of frames flagged inside the window, 12 % outside). The whisper-base detector is
   close (83.5 % and 17.5 %, which the figure rounds to 84 % and 18 %) and the Moonshine detector is
   the weakest (74 % and 20 %).
@@ -408,7 +405,7 @@ noise-focus ratio is computed against change.
 <details>
 <summary><b>Stats for nerds</b> (the detectors, and the ratio under each of five)</summary>
 
-How often each detector flags the 60 controlled clips:
+How often each detector flags the 60 LibriSpeech clips with known damage:
 
 | detector | parameters | flagged inside the damaged 2 s | flagged outside | right class inside |
 |---|---|---|---|---|
@@ -428,100 +425,10 @@ Mean noise-focus ratio on the VoxCeleb clips that each detector leaves informati
 
 The intervals are in `experiments/results/detector_backbones.md`. Both extra detectors were trained
 with AADD's event sampler, coloured noise and a crowd of other speakers for noise, synthetic room
-responses for reverb, 4 000 steps of 12 windows each, never on test-clean (which the controlled set
-uses).
+responses for reverb, 4 000 steps of 12 windows each, never on test-clean (which the 60 LibriSpeech clips
+use).
 
 </details>
-
-## Controlled damage on LibriSpeech
-
-The VoxCeleb flags cover too much of every clip to show whether a model depends on damaged audio.
-The second dataset therefore has known damage instead of a detector's estimate. It is 60
-LibriSpeech test-clean utterances (5 to 10 s, seed 8001), each with one degradation inserted into
-one 2 s window at a random position by AADD's v3 synthesiser. There are ten clips per class: pink
-noise at 0 dB SNR, reverberation, clipping, low-pass, mains hum and clicks. The audio outside the
-window is bit-identical to the clean twin. Each model scored every clip clean and degraded, and
-tokens were matched between the two transcripts. "In-window tokens" are those that drew at least
-half their evidence from the window when the audio was clean.
-
-<p align="center">
-  <img src="figures/controlled_summary.png" width="860" alt="Three panels per degradation class and model: the rise in word error rate from clean to degraded, the change in the share of an in-window token's evidence that sits inside the window, and the rise in surprisal of in-window tokens">
-</p>
-
-* Damage increases the share of evidence inside the damaged window. For in-window tokens the
-  share inside the window rises from 0.73 to 0.82 for whisper-base (paired +0.088 [+0.067,
-  +0.110]), from 0.76 to 0.83 for whisper-tiny and from 0.76 to 0.84 for moonshine-base.
-  Out-of-window tokens also draw more from it (paired +0.056 [+0.041, +0.074] for whisper-base),
-  so only part of the rise is specific to the tokens of the window. In-window tokens become 0.10
-  nats more surprising to whisper-base and out-of-window tokens 0.02, so the evidence concentrates where the transcript is least certain.
-* AADD finds the inserted damage. It flags 100 % of frames inside a noise or reverb window and
-  3 to 20 % outside, with the right class. Clicks are the hardest class (70 % inside).
-* Noise and reverberation raise the word error rate, and the other four classes barely do.
-  whisper-tiny goes from 0.09 to 0.24 WER under noise and from 0.15 to 0.37 under reverb.
-  whisper-base loses about half as much. Hum and clicks move WER by at most 0.03 and the evidence
-  shares by at most 0.04. A degradation that does not change the transcript also leaves the maps
-  almost unchanged.
-
-<details>
-<summary><b>Stats for nerds</b> (per model and per kind of damage)</summary>
-
-Per model, over all 60 clips. The two share columns are for in-window tokens: the share of their
-evidence inside the damaged 2 s.
-
-| model | WER clean | WER degraded | tokens unchanged | share in window, clean | share in window, degraded |
-|---|---|---|---|---|---|
-| whisper-tiny | 0.08 | 0.15 | 0.88 | 0.76 | 0.83 |
-| whisper-base | 0.06 | 0.09 | 0.93 | 0.73 | 0.82 |
-| moonshine-base | 0.05 | 0.09 | 0.94 | 0.76 | 0.84 |
-
-How much less sure each model gets of a token when the clip is degraded, in nats:
-
-| model | in-window tokens | out-of-window tokens |
-|---|---|---|
-| whisper-tiny | 0.13 | 0.03 |
-| whisper-base | 0.10 | 0.02 |
-| moonshine-base | 0.09 | 0.01 |
-
-How AADD flags each kind of damage, 10 clips each:
-
-| degradation | flagged inside the window | flagged outside | right class inside |
-|---|---|---|---|
-| noise | 1.00 | 0.03 | 1.00 |
-| reverb | 1.00 | 0.20 | 1.00 |
-| clipping | 0.90 | 0.15 | 0.89 |
-| lowpass | 1.00 | 0.05 | 1.00 |
-| hum | 0.92 | 0.23 | 0.91 |
-| clicks | 0.70 | 0.10 | 0.68 |
-
-Rise in word error rate, degraded minus clean:
-
-| degradation | whisper-tiny | whisper-base | moonshine-base |
-|---|---|---|---|
-| noise | +0.15 | +0.08 | +0.12 |
-| reverb | +0.22 | +0.08 | +0.09 |
-| clipping | +0.02 | +0.03 | -0.01 |
-| lowpass | +0.03 | -0.01 | +0.02 |
-| hum | -0.03 | 0.00 | 0.00 |
-| clicks | +0.01 | 0.00 | -0.01 |
-
-Rise in the share of in-window tokens' evidence inside the damaged 2 s, degraded minus clean:
-
-| degradation | whisper-tiny | whisper-base | moonshine-base |
-|---|---|---|---|
-| noise | +0.17 | +0.17 | +0.19 |
-| reverb | +0.08 | +0.15 | +0.11 |
-| clipping | +0.08 | +0.08 | +0.07 |
-| lowpass | +0.07 | +0.10 | +0.08 |
-| hum | 0.00 | 0.00 | -0.01 |
-| clicks | 0.00 | +0.03 | 0.00 |
-
-Reverberation uses synthetic room impulse responses with RT60 0.6 to 1.0 s. The intervals and the
-paired differences are in `experiments/results/controlled/summary.md`.
-
-</details>
-
-The clip at the top of this README is the noise example from this set. Its full reading is in
-[docs/ambiguous-clip.md](docs/ambiguous-clip.md).
 
 ## Real noise that comes and goes: VoiceBank-DEMAND
 
@@ -585,7 +492,7 @@ all encoder layers in its own recipe, and the figure labels Grad-CAM a hint next
   <br><sub>whisper-base on the partly degraded clip. Inside the noise (the boxed stretch) every layer moves when the noise is erased. Outside it, the clean frames move more the deeper the layer, which shows the noise affecting the representation of clean speech. The Moonshine twin is <code>figures/latent__moonshine-base__id10274_89UnsytX6Y8_00006.png</code>.</sub>
 </p>
 
-Over the 60 controlled clips the spill-over outside the window grows with depth in every model:
+Over the 60 LibriSpeech clips with known damage the spill-over outside the window grows with depth in every model:
 whisper-tiny from 0.00 at the input to 0.19 at its top layer, whisper-base from 0.00 to 0.20,
 moonshine-base from 0.12 to 0.29. Moonshine's input embedding already moves outside the window
 because its encoder applies a GroupNorm with a single group right after its convolutions, which
@@ -597,7 +504,7 @@ held at the original clip's value, it changes by at most 0.002 at any layer
 (`experiments/check_spillover_frontend.py`).
 
 <details>
-<summary><b>Stats for nerds</b> (whisper-base per layer on the controlled set)</summary>
+<summary><b>Stats for nerds</b> (whisper-base per layer on the 60 LibriSpeech clips)</summary>
 
 | layer | spill-over outside | shift inside | CAM focus on degraded | rank correlation of CAM with loudness |
 |---|---|---|---|---|
@@ -611,7 +518,7 @@ held at the original clip's value, it changes by at most 0.002 at any layer
 
 The one exception on CAM focus is Moonshine's layer 3 on the VoxCeleb clips (1.6). No loudness
 correlation has an interval edge beyond 0.35. Tables for every model with intervals, on the VoxCeleb
-clips and the controlled set: `experiments/results/latent/<model>/summary.md`.
+clips and the LibriSpeech clips: `experiments/results/latent/<model>/summary.md`.
 
 </details>
 

@@ -48,7 +48,7 @@ Local Whisper and Moonshine weights, vLLM and llama.cpp servers.
 :::{grid-item-card} Results
 :link: results
 :link-type: doc
-100 VoxCeleb clips, controlled damage, real noise and the latent space.
+100 VoxCeleb clips, the detector check, real noise and the latent space.
 :::
 
 ::::
