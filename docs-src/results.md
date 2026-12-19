@@ -8,7 +8,6 @@ The experiments behind WAYS, each with the data, the models and what it showed. 
 results-verified
 results-voxceleb
 results-detectors
-results-controlled
 results-ambiguous
 results-demand
 results-latent

@@ -3,5 +3,5 @@
 
 ```{include} ../README.md
 :start-after: "## Does the detector's backbone matter"
-:end-before: "## Controlled damage on LibriSpeech"
+:end-before: "## Real noise that comes and goes: VoiceBank-DEMAND"
 ```

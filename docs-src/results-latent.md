@@ -3,5 +3,5 @@
 
 ```{include} ../README.md
 :start-after: "## Noise in the latent space"
-:end-before: "## Install and use"
+:end-before: "## The tool framework: sound-token, aud-cam and cross-check"
 ```
