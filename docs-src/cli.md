@@ -10,6 +10,9 @@ Per-token erasure attribution for one clip.
 ways explain clip.wav --backend hf-whisper --model openai/whisper-base --aadd --figure --out out/
 ways explain clip.wav --backend hf-moonshine --model UsefulSensors/moonshine-base --out out/
 ways explain clip.wav --backend openai-compat --base-url http://localhost:8000/v1 --model openai/whisper-large-v3 --out out/
+ways explain clip.wav --transcript "the words you want scored" --prev-text "what was said before" --out out/
+ways explain long.wav --start 120 --end 150 --prev-text-auto --out out/
+ways explain clip.wav --light --out out/
 ```
 
 | option | default | meaning |
@@ -23,6 +26,14 @@ ways explain clip.wav --backend openai-compat --base-url http://localhost:8000/v
 | `--patch` | `0.1` | patch length in seconds, a multiple of 0.01 |
 | `--bands` | `8` | number of frequency bands |
 | `--batch` | `64` | erased patches scored per forward pass |
+| `--light` | off | the small-laptop preset: whisper-tiny on the CPU, `--patch 0.2 --bands 4 --batch 8`. A flag you give wins |
+| `--transcript` | the model's own | score this text, tokenized with the model's tokenizer and held fixed (white-box backends) |
+| `--transcript-file` | | the same, read from a UTF-8 text file |
+| `--prev-text` | none | earlier text the decoder reads before the transcript, as the prompt Whisper's decoder reads before a window (`hf-whisper`). Only the transcript is scored |
+| `--prev-text-file` | | the same, read from a UTF-8 text file |
+| `--prev-text-auto` | off | take the earlier text from the audio before `--start`, transcribed the way Whisper's long-form mode does (`hf-whisper`) |
+| `--start` | | score the stretch of the file from this second |
+| `--end` | `--start` plus the model's window | score the stretch to this second. Every time in the output is a time in the file |
 | `--aadd` | off | also run AADD and report the noise-focus ratio |
 | `--aadd-model` | `v3` | the AADD checkpoint |
 | `--figure` | off | also draw the clip figure |
@@ -33,10 +44,33 @@ It prints the clip summary as JSON, the transcript, and one line per token: its 
 
 | file | contents |
 |---|---|
-| `<clip>.npz` | the attribution arrays, which `Attribution.load` reads back |
+| `<clip>.npz` | the attribution arrays, which `Attribution.load` reads back. With `--start` or `--end` the name is `<clip>_<start>-<end>s` |
 | `<clip>.json` | the clip summary and one row per token |
 | `<clip>_aadd.npy` | the AADD frames, with `--aadd` |
 | `<clip>.png` | the figure, with `--figure` |
+
+## python -m ways.testclip
+
+A noisy test clip made from a clean speech clip, the same way every time: the speech cut in two at
+its quietest moment, a gap between the halves filled with room tone or silence, a burst of noise in
+the gap, and pink noise over the whole clip. [Light mode and a noisy test clip](light-mode.md) walks
+through it.
+
+```sh
+python -m ways.testclip speech.flac test.wav --snr 20 --gap 12 --fill room --burst 0.4 --seed 8001
+```
+
+| option | default | meaning |
+|---|---|---|
+| `speech` | | a clean speech clip, mixed to mono and resampled to 16 kHz |
+| `out` | | the clip to write. The manifest goes next to it as `.json` |
+| `--seed` | `8001` | seed of all the generated noise |
+| `--snr` | `20` | pink noise over the whole clip, dB below the speech, or `none` |
+| `--gap` | `12` | seconds of gap in the middle of the speech |
+| `--fill` | `room` | `room` (room tone) or `silence` |
+| `--room-db` | `-30` | room tone level against the speech, dB |
+| `--burst` | `0.4` | seconds of burst in the middle of the gap, `0` for none |
+| `--burst-db` | `6` | burst level against the speech, dB |
 
 ## ways latent
 

@@ -267,7 +267,12 @@ def main(argv=None):
     q.add_argument("--out", default=None)
     q.set_defaults(fn=cmd_quality)
     a = p.parse_args(argv)
-    a.fn(a)
+    from .quality import MissingAADD
+
+    try:
+        a.fn(a)
+    except MissingAADD as e:
+        raise SystemExit(f"ways {a.cmd}: {e}") from None
 
 
 if __name__ == "__main__":

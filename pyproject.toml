@@ -3,26 +3,25 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ways"
-version = "0.4.1"
+name = "whatareyousaying"  # the import name and the command stay `ways`; the name `ways` on PyPI belongs to another project
+version = "1.0.0"
 description = "WhatAreYouSaying: representation-erasure attribution from speech-to-text tokens back to the audio, with AADD degradation context"
-readme = "README.md"
+readme = "docs/pypi.md"  # PyPI shows this without the repository, so every link and image in it is absolute
 requires-python = ">=3.12"  # the pinned set in requirements.txt (numpy 2.5, scipy 1.18) needs 3.12; tested on 3.12.3
 license = "MIT"  # SPDX string; the table form is deprecated and stops building after 2027-02-18
-dependencies = [
-  "numpy>=2.0",
-  "scipy>=1.10",
-  "torch>=2.4",
-  "transformers>=4.48",
-  "huggingface_hub>=0.26",
-  "soundfile>=0.12",
-  "librosa>=0.10",
-  "jiwer>=3.0",
-  "pandas>=2.2",
-  "matplotlib>=3.8",
-  "aadd @ git+https://github.com/gertelrina/aadd@c6a2debc706b55d940426dffcc4ac31c85e875be",
-  "openai>=1.50",
-]
+dependencies = [  # ranges for the library; requirements.txt and provenance/requirements-lock*.txt keep the exact versions
+  "numpy>=2.0,<3",
+  "scipy>=1.13,<2",
+  "torch>=2.4,<3",
+  "transformers>=5.0,<6",
+  "huggingface_hub>=1.0,<2",
+  "soundfile>=0.12,<1",
+  "librosa>=0.10.2,<1",
+  "jiwer>=3.0,<5",
+  "pandas>=2.2,<4",
+  "matplotlib>=3.8,<4",
+  "openai>=1.50,<3",
+]  # AADD (degradation timelines) is not on PyPI, so it is not listed here: see ways/quality.py and requirements.txt
 
 keywords = ["speech recognition", "explainability", "representation erasure", "whisper", "moonshine", "audio degradation"]
 classifiers = [
@@ -35,6 +34,7 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://github.com/AlveeeRahman/WhatAreYouSaying"
+Documentation = "https://buildforpeople.dev/docs/whatareyousaying/"
 Changelog = "https://github.com/AlveeeRahman/WhatAreYouSaying/blob/main/CHANGELOG.md"
 Issues = "https://github.com/AlveeeRahman/WhatAreYouSaying/issues"
 

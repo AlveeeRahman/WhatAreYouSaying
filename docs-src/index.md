@@ -65,6 +65,7 @@ Local Whisper and Moonshine weights, vLLM and llama.cpp servers.
 :hidden:
 
 install-and-use
+Light mode <light-mode>
 Command line <cli>
 how-it-works
 Tools <tools>

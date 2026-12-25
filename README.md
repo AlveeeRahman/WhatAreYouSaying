@@ -115,6 +115,18 @@ and [CONTRIBUTING.md](CONTRIBUTING.md) covers setup and tests.
 
 ## Install and use
 
+The package is `whatareyousaying` on PyPI. It installs the `ways` module and the `ways` command.
+
+```bash
+pip install --extra-index-url https://download.pytorch.org/whl/cpu whatareyousaying   # or /cu128 for an NVIDIA GPU
+```
+
+The degradation timeline (`--aadd` and `ways quality`) also needs AADD, which is not on PyPI. WAYS
+prints the command that installs it when a command needs it, and `requirements.txt` holds the same
+pinned line. Another PyPI project, `ways`, also installs a module called `ways`, so keep the two in
+separate environments. To work on the code or re-run the experiments, install from the repository
+with the pinned versions:
+
 ```bash
 git clone https://github.com/AlveeeRahman/WhatAreYouSaying && cd WhatAreYouSaying
 python -m venv .venv && . .venv/bin/activate
@@ -149,6 +161,42 @@ probs = Quality("v3").frames(wav)                        # AADD, [frames of 20 m
 rows = token_summary(att, probs)                         # one dict per token: top patch, band shares, focus ratio
 print(clip_summary(att, rows, probs))                    # att.save(path) / Attribution.load(path) keep the arrays
 ```
+
+### Your own transcript, earlier text and long recordings
+
+`--transcript "text"` (or `--transcript-file`) scores the text you give instead of the model's own
+transcript. WAYS tokenizes it with the model's tokenizer and holds it fixed in every pass, so you can
+ask how a transcript from another tool, or a corrected one, depends on the audio. This needs local
+weights (`hf-whisper` or `hf-moonshine`). The `openai-compat` backend only returns text, so it
+refuses the option with a message.
+
+`--prev-text "text"` (or `--prev-text-file`) gives Whisper the text that came before the clip, as
+the prompt its decoder reads after `<|startofprev|>`. Whisper does this by itself in long recordings,
+where each 30 s window is read with the text of the windows before it. The earlier text is used to
+transcribe the clip and in every scoring pass, and only the transcript's own tokens are scored. A
+long earlier text is shortened from the front, as Whisper shortens it. Moonshine has no input for
+earlier text, so WAYS refuses the option there.
+
+`--start` and `--end` score a stretch of a longer file, up to the model's window. Every time in the
+output is a time in the original file. `--prev-text-auto` transcribes the audio before `--start` the
+way Whisper's long-form mode does and uses that text as the earlier text, which shows what Whisper
+had read just before the stretch.
+
+```bash
+ways explain clip.wav --transcript "resume the order as before" --out out/
+ways explain dictation.wav --start 95 --end 125 --prev-text-auto --figure --out out/
+```
+
+In Python the same options are arguments of `explain`: `transcript="..."`, `prev_text="..."`,
+`start=` and `end=`. `ways.attribution.prev_text_before(backend, wav, start)` gives the earlier text
+for a stretch.
+
+### On a small laptop
+
+`ways explain clip.wav --light` runs whisper-tiny on the CPU with 200 ms patches, 4 bands and 8
+erased clips per batch, for a laptop without a GPU. A flag you give yourself wins over the preset.
+[docs/light-mode.md](docs/light-mode.md) shows how to try it on a noisy test clip made from a free
+speech recording.
 
 ## How it works
 
