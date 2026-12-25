@@ -1,7 +1,42 @@
 # Changelog
 
-## Unreleased
+## 1.0.0
 
+Users asked for four things: to score a transcript they give, to pass in the text Whisper read before
+a clip, to look at part of a long recording, and to run WAYS on a small laptop without a GPU.
+
+- **Score a given transcript.** `ways explain --transcript "text"` or `--transcript-file` scores that
+  text instead of the model's own. It is tokenized with the model's tokenizer behind the same start
+  tokens the model generates and held fixed in every pass. Given back the model's own transcript, it
+  gives the same tokens, timestamps and scores. In Python, `explain(..., transcript="text")`. The
+  `openai-compat` backend cannot hold a transcript fixed and refuses with a message.
+- **Earlier text.** `--prev-text` or `--prev-text-file` (Python `prev_text=`) gives Whisper the text
+  that came before the clip, as the `<|startofprev|>` prompt its decoder reads in long recordings. It
+  is used to transcribe the clip and in every scoring pass, and only the transcript's own tokens are
+  scored. A long earlier text is shortened from the front, as Whisper shortens it. Moonshine and the
+  `openai-compat` backend refuse it with a message.
+- **A stretch of a long recording.** `--start` and `--end` (Python `start=`, `end=`) score a stretch
+  of up to the model's window, and every time in the output is a time in the original file.
+  `--prev-text-auto` transcribes the audio before the stretch on its own with Whisper's long-form
+  decoding and uses it as the earlier text. The figure labels its time axis in the file's seconds.
+- **Word sources.** `ways explain --word-sources` (Python `word_sources=True`) reports how much more
+  surprising each word becomes when one thing is taken away: the audio (replaced by silence), the
+  earlier text, or the words the transcript wrote before it in the same window. `--prev-text-map`
+  (Python `prev_text_map=True`) adds the same for each earlier-text token. The mode is off by default
+  and, apart from the word sources, adds only the run's settings to the summary. Moonshine reports no
+  earlier-text value, and the `openai-compat` backend refuses the mode.
+- **Light mode.** `--light` runs whisper-tiny on the CPU with 200 ms patches, 4 bands and 8 erased
+  clips per batch. Flags you give win over the preset. With `--figure`, a light figure whose word labels
+  crowd is drawn wider until they fit.
+- **A noisy test clip.** `python -m ways.testclip` makes a test clip from a clean speech clip: a gap
+  filled with room tone or silence, a burst of noise in it, and pink noise at a set SNR, all from a
+  fixed seed, with a manifest of where each part lies and the SHA-256 of input and output.
+  `docs/light-mode.md` walks through it on a LibriSpeech file.
+- **Packaged for PyPI as `whatareyousaying`.** The import name and the command stay `ways`. AADD, which is not
+  on PyPI, is no longer a dependency of the package. It is imported when a degradation timeline is
+  asked for, and a missing AADD stops with the command that installs the pinned commit, which
+  `requirements.txt` keeps. Library dependencies have version ranges, and `requirements.txt` and the
+  lock files keep the exact versions. The PyPI page uses `docs/pypi.md`, whose links are absolute.
 - **docs/help-wanted.md**: the open work for contributors (CI workflow, a live vLLM or llama.cpp run, a
   larger model, other languages, new tools, reproduction reports), linked from the README.
 

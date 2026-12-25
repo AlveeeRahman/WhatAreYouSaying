@@ -356,8 +356,8 @@ def verdict(on_degraded, frac, text: FigureText | None = None):
 class _Canvas:
     """Shared state for one figure: style, geometry and the measured-text helpers."""
 
-    def __init__(self, style, dur, width_in, right=0.97):
-        self.S, self.dur = style, dur
+    def __init__(self, style, dur, width_in, right=0.97, t0=0.0):
+        self.S, self.dur, self.t0 = style, dur, t0
         self.left, self.right = 0.12, right
         self.axis_in = width_in * (self.right - self.left)
         self.axis_pt = self.axis_in * 72
@@ -368,6 +368,11 @@ class _Canvas:
 
     def tidy(self, ax, bottom=False, x_label=""):
         ax.set_xlim(0, self.dur)
+        if self.t0:
+            from matplotlib.ticker import MaxNLocator
+
+            ticks = [v for v in MaxNLocator(nbins=8, steps=[1, 2, 5, 10]).tick_values(self.t0, self.t0 + self.dur) if self.t0 <= v <= self.t0 + self.dur]
+            ax.set_xticks([v - self.t0 for v in ticks], [f"{v:g}" for v in ticks])
         for s in ax.spines.values():
             s.set_color(self.S.border)
         ax.tick_params(labelbottom=bottom, colors=self.S.text_soft)
@@ -477,20 +482,22 @@ def _title_and_caption(fig, C, title, caption):
 
 
 def ways_figure(wav, sr=16000, quality=None, quality_hop=0.02, quality_classes=None, threshold=0.5, models=None, window=None,
-                title=None, out=None, text=None, style=None, strict=True):
+                title=None, out=None, text=None, style=None, strict=True, time_offset=0.0):
     """Draw the standard WAYS figure. Returns the matplotlib Figure; writes `out` (PNG plus an SVG twin) when given.
 
     models: list of dicts with name, tokens, top ((band, time) or None per token), patch_s (default 0.1),
     n_bands (default 8), wer (optional). window: (start_s, end_s) of a known damaged span, or a list of
     such spans, drawn dashed; when given, the words are counted against these spans, not the detector.
     text: FigureText or dict of overrides; `title` is a shortcut for text["title"]. style: FigureStyle or dict.
+    time_offset: where `wav` starts in a longer file, in seconds. Everything is drawn on `wav`, and the time
+    axis is labelled in the longer file's seconds. window is given in `wav`'s own seconds.
     """
     T, S = _merge(FigureText, text), _merge(FigureStyle, style)
     if title is not None:
         T = replace(T, title=title)
     _rc(S)
     wav = np.asarray(wav, np.float32); dur = len(wav) / sr
-    C = _Canvas(S, dur, S.width_in)
+    C = _Canvas(S, dur, S.width_in, t0=float(time_offset))
     L = logmel(wav, sr)
     spans = degraded_spans(quality, quality_hop, threshold)
     frac = None

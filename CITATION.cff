@@ -4,8 +4,8 @@ title: "WhatAreYouSaying: erasure attribution from speech-to-text tokens back to
 authors:
   - family-names: Rahman
     given-names: Alve
-version: 0.4.1
-date-released: 2026-11-19
+version: 1.0.0
+date-released: 2026-12-24
 url: "https://github.com/AlveeeRahman/WhatAreYouSaying"
 license: MIT
 type: software

@@ -11,7 +11,7 @@ import re
 
 import numpy as np
 
-from .attribution import Attribution
+from .attribution import Attribution, uses_added_options
 
 
 def normalize_text(text: str) -> str:
@@ -44,7 +44,8 @@ def token_mass(att: Attribution) -> np.ndarray:
 
 
 def token_summary(att: Attribution, aadd_probs: np.ndarray | None = None, threshold: float = 0.5) -> list[dict]:
-    """One row per scored unit (token or word)."""
+    """One row per scored unit (token or word). Times (t_tok, top_centre_s) are seconds in the original
+    file, so a stretch scored with start and end reports the times of that file."""
     from .quality import flag_profile
 
     m = token_mass(att)
@@ -63,7 +64,7 @@ def token_summary(att: Attribution, aadd_probs: np.ndarray | None = None, thresh
         prof = m[k].sum(0)
         bands = m[k].sum(1)
         top = int(prof.argmax())
-        r.update(top_t=top, top_centre_s=(top + 0.5) * att.patch_s, top_share=float(prof.max()),
+        r.update(top_t=top, top_centre_s=att.offset_s + (top + 0.5) * att.patch_s, top_share=float(prof.max()),
                  top_band=int(bands.argmax()), entropy_time=float(-(prof[prof > 0] * np.log(prof[prof > 0])).sum()))
         for b in range(B):
             r[f"band{b}"] = float(bands[b])
@@ -80,8 +81,11 @@ def clip_summary(att: Attribution, rows: list[dict], aadd_probs=None, threshold:
     from .quality import flagged_mask
 
     vals = lambda key: np.array([r[key] for r in rows if key in r and np.isfinite(r[key])], float)
-    out = dict(model=att.model, backend=att.backend, mode=att.mode, n_units=len(rows), duration=att.duration,
-               n_patches=int(att.n_bands * att.n_t), seconds=att.seconds, n_forward=att.n_forward,
+    out = dict(model=att.model, backend=att.backend, mode=att.mode, n_units=len(rows), duration=att.duration)
+    if uses_added_options(att):
+        out.update(start_s=att.offset_s, end_s=att.offset_s + att.duration, transcript_source=att.transcript_source,
+                   prev_text=att.prev_text, n_prompt_tokens=att.n_prompt_tokens)
+    out.update(n_patches=int(att.n_bands * att.n_t), seconds=att.seconds, n_forward=att.n_forward,
                mean_surprisal0=float(att.surprisal0.mean()) if len(att.surprisal0) else np.nan,
                flip_any_frac=float(np.mean([r["flip_any"] for r in rows])) if rows else np.nan,
                top_share_median=float(np.median(vals("top_share"))) if len(vals("top_share")) else np.nan)

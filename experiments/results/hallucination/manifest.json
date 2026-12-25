@@ -1,0 +1,2558 @@
+[
+ {
+  "clip": "1284-1181_silence_12s",
+  "chapter": "1284-1181",
+  "fill": "silence",
+  "pause_s": 12.0,
+  "pause_start": 20.43,
+  "pause_end": 32.43,
+  "duration": 63.145,
+  "utterances": [
+   {
+    "uid": "1284-1181-0000",
+    "text": "OJO EXAMINED THIS CURIOUS CONTRIVANCE WITH WONDER",
+    "start_s": 0.0,
+    "end_s": 3.965
+   },
+   {
+    "uid": "1284-1181-0001",
+    "text": "MARGOLOTTE HAD FIRST MADE THE GIRL'S FORM FROM THE PATCHWORK QUILT AND THEN SHE HAD DRESSED IT WITH A PATCHWORK SKIRT AND AN APRON WITH POCKETS IN IT USING THE SAME GAY MATERIAL THROUGHOUT",
+    "start_s": 4.5649999999999995,
+    "end_s": 15.995
+   },
+   {
+    "uid": "1284-1181-0002",
+    "text": "THE HEAD OF THE PATCHWORK GIRL WAS THE MOST CURIOUS PART OF HER",
+    "start_s": 16.595,
+    "end_s": 20.43
+   },
+   {
+    "uid": "1284-1181-0003",
+    "text": "THE HAIR WAS OF BROWN YARN AND HUNG DOWN ON HER NECK IN SEVERAL NEAT BRAIDS",
+    "start_s": 32.43,
+    "end_s": 36.935
+   },
+   {
+    "uid": "1284-1181-0004",
+    "text": "GOLD IS THE MOST COMMON METAL IN THE LAND OF OZ AND IS USED FOR MANY PURPOSES BECAUSE IT IS SOFT AND PLIABLE",
+    "start_s": 37.535000000000004,
+    "end_s": 44.685
+   },
+   {
+    "uid": "1284-1181-0005",
+    "text": "NO I FORGOT ALL ABOUT THE BRAINS EXCLAIMED THE WOMAN",
+    "start_s": 45.285000000000004,
+    "end_s": 49.14
+   },
+   {
+    "uid": "1284-1181-0006",
+    "text": "WELL THAT MAY BE TRUE AGREED MARGOLOTTE BUT ON THE CONTRARY A SERVANT WITH TOO MUCH BRAINS IS SURE TO BECOME INDEPENDENT AND HIGH AND MIGHTY AND FEEL ABOVE HER WORK",
+    "start_s": 49.74,
+    "end_s": 61.145
+   }
+  ],
+  "n_before": 3
+ },
+ {
+  "clip": "1284-1181_room_12s",
+  "chapter": "1284-1181",
+  "fill": "room",
+  "pause_s": 12.0,
+  "pause_start": 20.43,
+  "pause_end": 32.43,
+  "duration": 63.145,
+  "utterances": [
+   {
+    "uid": "1284-1181-0000",
+    "text": "OJO EXAMINED THIS CURIOUS CONTRIVANCE WITH WONDER",
+    "start_s": 0.0,
+    "end_s": 3.965
+   },
+   {
+    "uid": "1284-1181-0001",
+    "text": "MARGOLOTTE HAD FIRST MADE THE GIRL'S FORM FROM THE PATCHWORK QUILT AND THEN SHE HAD DRESSED IT WITH A PATCHWORK SKIRT AND AN APRON WITH POCKETS IN IT USING THE SAME GAY MATERIAL THROUGHOUT",
+    "start_s": 4.5649999999999995,
+    "end_s": 15.995
+   },
+   {
+    "uid": "1284-1181-0002",
+    "text": "THE HEAD OF THE PATCHWORK GIRL WAS THE MOST CURIOUS PART OF HER",
+    "start_s": 16.595,
+    "end_s": 20.43
+   },
+   {
+    "uid": "1284-1181-0003",
+    "text": "THE HAIR WAS OF BROWN YARN AND HUNG DOWN ON HER NECK IN SEVERAL NEAT BRAIDS",
+    "start_s": 32.43,
+    "end_s": 36.935
+   },
+   {
+    "uid": "1284-1181-0004",
+    "text": "GOLD IS THE MOST COMMON METAL IN THE LAND OF OZ AND IS USED FOR MANY PURPOSES BECAUSE IT IS SOFT AND PLIABLE",
+    "start_s": 37.535000000000004,
+    "end_s": 44.685
+   },
+   {
+    "uid": "1284-1181-0005",
+    "text": "NO I FORGOT ALL ABOUT THE BRAINS EXCLAIMED THE WOMAN",
+    "start_s": 45.285000000000004,
+    "end_s": 49.14
+   },
+   {
+    "uid": "1284-1181-0006",
+    "text": "WELL THAT MAY BE TRUE AGREED MARGOLOTTE BUT ON THE CONTRARY A SERVANT WITH TOO MUCH BRAINS IS SURE TO BECOME INDEPENDENT AND HIGH AND MIGHTY AND FEEL ABOVE HER WORK",
+    "start_s": 49.74,
+    "end_s": 61.145
+   }
+  ],
+  "n_before": 3
+ },
+ {
+  "clip": "1284-1181_bursts_12s",
+  "chapter": "1284-1181",
+  "fill": "bursts",
+  "pause_s": 12.0,
+  "pause_start": 20.43,
+  "pause_end": 32.43,
+  "duration": 63.145,
+  "utterances": [
+   {
+    "uid": "1284-1181-0000",
+    "text": "OJO EXAMINED THIS CURIOUS CONTRIVANCE WITH WONDER",
+    "start_s": 0.0,
+    "end_s": 3.965
+   },
+   {
+    "uid": "1284-1181-0001",
+    "text": "MARGOLOTTE HAD FIRST MADE THE GIRL'S FORM FROM THE PATCHWORK QUILT AND THEN SHE HAD DRESSED IT WITH A PATCHWORK SKIRT AND AN APRON WITH POCKETS IN IT USING THE SAME GAY MATERIAL THROUGHOUT",
+    "start_s": 4.5649999999999995,
+    "end_s": 15.995
+   },
+   {
+    "uid": "1284-1181-0002",
+    "text": "THE HEAD OF THE PATCHWORK GIRL WAS THE MOST CURIOUS PART OF HER",
+    "start_s": 16.595,
+    "end_s": 20.43
+   },
+   {
+    "uid": "1284-1181-0003",
+    "text": "THE HAIR WAS OF BROWN YARN AND HUNG DOWN ON HER NECK IN SEVERAL NEAT BRAIDS",
+    "start_s": 32.43,
+    "end_s": 36.935
+   },
+   {
+    "uid": "1284-1181-0004",
+    "text": "GOLD IS THE MOST COMMON METAL IN THE LAND OF OZ AND IS USED FOR MANY PURPOSES BECAUSE IT IS SOFT AND PLIABLE",
+    "start_s": 37.535000000000004,
+    "end_s": 44.685
+   },
+   {
+    "uid": "1284-1181-0005",
+    "text": "NO I FORGOT ALL ABOUT THE BRAINS EXCLAIMED THE WOMAN",
+    "start_s": 45.285000000000004,
+    "end_s": 49.14
+   },
+   {
+    "uid": "1284-1181-0006",
+    "text": "WELL THAT MAY BE TRUE AGREED MARGOLOTTE BUT ON THE CONTRARY A SERVANT WITH TOO MUCH BRAINS IS SURE TO BECOME INDEPENDENT AND HIGH AND MIGHTY AND FEEL ABOVE HER WORK",
+    "start_s": 49.74,
+    "end_s": 61.145
+   }
+  ],
+  "n_before": 3
+ },
+ {
+  "clip": "1284-1181_silence_20s",
+  "chapter": "1284-1181",
+  "fill": "silence",
+  "pause_s": 20.0,
+  "pause_start": 20.43,
+  "pause_end": 40.43,
+  "duration": 71.145,
+  "utterances": [
+   {
+    "uid": "1284-1181-0000",
+    "text": "OJO EXAMINED THIS CURIOUS CONTRIVANCE WITH WONDER",
+    "start_s": 0.0,
+    "end_s": 3.965
+   },
+   {
+    "uid": "1284-1181-0001",
+    "text": "MARGOLOTTE HAD FIRST MADE THE GIRL'S FORM FROM THE PATCHWORK QUILT AND THEN SHE HAD DRESSED IT WITH A PATCHWORK SKIRT AND AN APRON WITH POCKETS IN IT USING THE SAME GAY MATERIAL THROUGHOUT",
+    "start_s": 4.5649999999999995,
+    "end_s": 15.995
+   },
+   {
+    "uid": "1284-1181-0002",
+    "text": "THE HEAD OF THE PATCHWORK GIRL WAS THE MOST CURIOUS PART OF HER",
+    "start_s": 16.595,
+    "end_s": 20.43
+   },
+   {
+    "uid": "1284-1181-0003",
+    "text": "THE HAIR WAS OF BROWN YARN AND HUNG DOWN ON HER NECK IN SEVERAL NEAT BRAIDS",
+    "start_s": 40.43,
+    "end_s": 44.935
+   },
+   {
+    "uid": "1284-1181-0004",
+    "text": "GOLD IS THE MOST COMMON METAL IN THE LAND OF OZ AND IS USED FOR MANY PURPOSES BECAUSE IT IS SOFT AND PLIABLE",
+    "start_s": 45.535000000000004,
+    "end_s": 52.685
+   },
+   {
+    "uid": "1284-1181-0005",
+    "text": "NO I FORGOT ALL ABOUT THE BRAINS EXCLAIMED THE WOMAN",
+    "start_s": 53.285000000000004,
+    "end_s": 57.14
+   },
+   {
+    "uid": "1284-1181-0006",
+    "text": "WELL THAT MAY BE TRUE AGREED MARGOLOTTE BUT ON THE CONTRARY A SERVANT WITH TOO MUCH BRAINS IS SURE TO BECOME INDEPENDENT AND HIGH AND MIGHTY AND FEEL ABOVE HER WORK",
+    "start_s": 57.74,
+    "end_s": 69.145
+   }
+  ],
+  "n_before": 3
+ },
+ {
+  "clip": "1284-1181_room_20s",
+  "chapter": "1284-1181",
+  "fill": "room",
+  "pause_s": 20.0,
+  "pause_start": 20.43,
+  "pause_end": 40.43,
+  "duration": 71.145,
+  "utterances": [
+   {
+    "uid": "1284-1181-0000",
+    "text": "OJO EXAMINED THIS CURIOUS CONTRIVANCE WITH WONDER",
+    "start_s": 0.0,
+    "end_s": 3.965
+   },
+   {
+    "uid": "1284-1181-0001",
+    "text": "MARGOLOTTE HAD FIRST MADE THE GIRL'S FORM FROM THE PATCHWORK QUILT AND THEN SHE HAD DRESSED IT WITH A PATCHWORK SKIRT AND AN APRON WITH POCKETS IN IT USING THE SAME GAY MATERIAL THROUGHOUT",
+    "start_s": 4.5649999999999995,
+    "end_s": 15.995
+   },
+   {
+    "uid": "1284-1181-0002",
+    "text": "THE HEAD OF THE PATCHWORK GIRL WAS THE MOST CURIOUS PART OF HER",
+    "start_s": 16.595,
+    "end_s": 20.43
+   },
+   {
+    "uid": "1284-1181-0003",
+    "text": "THE HAIR WAS OF BROWN YARN AND HUNG DOWN ON HER NECK IN SEVERAL NEAT BRAIDS",
+    "start_s": 40.43,
+    "end_s": 44.935
+   },
+   {
+    "uid": "1284-1181-0004",
+    "text": "GOLD IS THE MOST COMMON METAL IN THE LAND OF OZ AND IS USED FOR MANY PURPOSES BECAUSE IT IS SOFT AND PLIABLE",
+    "start_s": 45.535000000000004,
+    "end_s": 52.685
+   },
+   {
+    "uid": "1284-1181-0005",
+    "text": "NO I FORGOT ALL ABOUT THE BRAINS EXCLAIMED THE WOMAN",
+    "start_s": 53.285000000000004,
+    "end_s": 57.14
+   },
+   {
+    "uid": "1284-1181-0006",
+    "text": "WELL THAT MAY BE TRUE AGREED MARGOLOTTE BUT ON THE CONTRARY A SERVANT WITH TOO MUCH BRAINS IS SURE TO BECOME INDEPENDENT AND HIGH AND MIGHTY AND FEEL ABOVE HER WORK",
+    "start_s": 57.74,
+    "end_s": 69.145
+   }
+  ],
+  "n_before": 3
+ },
+ {
+  "clip": "1284-1181_bursts_20s",
+  "chapter": "1284-1181",
+  "fill": "bursts",
+  "pause_s": 20.0,
+  "pause_start": 20.43,
+  "pause_end": 40.43,
+  "duration": 71.145,
+  "utterances": [
+   {
+    "uid": "1284-1181-0000",
+    "text": "OJO EXAMINED THIS CURIOUS CONTRIVANCE WITH WONDER",
+    "start_s": 0.0,
+    "end_s": 3.965
+   },
+   {
+    "uid": "1284-1181-0001",
+    "text": "MARGOLOTTE HAD FIRST MADE THE GIRL'S FORM FROM THE PATCHWORK QUILT AND THEN SHE HAD DRESSED IT WITH A PATCHWORK SKIRT AND AN APRON WITH POCKETS IN IT USING THE SAME GAY MATERIAL THROUGHOUT",
+    "start_s": 4.5649999999999995,
+    "end_s": 15.995
+   },
+   {
+    "uid": "1284-1181-0002",
+    "text": "THE HEAD OF THE PATCHWORK GIRL WAS THE MOST CURIOUS PART OF HER",
+    "start_s": 16.595,
+    "end_s": 20.43
+   },
+   {
+    "uid": "1284-1181-0003",
+    "text": "THE HAIR WAS OF BROWN YARN AND HUNG DOWN ON HER NECK IN SEVERAL NEAT BRAIDS",
+    "start_s": 40.43,
+    "end_s": 44.935
+   },
+   {
+    "uid": "1284-1181-0004",
+    "text": "GOLD IS THE MOST COMMON METAL IN THE LAND OF OZ AND IS USED FOR MANY PURPOSES BECAUSE IT IS SOFT AND PLIABLE",
+    "start_s": 45.535000000000004,
+    "end_s": 52.685
+   },
+   {
+    "uid": "1284-1181-0005",
+    "text": "NO I FORGOT ALL ABOUT THE BRAINS EXCLAIMED THE WOMAN",
+    "start_s": 53.285000000000004,
+    "end_s": 57.14
+   },
+   {
+    "uid": "1284-1181-0006",
+    "text": "WELL THAT MAY BE TRUE AGREED MARGOLOTTE BUT ON THE CONTRARY A SERVANT WITH TOO MUCH BRAINS IS SURE TO BECOME INDEPENDENT AND HIGH AND MIGHTY AND FEEL ABOVE HER WORK",
+    "start_s": 57.74,
+    "end_s": 69.145
+   }
+  ],
+  "n_before": 3
+ },
+ {
+  "clip": "237-134493_silence_12s",
+  "chapter": "237-134493",
+  "fill": "silence",
+  "pause_s": 12.0,
+  "pause_start": 12.085,
+  "pause_end": 24.085,
+  "duration": 58.27,
+  "utterances": [
+   {
+    "uid": "237-134493-0000",
+    "text": "IT IS SIXTEEN YEARS SINCE JOHN BERGSON DIED",
+    "start_s": 0.0,
+    "end_s": 4.105
+   },
+   {
+    "uid": "237-134493-0001",
+    "text": "HIS WIFE NOW LIES BESIDE HIM AND THE WHITE SHAFT THAT MARKS THEIR GRAVES GLEAMS ACROSS THE WHEAT FIELDS",
+    "start_s": 4.705,
+    "end_s": 12.085
+   },
+   {
+    "uid": "237-134493-0002",
+    "text": "FROM THE NORWEGIAN GRAVEYARD ONE LOOKS OUT OVER A VAST CHECKER BOARD MARKED OFF IN SQUARES OF WHEAT AND CORN LIGHT AND DARK DARK AND LIGHT",
+    "start_s": 24.085,
+    "end_s": 35.480000000000004
+   },
+   {
+    "uid": "237-134493-0003",
+    "text": "FROM THE GRAVEYARD GATE ONE CAN COUNT A DOZEN GAYLY PAINTED FARMHOUSES THE GILDED WEATHER VANES ON THE BIG RED BARNS WINK AT EACH OTHER ACROSS THE GREEN AND BROWN AND YELLOW FIELDS",
+    "start_s": 36.080000000000005,
+    "end_s": 48.845000000000006
+   },
+   {
+    "uid": "237-134493-0004",
+    "text": "THE AIR AND THE EARTH ARE CURIOUSLY MATED AND INTERMINGLED AS IF THE ONE WERE THE BREATH OF THE OTHER",
+    "start_s": 49.44500000000001,
+    "end_s": 56.27000000000001
+   }
+  ],
+  "n_before": 2
+ },
+ {
+  "clip": "237-134493_room_12s",
+  "chapter": "237-134493",
+  "fill": "room",
+  "pause_s": 12.0,
+  "pause_start": 12.085,
+  "pause_end": 24.085,
+  "duration": 58.27,
+  "utterances": [
+   {
+    "uid": "237-134493-0000",
+    "text": "IT IS SIXTEEN YEARS SINCE JOHN BERGSON DIED",
+    "start_s": 0.0,
+    "end_s": 4.105
+   },
+   {
+    "uid": "237-134493-0001",
+    "text": "HIS WIFE NOW LIES BESIDE HIM AND THE WHITE SHAFT THAT MARKS THEIR GRAVES GLEAMS ACROSS THE WHEAT FIELDS",
+    "start_s": 4.705,
+    "end_s": 12.085
+   },
+   {
+    "uid": "237-134493-0002",
+    "text": "FROM THE NORWEGIAN GRAVEYARD ONE LOOKS OUT OVER A VAST CHECKER BOARD MARKED OFF IN SQUARES OF WHEAT AND CORN LIGHT AND DARK DARK AND LIGHT",
+    "start_s": 24.085,
+    "end_s": 35.480000000000004
+   },
+   {
+    "uid": "237-134493-0003",
+    "text": "FROM THE GRAVEYARD GATE ONE CAN COUNT A DOZEN GAYLY PAINTED FARMHOUSES THE GILDED WEATHER VANES ON THE BIG RED BARNS WINK AT EACH OTHER ACROSS THE GREEN AND BROWN AND YELLOW FIELDS",
+    "start_s": 36.080000000000005,
+    "end_s": 48.845000000000006
+   },
+   {
+    "uid": "237-134493-0004",
+    "text": "THE AIR AND THE EARTH ARE CURIOUSLY MATED AND INTERMINGLED AS IF THE ONE WERE THE BREATH OF THE OTHER",
+    "start_s": 49.44500000000001,
+    "end_s": 56.27000000000001
+   }
+  ],
+  "n_before": 2
+ },
+ {
+  "clip": "237-134493_bursts_12s",
+  "chapter": "237-134493",
+  "fill": "bursts",
+  "pause_s": 12.0,
+  "pause_start": 12.085,
+  "pause_end": 24.085,
+  "duration": 58.27,
+  "utterances": [
+   {
+    "uid": "237-134493-0000",
+    "text": "IT IS SIXTEEN YEARS SINCE JOHN BERGSON DIED",
+    "start_s": 0.0,
+    "end_s": 4.105
+   },
+   {
+    "uid": "237-134493-0001",
+    "text": "HIS WIFE NOW LIES BESIDE HIM AND THE WHITE SHAFT THAT MARKS THEIR GRAVES GLEAMS ACROSS THE WHEAT FIELDS",
+    "start_s": 4.705,
+    "end_s": 12.085
+   },
+   {
+    "uid": "237-134493-0002",
+    "text": "FROM THE NORWEGIAN GRAVEYARD ONE LOOKS OUT OVER A VAST CHECKER BOARD MARKED OFF IN SQUARES OF WHEAT AND CORN LIGHT AND DARK DARK AND LIGHT",
+    "start_s": 24.085,
+    "end_s": 35.480000000000004
+   },
+   {
+    "uid": "237-134493-0003",
+    "text": "FROM THE GRAVEYARD GATE ONE CAN COUNT A DOZEN GAYLY PAINTED FARMHOUSES THE GILDED WEATHER VANES ON THE BIG RED BARNS WINK AT EACH OTHER ACROSS THE GREEN AND BROWN AND YELLOW FIELDS",
+    "start_s": 36.080000000000005,
+    "end_s": 48.845000000000006
+   },
+   {
+    "uid": "237-134493-0004",
+    "text": "THE AIR AND THE EARTH ARE CURIOUSLY MATED AND INTERMINGLED AS IF THE ONE WERE THE BREATH OF THE OTHER",
+    "start_s": 49.44500000000001,
+    "end_s": 56.27000000000001
+   }
+  ],
+  "n_before": 2
+ },
+ {
+  "clip": "237-134493_silence_20s",
+  "chapter": "237-134493",
+  "fill": "silence",
+  "pause_s": 20.0,
+  "pause_start": 12.085,
+  "pause_end": 32.085,
+  "duration": 66.27,
+  "utterances": [
+   {
+    "uid": "237-134493-0000",
+    "text": "IT IS SIXTEEN YEARS SINCE JOHN BERGSON DIED",
+    "start_s": 0.0,
+    "end_s": 4.105
+   },
+   {
+    "uid": "237-134493-0001",
+    "text": "HIS WIFE NOW LIES BESIDE HIM AND THE WHITE SHAFT THAT MARKS THEIR GRAVES GLEAMS ACROSS THE WHEAT FIELDS",
+    "start_s": 4.705,
+    "end_s": 12.085
+   },
+   {
+    "uid": "237-134493-0002",
+    "text": "FROM THE NORWEGIAN GRAVEYARD ONE LOOKS OUT OVER A VAST CHECKER BOARD MARKED OFF IN SQUARES OF WHEAT AND CORN LIGHT AND DARK DARK AND LIGHT",
+    "start_s": 32.085,
+    "end_s": 43.480000000000004
+   },
+   {
+    "uid": "237-134493-0003",
+    "text": "FROM THE GRAVEYARD GATE ONE CAN COUNT A DOZEN GAYLY PAINTED FARMHOUSES THE GILDED WEATHER VANES ON THE BIG RED BARNS WINK AT EACH OTHER ACROSS THE GREEN AND BROWN AND YELLOW FIELDS",
+    "start_s": 44.080000000000005,
+    "end_s": 56.845000000000006
+   },
+   {
+    "uid": "237-134493-0004",
+    "text": "THE AIR AND THE EARTH ARE CURIOUSLY MATED AND INTERMINGLED AS IF THE ONE WERE THE BREATH OF THE OTHER",
+    "start_s": 57.44500000000001,
+    "end_s": 64.27000000000001
+   }
+  ],
+  "n_before": 2
+ },
+ {
+  "clip": "237-134493_room_20s",
+  "chapter": "237-134493",
+  "fill": "room",
+  "pause_s": 20.0,
+  "pause_start": 12.085,
+  "pause_end": 32.085,
+  "duration": 66.27,
+  "utterances": [
+   {
+    "uid": "237-134493-0000",
+    "text": "IT IS SIXTEEN YEARS SINCE JOHN BERGSON DIED",
+    "start_s": 0.0,
+    "end_s": 4.105
+   },
+   {
+    "uid": "237-134493-0001",
+    "text": "HIS WIFE NOW LIES BESIDE HIM AND THE WHITE SHAFT THAT MARKS THEIR GRAVES GLEAMS ACROSS THE WHEAT FIELDS",
+    "start_s": 4.705,
+    "end_s": 12.085
+   },
+   {
+    "uid": "237-134493-0002",
+    "text": "FROM THE NORWEGIAN GRAVEYARD ONE LOOKS OUT OVER A VAST CHECKER BOARD MARKED OFF IN SQUARES OF WHEAT AND CORN LIGHT AND DARK DARK AND LIGHT",
+    "start_s": 32.085,
+    "end_s": 43.480000000000004
+   },
+   {
+    "uid": "237-134493-0003",
+    "text": "FROM THE GRAVEYARD GATE ONE CAN COUNT A DOZEN GAYLY PAINTED FARMHOUSES THE GILDED WEATHER VANES ON THE BIG RED BARNS WINK AT EACH OTHER ACROSS THE GREEN AND BROWN AND YELLOW FIELDS",
+    "start_s": 44.080000000000005,
+    "end_s": 56.845000000000006
+   },
+   {
+    "uid": "237-134493-0004",
+    "text": "THE AIR AND THE EARTH ARE CURIOUSLY MATED AND INTERMINGLED AS IF THE ONE WERE THE BREATH OF THE OTHER",
+    "start_s": 57.44500000000001,
+    "end_s": 64.27000000000001
+   }
+  ],
+  "n_before": 2
+ },
+ {
+  "clip": "237-134493_bursts_20s",
+  "chapter": "237-134493",
+  "fill": "bursts",
+  "pause_s": 20.0,
+  "pause_start": 12.085,
+  "pause_end": 32.085,
+  "duration": 66.27,
+  "utterances": [
+   {
+    "uid": "237-134493-0000",
+    "text": "IT IS SIXTEEN YEARS SINCE JOHN BERGSON DIED",
+    "start_s": 0.0,
+    "end_s": 4.105
+   },
+   {
+    "uid": "237-134493-0001",
+    "text": "HIS WIFE NOW LIES BESIDE HIM AND THE WHITE SHAFT THAT MARKS THEIR GRAVES GLEAMS ACROSS THE WHEAT FIELDS",
+    "start_s": 4.705,
+    "end_s": 12.085
+   },
+   {
+    "uid": "237-134493-0002",
+    "text": "FROM THE NORWEGIAN GRAVEYARD ONE LOOKS OUT OVER A VAST CHECKER BOARD MARKED OFF IN SQUARES OF WHEAT AND CORN LIGHT AND DARK DARK AND LIGHT",
+    "start_s": 32.085,
+    "end_s": 43.480000000000004
+   },
+   {
+    "uid": "237-134493-0003",
+    "text": "FROM THE GRAVEYARD GATE ONE CAN COUNT A DOZEN GAYLY PAINTED FARMHOUSES THE GILDED WEATHER VANES ON THE BIG RED BARNS WINK AT EACH OTHER ACROSS THE GREEN AND BROWN AND YELLOW FIELDS",
+    "start_s": 44.080000000000005,
+    "end_s": 56.845000000000006
+   },
+   {
+    "uid": "237-134493-0004",
+    "text": "THE AIR AND THE EARTH ARE CURIOUSLY MATED AND INTERMINGLED AS IF THE ONE WERE THE BREATH OF THE OTHER",
+    "start_s": 57.44500000000001,
+    "end_s": 64.27000000000001
+   }
+  ],
+  "n_before": 2
+ },
+ {
+  "clip": "260-123286_silence_12s",
+  "chapter": "260-123286",
+  "fill": "silence",
+  "pause_s": 12.0,
+  "pause_start": 21.294999999999998,
+  "pause_end": 33.295,
+  "duration": 60.145,
+  "utterances": [
+   {
+    "uid": "260-123286-0000",
+    "text": "SATURDAY AUGUST FIFTEENTH THE SEA UNBROKEN ALL ROUND NO LAND IN SIGHT",
+    "start_s": 0.0,
+    "end_s": 7.04
+   },
+   {
+    "uid": "260-123286-0001",
+    "text": "THE HORIZON SEEMS EXTREMELY DISTANT",
+    "start_s": 7.64,
+    "end_s": 10.709999999999999
+   },
+   {
+    "uid": "260-123286-0002",
+    "text": "ALL MY DANGER AND SUFFERINGS WERE NEEDED TO STRIKE A SPARK OF HUMAN FEELING OUT OF HIM BUT NOW THAT I AM WELL HIS NATURE HAS RESUMED ITS SWAY",
+    "start_s": 11.309999999999999,
+    "end_s": 21.294999999999998
+   },
+   {
+    "uid": "260-123286-0003",
+    "text": "YOU SEEM ANXIOUS MY UNCLE I SAID SEEING HIM CONTINUALLY WITH HIS GLASS TO HIS EYE ANXIOUS",
+    "start_s": 33.295,
+    "end_s": 40.665
+   },
+   {
+    "uid": "260-123286-0004",
+    "text": "ONE MIGHT BE WITH LESS REASON THAN NOW",
+    "start_s": 41.265,
+    "end_s": 44.730000000000004
+   },
+   {
+    "uid": "260-123286-0005",
+    "text": "I AM NOT COMPLAINING THAT THE RATE IS SLOW BUT THAT THE SEA IS SO WIDE",
+    "start_s": 45.330000000000005,
+    "end_s": 50.14000000000001
+   },
+   {
+    "uid": "260-123286-0006",
+    "text": "WE ARE LOSING TIME AND THE FACT IS I HAVE NOT COME ALL THIS WAY TO TAKE A LITTLE SAIL UPON A POND ON A RAFT",
+    "start_s": 50.74000000000001,
+    "end_s": 58.14500000000001
+   }
+  ],
+  "n_before": 3
+ },
+ {
+  "clip": "260-123286_room_12s",
+  "chapter": "260-123286",
+  "fill": "room",
+  "pause_s": 12.0,
+  "pause_start": 21.294999999999998,
+  "pause_end": 33.295,
+  "duration": 60.145,
+  "utterances": [
+   {
+    "uid": "260-123286-0000",
+    "text": "SATURDAY AUGUST FIFTEENTH THE SEA UNBROKEN ALL ROUND NO LAND IN SIGHT",
+    "start_s": 0.0,
+    "end_s": 7.04
+   },
+   {
+    "uid": "260-123286-0001",
+    "text": "THE HORIZON SEEMS EXTREMELY DISTANT",
+    "start_s": 7.64,
+    "end_s": 10.709999999999999
+   },
+   {
+    "uid": "260-123286-0002",
+    "text": "ALL MY DANGER AND SUFFERINGS WERE NEEDED TO STRIKE A SPARK OF HUMAN FEELING OUT OF HIM BUT NOW THAT I AM WELL HIS NATURE HAS RESUMED ITS SWAY",
+    "start_s": 11.309999999999999,
+    "end_s": 21.294999999999998
+   },
+   {
+    "uid": "260-123286-0003",
+    "text": "YOU SEEM ANXIOUS MY UNCLE I SAID SEEING HIM CONTINUALLY WITH HIS GLASS TO HIS EYE ANXIOUS",
+    "start_s": 33.295,
+    "end_s": 40.665
+   },
+   {
+    "uid": "260-123286-0004",
+    "text": "ONE MIGHT BE WITH LESS REASON THAN NOW",
+    "start_s": 41.265,
+    "end_s": 44.730000000000004
+   },
+   {
+    "uid": "260-123286-0005",
+    "text": "I AM NOT COMPLAINING THAT THE RATE IS SLOW BUT THAT THE SEA IS SO WIDE",
+    "start_s": 45.330000000000005,
+    "end_s": 50.14000000000001
+   },
+   {
+    "uid": "260-123286-0006",
+    "text": "WE ARE LOSING TIME AND THE FACT IS I HAVE NOT COME ALL THIS WAY TO TAKE A LITTLE SAIL UPON A POND ON A RAFT",
+    "start_s": 50.74000000000001,
+    "end_s": 58.14500000000001
+   }
+  ],
+  "n_before": 3
+ },
+ {
+  "clip": "260-123286_bursts_12s",
+  "chapter": "260-123286",
+  "fill": "bursts",
+  "pause_s": 12.0,
+  "pause_start": 21.294999999999998,
+  "pause_end": 33.295,
+  "duration": 60.145,
+  "utterances": [
+   {
+    "uid": "260-123286-0000",
+    "text": "SATURDAY AUGUST FIFTEENTH THE SEA UNBROKEN ALL ROUND NO LAND IN SIGHT",
+    "start_s": 0.0,
+    "end_s": 7.04
+   },
+   {
+    "uid": "260-123286-0001",
+    "text": "THE HORIZON SEEMS EXTREMELY DISTANT",
+    "start_s": 7.64,
+    "end_s": 10.709999999999999
+   },
+   {
+    "uid": "260-123286-0002",
+    "text": "ALL MY DANGER AND SUFFERINGS WERE NEEDED TO STRIKE A SPARK OF HUMAN FEELING OUT OF HIM BUT NOW THAT I AM WELL HIS NATURE HAS RESUMED ITS SWAY",
+    "start_s": 11.309999999999999,
+    "end_s": 21.294999999999998
+   },
+   {
+    "uid": "260-123286-0003",
+    "text": "YOU SEEM ANXIOUS MY UNCLE I SAID SEEING HIM CONTINUALLY WITH HIS GLASS TO HIS EYE ANXIOUS",
+    "start_s": 33.295,
+    "end_s": 40.665
+   },
+   {
+    "uid": "260-123286-0004",
+    "text": "ONE MIGHT BE WITH LESS REASON THAN NOW",
+    "start_s": 41.265,
+    "end_s": 44.730000000000004
+   },
+   {
+    "uid": "260-123286-0005",
+    "text": "I AM NOT COMPLAINING THAT THE RATE IS SLOW BUT THAT THE SEA IS SO WIDE",
+    "start_s": 45.330000000000005,
+    "end_s": 50.14000000000001
+   },
+   {
+    "uid": "260-123286-0006",
+    "text": "WE ARE LOSING TIME AND THE FACT IS I HAVE NOT COME ALL THIS WAY TO TAKE A LITTLE SAIL UPON A POND ON A RAFT",
+    "start_s": 50.74000000000001,
+    "end_s": 58.14500000000001
+   }
+  ],
+  "n_before": 3
+ },
+ {
+  "clip": "260-123286_silence_20s",
+  "chapter": "260-123286",
+  "fill": "silence",
+  "pause_s": 20.0,
+  "pause_start": 21.294999999999998,
+  "pause_end": 41.295,
+  "duration": 68.145,
+  "utterances": [
+   {
+    "uid": "260-123286-0000",
+    "text": "SATURDAY AUGUST FIFTEENTH THE SEA UNBROKEN ALL ROUND NO LAND IN SIGHT",
+    "start_s": 0.0,
+    "end_s": 7.04
+   },
+   {
+    "uid": "260-123286-0001",
+    "text": "THE HORIZON SEEMS EXTREMELY DISTANT",
+    "start_s": 7.64,
+    "end_s": 10.709999999999999
+   },
+   {
+    "uid": "260-123286-0002",
+    "text": "ALL MY DANGER AND SUFFERINGS WERE NEEDED TO STRIKE A SPARK OF HUMAN FEELING OUT OF HIM BUT NOW THAT I AM WELL HIS NATURE HAS RESUMED ITS SWAY",
+    "start_s": 11.309999999999999,
+    "end_s": 21.294999999999998
+   },
+   {
+    "uid": "260-123286-0003",
+    "text": "YOU SEEM ANXIOUS MY UNCLE I SAID SEEING HIM CONTINUALLY WITH HIS GLASS TO HIS EYE ANXIOUS",
+    "start_s": 41.295,
+    "end_s": 48.665
+   },
+   {
+    "uid": "260-123286-0004",
+    "text": "ONE MIGHT BE WITH LESS REASON THAN NOW",
+    "start_s": 49.265,
+    "end_s": 52.730000000000004
+   },
+   {
+    "uid": "260-123286-0005",
+    "text": "I AM NOT COMPLAINING THAT THE RATE IS SLOW BUT THAT THE SEA IS SO WIDE",
+    "start_s": 53.330000000000005,
+    "end_s": 58.14000000000001
+   },
+   {
+    "uid": "260-123286-0006",
+    "text": "WE ARE LOSING TIME AND THE FACT IS I HAVE NOT COME ALL THIS WAY TO TAKE A LITTLE SAIL UPON A POND ON A RAFT",
+    "start_s": 58.74000000000001,
+    "end_s": 66.14500000000001
+   }
+  ],
+  "n_before": 3
+ },
+ {
+  "clip": "260-123286_room_20s",
+  "chapter": "260-123286",
+  "fill": "room",
+  "pause_s": 20.0,
+  "pause_start": 21.294999999999998,
+  "pause_end": 41.295,
+  "duration": 68.145,
+  "utterances": [
+   {
+    "uid": "260-123286-0000",
+    "text": "SATURDAY AUGUST FIFTEENTH THE SEA UNBROKEN ALL ROUND NO LAND IN SIGHT",
+    "start_s": 0.0,
+    "end_s": 7.04
+   },
+   {
+    "uid": "260-123286-0001",
+    "text": "THE HORIZON SEEMS EXTREMELY DISTANT",
+    "start_s": 7.64,
+    "end_s": 10.709999999999999
+   },
+   {
+    "uid": "260-123286-0002",
+    "text": "ALL MY DANGER AND SUFFERINGS WERE NEEDED TO STRIKE A SPARK OF HUMAN FEELING OUT OF HIM BUT NOW THAT I AM WELL HIS NATURE HAS RESUMED ITS SWAY",
+    "start_s": 11.309999999999999,
+    "end_s": 21.294999999999998
+   },
+   {
+    "uid": "260-123286-0003",
+    "text": "YOU SEEM ANXIOUS MY UNCLE I SAID SEEING HIM CONTINUALLY WITH HIS GLASS TO HIS EYE ANXIOUS",
+    "start_s": 41.295,
+    "end_s": 48.665
+   },
+   {
+    "uid": "260-123286-0004",
+    "text": "ONE MIGHT BE WITH LESS REASON THAN NOW",
+    "start_s": 49.265,
+    "end_s": 52.730000000000004
+   },
+   {
+    "uid": "260-123286-0005",
+    "text": "I AM NOT COMPLAINING THAT THE RATE IS SLOW BUT THAT THE SEA IS SO WIDE",
+    "start_s": 53.330000000000005,
+    "end_s": 58.14000000000001
+   },
+   {
+    "uid": "260-123286-0006",
+    "text": "WE ARE LOSING TIME AND THE FACT IS I HAVE NOT COME ALL THIS WAY TO TAKE A LITTLE SAIL UPON A POND ON A RAFT",
+    "start_s": 58.74000000000001,
+    "end_s": 66.14500000000001
+   }
+  ],
+  "n_before": 3
+ },
+ {
+  "clip": "260-123286_bursts_20s",
+  "chapter": "260-123286",
+  "fill": "bursts",
+  "pause_s": 20.0,
+  "pause_start": 21.294999999999998,
+  "pause_end": 41.295,
+  "duration": 68.145,
+  "utterances": [
+   {
+    "uid": "260-123286-0000",
+    "text": "SATURDAY AUGUST FIFTEENTH THE SEA UNBROKEN ALL ROUND NO LAND IN SIGHT",
+    "start_s": 0.0,
+    "end_s": 7.04
+   },
+   {
+    "uid": "260-123286-0001",
+    "text": "THE HORIZON SEEMS EXTREMELY DISTANT",
+    "start_s": 7.64,
+    "end_s": 10.709999999999999
+   },
+   {
+    "uid": "260-123286-0002",
+    "text": "ALL MY DANGER AND SUFFERINGS WERE NEEDED TO STRIKE A SPARK OF HUMAN FEELING OUT OF HIM BUT NOW THAT I AM WELL HIS NATURE HAS RESUMED ITS SWAY",
+    "start_s": 11.309999999999999,
+    "end_s": 21.294999999999998
+   },
+   {
+    "uid": "260-123286-0003",
+    "text": "YOU SEEM ANXIOUS MY UNCLE I SAID SEEING HIM CONTINUALLY WITH HIS GLASS TO HIS EYE ANXIOUS",
+    "start_s": 41.295,
+    "end_s": 48.665
+   },
+   {
+    "uid": "260-123286-0004",
+    "text": "ONE MIGHT BE WITH LESS REASON THAN NOW",
+    "start_s": 49.265,
+    "end_s": 52.730000000000004
+   },
+   {
+    "uid": "260-123286-0005",
+    "text": "I AM NOT COMPLAINING THAT THE RATE IS SLOW BUT THAT THE SEA IS SO WIDE",
+    "start_s": 53.330000000000005,
+    "end_s": 58.14000000000001
+   },
+   {
+    "uid": "260-123286-0006",
+    "text": "WE ARE LOSING TIME AND THE FACT IS I HAVE NOT COME ALL THIS WAY TO TAKE A LITTLE SAIL UPON A POND ON A RAFT",
+    "start_s": 58.74000000000001,
+    "end_s": 66.14500000000001
+   }
+  ],
+  "n_before": 3
+ },
+ {
+  "clip": "4077-13754_silence_12s",
+  "chapter": "4077-13754",
+  "fill": "silence",
+  "pause_s": 12.0,
+  "pause_start": 27.53,
+  "pause_end": 39.53,
+  "duration": 71.235,
+  "utterances": [
+   {
+    "uid": "4077-13754-0000",
+    "text": "THE ARMY FOUND THE PEOPLE IN POVERTY AND LEFT THEM IN COMPARATIVE WEALTH",
+    "start_s": 0.0,
+    "end_s": 4.78
+   },
+   {
+    "uid": "4077-13754-0001",
+    "text": "BUT A WORD FURTHER CONCERNING THE EXPEDITION IN GENERAL",
+    "start_s": 5.38,
+    "end_s": 9.15
+   },
+   {
+    "uid": "4077-13754-0002",
+    "text": "IT WAS THROUGH FLOYD'S ADVICE THAT BUCHANAN ORDERED THE MILITARY EXPEDITION TO UTAH OSTENSIBLY TO INSTALL CERTAIN FEDERAL OFFICIALS AND TO REPRESS AN ALLEGED INFANTILE REBELLION WHICH IN FACT HAD NEVER COME INTO EXISTENCE BUT IN REALITY TO FURTHER THE INTERESTS OF THE SECESSIONISTS",
+    "start_s": 9.75,
+    "end_s": 27.53
+   },
+   {
+    "uid": "4077-13754-0003",
+    "text": "MOREOVER HAD THE PEOPLE BEEN INCLINED TO REBELLION WHAT GREATER OPPORTUNITY COULD THEY HAVE WISHED",
+    "start_s": 39.53,
+    "end_s": 45.21
+   },
+   {
+    "uid": "4077-13754-0004",
+    "text": "ALREADY A NORTH AND A SOUTH WERE TALKED OF WHY NOT SET UP ALSO A WEST",
+    "start_s": 45.81,
+    "end_s": 50.795
+   },
+   {
+    "uid": "4077-13754-0005",
+    "text": "THEY KNEW NO NORTH NO SOUTH NO EAST NO WEST THEY STOOD POSITIVELY BY THE CONSTITUTION AND WOULD HAVE NOTHING TO DO IN THE BLOODY STRIFE BETWEEN BROTHERS UNLESS INDEED THEY WERE SUMMONED BY THE AUTHORITY TO WHICH THEY HAD ALREADY ONCE LOYALLY RESPONDED TO FURNISH MEN AND ARMS FOR THEIR COUNTRY'S NEED",
+    "start_s": 51.395,
+    "end_s": 69.235
+   }
+  ],
+  "n_before": 3
+ },
+ {
+  "clip": "4077-13754_room_12s",
+  "chapter": "4077-13754",
+  "fill": "room",
+  "pause_s": 12.0,
+  "pause_start": 27.53,
+  "pause_end": 39.53,
+  "duration": 71.235,
+  "utterances": [
+   {
+    "uid": "4077-13754-0000",
+    "text": "THE ARMY FOUND THE PEOPLE IN POVERTY AND LEFT THEM IN COMPARATIVE WEALTH",
+    "start_s": 0.0,
+    "end_s": 4.78
+   },
+   {
+    "uid": "4077-13754-0001",
+    "text": "BUT A WORD FURTHER CONCERNING THE EXPEDITION IN GENERAL",
+    "start_s": 5.38,
+    "end_s": 9.15
+   },
+   {
+    "uid": "4077-13754-0002",
+    "text": "IT WAS THROUGH FLOYD'S ADVICE THAT BUCHANAN ORDERED THE MILITARY EXPEDITION TO UTAH OSTENSIBLY TO INSTALL CERTAIN FEDERAL OFFICIALS AND TO REPRESS AN ALLEGED INFANTILE REBELLION WHICH IN FACT HAD NEVER COME INTO EXISTENCE BUT IN REALITY TO FURTHER THE INTERESTS OF THE SECESSIONISTS",
+    "start_s": 9.75,
+    "end_s": 27.53
+   },
+   {
+    "uid": "4077-13754-0003",
+    "text": "MOREOVER HAD THE PEOPLE BEEN INCLINED TO REBELLION WHAT GREATER OPPORTUNITY COULD THEY HAVE WISHED",
+    "start_s": 39.53,
+    "end_s": 45.21
+   },
+   {
+    "uid": "4077-13754-0004",
+    "text": "ALREADY A NORTH AND A SOUTH WERE TALKED OF WHY NOT SET UP ALSO A WEST",
+    "start_s": 45.81,
+    "end_s": 50.795
+   },
+   {
+    "uid": "4077-13754-0005",
+    "text": "THEY KNEW NO NORTH NO SOUTH NO EAST NO WEST THEY STOOD POSITIVELY BY THE CONSTITUTION AND WOULD HAVE NOTHING TO DO IN THE BLOODY STRIFE BETWEEN BROTHERS UNLESS INDEED THEY WERE SUMMONED BY THE AUTHORITY TO WHICH THEY HAD ALREADY ONCE LOYALLY RESPONDED TO FURNISH MEN AND ARMS FOR THEIR COUNTRY'S NEED",
+    "start_s": 51.395,
+    "end_s": 69.235
+   }
+  ],
+  "n_before": 3
+ },
+ {
+  "clip": "4077-13754_bursts_12s",
+  "chapter": "4077-13754",
+  "fill": "bursts",
+  "pause_s": 12.0,
+  "pause_start": 27.53,
+  "pause_end": 39.53,
+  "duration": 71.235,
+  "utterances": [
+   {
+    "uid": "4077-13754-0000",
+    "text": "THE ARMY FOUND THE PEOPLE IN POVERTY AND LEFT THEM IN COMPARATIVE WEALTH",
+    "start_s": 0.0,
+    "end_s": 4.78
+   },
+   {
+    "uid": "4077-13754-0001",
+    "text": "BUT A WORD FURTHER CONCERNING THE EXPEDITION IN GENERAL",
+    "start_s": 5.38,
+    "end_s": 9.15
+   },
+   {
+    "uid": "4077-13754-0002",
+    "text": "IT WAS THROUGH FLOYD'S ADVICE THAT BUCHANAN ORDERED THE MILITARY EXPEDITION TO UTAH OSTENSIBLY TO INSTALL CERTAIN FEDERAL OFFICIALS AND TO REPRESS AN ALLEGED INFANTILE REBELLION WHICH IN FACT HAD NEVER COME INTO EXISTENCE BUT IN REALITY TO FURTHER THE INTERESTS OF THE SECESSIONISTS",
+    "start_s": 9.75,
+    "end_s": 27.53
+   },
+   {
+    "uid": "4077-13754-0003",
+    "text": "MOREOVER HAD THE PEOPLE BEEN INCLINED TO REBELLION WHAT GREATER OPPORTUNITY COULD THEY HAVE WISHED",
+    "start_s": 39.53,
+    "end_s": 45.21
+   },
+   {
+    "uid": "4077-13754-0004",
+    "text": "ALREADY A NORTH AND A SOUTH WERE TALKED OF WHY NOT SET UP ALSO A WEST",
+    "start_s": 45.81,
+    "end_s": 50.795
+   },
+   {
+    "uid": "4077-13754-0005",
+    "text": "THEY KNEW NO NORTH NO SOUTH NO EAST NO WEST THEY STOOD POSITIVELY BY THE CONSTITUTION AND WOULD HAVE NOTHING TO DO IN THE BLOODY STRIFE BETWEEN BROTHERS UNLESS INDEED THEY WERE SUMMONED BY THE AUTHORITY TO WHICH THEY HAD ALREADY ONCE LOYALLY RESPONDED TO FURNISH MEN AND ARMS FOR THEIR COUNTRY'S NEED",
+    "start_s": 51.395,
+    "end_s": 69.235
+   }
+  ],
+  "n_before": 3
+ },
+ {
+  "clip": "4077-13754_silence_20s",
+  "chapter": "4077-13754",
+  "fill": "silence",
+  "pause_s": 20.0,
+  "pause_start": 27.53,
+  "pause_end": 47.53,
+  "duration": 79.235,
+  "utterances": [
+   {
+    "uid": "4077-13754-0000",
+    "text": "THE ARMY FOUND THE PEOPLE IN POVERTY AND LEFT THEM IN COMPARATIVE WEALTH",
+    "start_s": 0.0,
+    "end_s": 4.78
+   },
+   {
+    "uid": "4077-13754-0001",
+    "text": "BUT A WORD FURTHER CONCERNING THE EXPEDITION IN GENERAL",
+    "start_s": 5.38,
+    "end_s": 9.15
+   },
+   {
+    "uid": "4077-13754-0002",
+    "text": "IT WAS THROUGH FLOYD'S ADVICE THAT BUCHANAN ORDERED THE MILITARY EXPEDITION TO UTAH OSTENSIBLY TO INSTALL CERTAIN FEDERAL OFFICIALS AND TO REPRESS AN ALLEGED INFANTILE REBELLION WHICH IN FACT HAD NEVER COME INTO EXISTENCE BUT IN REALITY TO FURTHER THE INTERESTS OF THE SECESSIONISTS",
+    "start_s": 9.75,
+    "end_s": 27.53
+   },
+   {
+    "uid": "4077-13754-0003",
+    "text": "MOREOVER HAD THE PEOPLE BEEN INCLINED TO REBELLION WHAT GREATER OPPORTUNITY COULD THEY HAVE WISHED",
+    "start_s": 47.53,
+    "end_s": 53.21
+   },
+   {
+    "uid": "4077-13754-0004",
+    "text": "ALREADY A NORTH AND A SOUTH WERE TALKED OF WHY NOT SET UP ALSO A WEST",
+    "start_s": 53.81,
+    "end_s": 58.795
+   },
+   {
+    "uid": "4077-13754-0005",
+    "text": "THEY KNEW NO NORTH NO SOUTH NO EAST NO WEST THEY STOOD POSITIVELY BY THE CONSTITUTION AND WOULD HAVE NOTHING TO DO IN THE BLOODY STRIFE BETWEEN BROTHERS UNLESS INDEED THEY WERE SUMMONED BY THE AUTHORITY TO WHICH THEY HAD ALREADY ONCE LOYALLY RESPONDED TO FURNISH MEN AND ARMS FOR THEIR COUNTRY'S NEED",
+    "start_s": 59.395,
+    "end_s": 77.235
+   }
+  ],
+  "n_before": 3
+ },
+ {
+  "clip": "4077-13754_room_20s",
+  "chapter": "4077-13754",
+  "fill": "room",
+  "pause_s": 20.0,
+  "pause_start": 27.53,
+  "pause_end": 47.53,
+  "duration": 79.235,
+  "utterances": [
+   {
+    "uid": "4077-13754-0000",
+    "text": "THE ARMY FOUND THE PEOPLE IN POVERTY AND LEFT THEM IN COMPARATIVE WEALTH",
+    "start_s": 0.0,
+    "end_s": 4.78
+   },
+   {
+    "uid": "4077-13754-0001",
+    "text": "BUT A WORD FURTHER CONCERNING THE EXPEDITION IN GENERAL",
+    "start_s": 5.38,
+    "end_s": 9.15
+   },
+   {
+    "uid": "4077-13754-0002",
+    "text": "IT WAS THROUGH FLOYD'S ADVICE THAT BUCHANAN ORDERED THE MILITARY EXPEDITION TO UTAH OSTENSIBLY TO INSTALL CERTAIN FEDERAL OFFICIALS AND TO REPRESS AN ALLEGED INFANTILE REBELLION WHICH IN FACT HAD NEVER COME INTO EXISTENCE BUT IN REALITY TO FURTHER THE INTERESTS OF THE SECESSIONISTS",
+    "start_s": 9.75,
+    "end_s": 27.53
+   },
+   {
+    "uid": "4077-13754-0003",
+    "text": "MOREOVER HAD THE PEOPLE BEEN INCLINED TO REBELLION WHAT GREATER OPPORTUNITY COULD THEY HAVE WISHED",
+    "start_s": 47.53,
+    "end_s": 53.21
+   },
+   {
+    "uid": "4077-13754-0004",
+    "text": "ALREADY A NORTH AND A SOUTH WERE TALKED OF WHY NOT SET UP ALSO A WEST",
+    "start_s": 53.81,
+    "end_s": 58.795
+   },
+   {
+    "uid": "4077-13754-0005",
+    "text": "THEY KNEW NO NORTH NO SOUTH NO EAST NO WEST THEY STOOD POSITIVELY BY THE CONSTITUTION AND WOULD HAVE NOTHING TO DO IN THE BLOODY STRIFE BETWEEN BROTHERS UNLESS INDEED THEY WERE SUMMONED BY THE AUTHORITY TO WHICH THEY HAD ALREADY ONCE LOYALLY RESPONDED TO FURNISH MEN AND ARMS FOR THEIR COUNTRY'S NEED",
+    "start_s": 59.395,
+    "end_s": 77.235
+   }
+  ],
+  "n_before": 3
+ },
+ {
+  "clip": "4077-13754_bursts_20s",
+  "chapter": "4077-13754",
+  "fill": "bursts",
+  "pause_s": 20.0,
+  "pause_start": 27.53,
+  "pause_end": 47.53,
+  "duration": 79.235,
+  "utterances": [
+   {
+    "uid": "4077-13754-0000",
+    "text": "THE ARMY FOUND THE PEOPLE IN POVERTY AND LEFT THEM IN COMPARATIVE WEALTH",
+    "start_s": 0.0,
+    "end_s": 4.78
+   },
+   {
+    "uid": "4077-13754-0001",
+    "text": "BUT A WORD FURTHER CONCERNING THE EXPEDITION IN GENERAL",
+    "start_s": 5.38,
+    "end_s": 9.15
+   },
+   {
+    "uid": "4077-13754-0002",
+    "text": "IT WAS THROUGH FLOYD'S ADVICE THAT BUCHANAN ORDERED THE MILITARY EXPEDITION TO UTAH OSTENSIBLY TO INSTALL CERTAIN FEDERAL OFFICIALS AND TO REPRESS AN ALLEGED INFANTILE REBELLION WHICH IN FACT HAD NEVER COME INTO EXISTENCE BUT IN REALITY TO FURTHER THE INTERESTS OF THE SECESSIONISTS",
+    "start_s": 9.75,
+    "end_s": 27.53
+   },
+   {
+    "uid": "4077-13754-0003",
+    "text": "MOREOVER HAD THE PEOPLE BEEN INCLINED TO REBELLION WHAT GREATER OPPORTUNITY COULD THEY HAVE WISHED",
+    "start_s": 47.53,
+    "end_s": 53.21
+   },
+   {
+    "uid": "4077-13754-0004",
+    "text": "ALREADY A NORTH AND A SOUTH WERE TALKED OF WHY NOT SET UP ALSO A WEST",
+    "start_s": 53.81,
+    "end_s": 58.795
+   },
+   {
+    "uid": "4077-13754-0005",
+    "text": "THEY KNEW NO NORTH NO SOUTH NO EAST NO WEST THEY STOOD POSITIVELY BY THE CONSTITUTION AND WOULD HAVE NOTHING TO DO IN THE BLOODY STRIFE BETWEEN BROTHERS UNLESS INDEED THEY WERE SUMMONED BY THE AUTHORITY TO WHICH THEY HAD ALREADY ONCE LOYALLY RESPONDED TO FURNISH MEN AND ARMS FOR THEIR COUNTRY'S NEED",
+    "start_s": 59.395,
+    "end_s": 77.235
+   }
+  ],
+  "n_before": 3
+ },
+ {
+  "clip": "4970-29095_silence_12s",
+  "chapter": "4970-29095",
+  "fill": "silence",
+  "pause_s": 12.0,
+  "pause_start": 17.375,
+  "pause_end": 29.375,
+  "duration": 57.685,
+  "utterances": [
+   {
+    "uid": "4970-29095-0000",
+    "text": "SHE WAS TIRED OF OTHER THINGS",
+    "start_s": 0.0,
+    "end_s": 2.865
+   },
+   {
+    "uid": "4970-29095-0001",
+    "text": "SHE TRIED THIS MORNING AN AIR OR TWO UPON THE PIANO SANG A SIMPLE SONG IN A SWEET BUT SLIGHTLY METALLIC VOICE AND THEN SEATING HERSELF BY THE OPEN WINDOW READ PHILIP'S LETTER",
+    "start_s": 3.4650000000000003,
+    "end_s": 17.375
+   },
+   {
+    "uid": "4970-29095-0002",
+    "text": "WELL MOTHER SAID THE YOUNG STUDENT LOOKING UP WITH A SHADE OF IMPATIENCE",
+    "start_s": 29.375,
+    "end_s": 34.855000000000004
+   },
+   {
+    "uid": "4970-29095-0003",
+    "text": "I HOPE THEE TOLD THE ELDERS THAT FATHER AND I ARE RESPONSIBLE FOR THE PIANO AND THAT MUCH AS THEE LOVES MUSIC THEE IS NEVER IN THE ROOM WHEN IT IS PLAYED",
+    "start_s": 35.455000000000005,
+    "end_s": 45.47500000000001
+   },
+   {
+    "uid": "4970-29095-0004",
+    "text": "I HEARD FATHER TELL COUSIN ABNER THAT HE WAS WHIPPED SO OFTEN FOR WHISTLING WHEN HE WAS A BOY THAT HE WAS DETERMINED TO HAVE WHAT COMPENSATION HE COULD GET NOW",
+    "start_s": 46.07500000000001,
+    "end_s": 55.68500000000001
+   }
+  ],
+  "n_before": 2
+ },
+ {
+  "clip": "4970-29095_room_12s",
+  "chapter": "4970-29095",
+  "fill": "room",
+  "pause_s": 12.0,
+  "pause_start": 17.375,
+  "pause_end": 29.375,
+  "duration": 57.685,
+  "utterances": [
+   {
+    "uid": "4970-29095-0000",
+    "text": "SHE WAS TIRED OF OTHER THINGS",
+    "start_s": 0.0,
+    "end_s": 2.865
+   },
+   {
+    "uid": "4970-29095-0001",
+    "text": "SHE TRIED THIS MORNING AN AIR OR TWO UPON THE PIANO SANG A SIMPLE SONG IN A SWEET BUT SLIGHTLY METALLIC VOICE AND THEN SEATING HERSELF BY THE OPEN WINDOW READ PHILIP'S LETTER",
+    "start_s": 3.4650000000000003,
+    "end_s": 17.375
+   },
+   {
+    "uid": "4970-29095-0002",
+    "text": "WELL MOTHER SAID THE YOUNG STUDENT LOOKING UP WITH A SHADE OF IMPATIENCE",
+    "start_s": 29.375,
+    "end_s": 34.855000000000004
+   },
+   {
+    "uid": "4970-29095-0003",
+    "text": "I HOPE THEE TOLD THE ELDERS THAT FATHER AND I ARE RESPONSIBLE FOR THE PIANO AND THAT MUCH AS THEE LOVES MUSIC THEE IS NEVER IN THE ROOM WHEN IT IS PLAYED",
+    "start_s": 35.455000000000005,
+    "end_s": 45.47500000000001
+   },
+   {
+    "uid": "4970-29095-0004",
+    "text": "I HEARD FATHER TELL COUSIN ABNER THAT HE WAS WHIPPED SO OFTEN FOR WHISTLING WHEN HE WAS A BOY THAT HE WAS DETERMINED TO HAVE WHAT COMPENSATION HE COULD GET NOW",
+    "start_s": 46.07500000000001,
+    "end_s": 55.68500000000001
+   }
+  ],
+  "n_before": 2
+ },
+ {
+  "clip": "4970-29095_bursts_12s",
+  "chapter": "4970-29095",
+  "fill": "bursts",
+  "pause_s": 12.0,
+  "pause_start": 17.375,
+  "pause_end": 29.375,
+  "duration": 57.685,
+  "utterances": [
+   {
+    "uid": "4970-29095-0000",
+    "text": "SHE WAS TIRED OF OTHER THINGS",
+    "start_s": 0.0,
+    "end_s": 2.865
+   },
+   {
+    "uid": "4970-29095-0001",
+    "text": "SHE TRIED THIS MORNING AN AIR OR TWO UPON THE PIANO SANG A SIMPLE SONG IN A SWEET BUT SLIGHTLY METALLIC VOICE AND THEN SEATING HERSELF BY THE OPEN WINDOW READ PHILIP'S LETTER",
+    "start_s": 3.4650000000000003,
+    "end_s": 17.375
+   },
+   {
+    "uid": "4970-29095-0002",
+    "text": "WELL MOTHER SAID THE YOUNG STUDENT LOOKING UP WITH A SHADE OF IMPATIENCE",
+    "start_s": 29.375,
+    "end_s": 34.855000000000004
+   },
+   {
+    "uid": "4970-29095-0003",
+    "text": "I HOPE THEE TOLD THE ELDERS THAT FATHER AND I ARE RESPONSIBLE FOR THE PIANO AND THAT MUCH AS THEE LOVES MUSIC THEE IS NEVER IN THE ROOM WHEN IT IS PLAYED",
+    "start_s": 35.455000000000005,
+    "end_s": 45.47500000000001
+   },
+   {
+    "uid": "4970-29095-0004",
+    "text": "I HEARD FATHER TELL COUSIN ABNER THAT HE WAS WHIPPED SO OFTEN FOR WHISTLING WHEN HE WAS A BOY THAT HE WAS DETERMINED TO HAVE WHAT COMPENSATION HE COULD GET NOW",
+    "start_s": 46.07500000000001,
+    "end_s": 55.68500000000001
+   }
+  ],
+  "n_before": 2
+ },
+ {
+  "clip": "4970-29095_silence_20s",
+  "chapter": "4970-29095",
+  "fill": "silence",
+  "pause_s": 20.0,
+  "pause_start": 17.375,
+  "pause_end": 37.375,
+  "duration": 65.685,
+  "utterances": [
+   {
+    "uid": "4970-29095-0000",
+    "text": "SHE WAS TIRED OF OTHER THINGS",
+    "start_s": 0.0,
+    "end_s": 2.865
+   },
+   {
+    "uid": "4970-29095-0001",
+    "text": "SHE TRIED THIS MORNING AN AIR OR TWO UPON THE PIANO SANG A SIMPLE SONG IN A SWEET BUT SLIGHTLY METALLIC VOICE AND THEN SEATING HERSELF BY THE OPEN WINDOW READ PHILIP'S LETTER",
+    "start_s": 3.4650000000000003,
+    "end_s": 17.375
+   },
+   {
+    "uid": "4970-29095-0002",
+    "text": "WELL MOTHER SAID THE YOUNG STUDENT LOOKING UP WITH A SHADE OF IMPATIENCE",
+    "start_s": 37.375,
+    "end_s": 42.855000000000004
+   },
+   {
+    "uid": "4970-29095-0003",
+    "text": "I HOPE THEE TOLD THE ELDERS THAT FATHER AND I ARE RESPONSIBLE FOR THE PIANO AND THAT MUCH AS THEE LOVES MUSIC THEE IS NEVER IN THE ROOM WHEN IT IS PLAYED",
+    "start_s": 43.455000000000005,
+    "end_s": 53.47500000000001
+   },
+   {
+    "uid": "4970-29095-0004",
+    "text": "I HEARD FATHER TELL COUSIN ABNER THAT HE WAS WHIPPED SO OFTEN FOR WHISTLING WHEN HE WAS A BOY THAT HE WAS DETERMINED TO HAVE WHAT COMPENSATION HE COULD GET NOW",
+    "start_s": 54.07500000000001,
+    "end_s": 63.68500000000001
+   }
+  ],
+  "n_before": 2
+ },
+ {
+  "clip": "4970-29095_room_20s",
+  "chapter": "4970-29095",
+  "fill": "room",
+  "pause_s": 20.0,
+  "pause_start": 17.375,
+  "pause_end": 37.375,
+  "duration": 65.685,
+  "utterances": [
+   {
+    "uid": "4970-29095-0000",
+    "text": "SHE WAS TIRED OF OTHER THINGS",
+    "start_s": 0.0,
+    "end_s": 2.865
+   },
+   {
+    "uid": "4970-29095-0001",
+    "text": "SHE TRIED THIS MORNING AN AIR OR TWO UPON THE PIANO SANG A SIMPLE SONG IN A SWEET BUT SLIGHTLY METALLIC VOICE AND THEN SEATING HERSELF BY THE OPEN WINDOW READ PHILIP'S LETTER",
+    "start_s": 3.4650000000000003,
+    "end_s": 17.375
+   },
+   {
+    "uid": "4970-29095-0002",
+    "text": "WELL MOTHER SAID THE YOUNG STUDENT LOOKING UP WITH A SHADE OF IMPATIENCE",
+    "start_s": 37.375,
+    "end_s": 42.855000000000004
+   },
+   {
+    "uid": "4970-29095-0003",
+    "text": "I HOPE THEE TOLD THE ELDERS THAT FATHER AND I ARE RESPONSIBLE FOR THE PIANO AND THAT MUCH AS THEE LOVES MUSIC THEE IS NEVER IN THE ROOM WHEN IT IS PLAYED",
+    "start_s": 43.455000000000005,
+    "end_s": 53.47500000000001
+   },
+   {
+    "uid": "4970-29095-0004",
+    "text": "I HEARD FATHER TELL COUSIN ABNER THAT HE WAS WHIPPED SO OFTEN FOR WHISTLING WHEN HE WAS A BOY THAT HE WAS DETERMINED TO HAVE WHAT COMPENSATION HE COULD GET NOW",
+    "start_s": 54.07500000000001,
+    "end_s": 63.68500000000001
+   }
+  ],
+  "n_before": 2
+ },
+ {
+  "clip": "4970-29095_bursts_20s",
+  "chapter": "4970-29095",
+  "fill": "bursts",
+  "pause_s": 20.0,
+  "pause_start": 17.375,
+  "pause_end": 37.375,
+  "duration": 65.685,
+  "utterances": [
+   {
+    "uid": "4970-29095-0000",
+    "text": "SHE WAS TIRED OF OTHER THINGS",
+    "start_s": 0.0,
+    "end_s": 2.865
+   },
+   {
+    "uid": "4970-29095-0001",
+    "text": "SHE TRIED THIS MORNING AN AIR OR TWO UPON THE PIANO SANG A SIMPLE SONG IN A SWEET BUT SLIGHTLY METALLIC VOICE AND THEN SEATING HERSELF BY THE OPEN WINDOW READ PHILIP'S LETTER",
+    "start_s": 3.4650000000000003,
+    "end_s": 17.375
+   },
+   {
+    "uid": "4970-29095-0002",
+    "text": "WELL MOTHER SAID THE YOUNG STUDENT LOOKING UP WITH A SHADE OF IMPATIENCE",
+    "start_s": 37.375,
+    "end_s": 42.855000000000004
+   },
+   {
+    "uid": "4970-29095-0003",
+    "text": "I HOPE THEE TOLD THE ELDERS THAT FATHER AND I ARE RESPONSIBLE FOR THE PIANO AND THAT MUCH AS THEE LOVES MUSIC THEE IS NEVER IN THE ROOM WHEN IT IS PLAYED",
+    "start_s": 43.455000000000005,
+    "end_s": 53.47500000000001
+   },
+   {
+    "uid": "4970-29095-0004",
+    "text": "I HEARD FATHER TELL COUSIN ABNER THAT HE WAS WHIPPED SO OFTEN FOR WHISTLING WHEN HE WAS A BOY THAT HE WAS DETERMINED TO HAVE WHAT COMPENSATION HE COULD GET NOW",
+    "start_s": 54.07500000000001,
+    "end_s": 63.68500000000001
+   }
+  ],
+  "n_before": 2
+ },
+ {
+  "clip": "61-70968_silence_12s",
+  "chapter": "61-70968",
+  "fill": "silence",
+  "pause_s": 12.0,
+  "pause_start": 17.6,
+  "pause_end": 29.6,
+  "duration": 48.84,
+  "utterances": [
+   {
+    "uid": "61-70968-0000",
+    "text": "HE BEGAN A CONFUSED COMPLAINT AGAINST THE WIZARD WHO HAD VANISHED BEHIND THE CURTAIN ON THE LEFT",
+    "start_s": 0.0,
+    "end_s": 4.905
+   },
+   {
+    "uid": "61-70968-0001",
+    "text": "GIVE NOT SO EARNEST A MIND TO THESE MUMMERIES CHILD",
+    "start_s": 5.505,
+    "end_s": 9.115
+   },
+   {
+    "uid": "61-70968-0002",
+    "text": "A GOLDEN FORTUNE AND A HAPPY LIFE",
+    "start_s": 9.715,
+    "end_s": 12.685
+   },
+   {
+    "uid": "61-70968-0003",
+    "text": "HE WAS LIKE UNTO MY FATHER IN A WAY AND YET WAS NOT MY FATHER",
+    "start_s": 13.285,
+    "end_s": 17.6
+   },
+   {
+    "uid": "61-70968-0004",
+    "text": "ALSO THERE WAS A STRIPLING PAGE WHO TURNED INTO A MAID",
+    "start_s": 29.6,
+    "end_s": 33.485
+   },
+   {
+    "uid": "61-70968-0005",
+    "text": "THIS WAS SO SWEET A LADY SIR AND IN SOME MANNER I DO THINK SHE DIED",
+    "start_s": 34.085,
+    "end_s": 39.155
+   },
+   {
+    "uid": "61-70968-0006",
+    "text": "BUT THEN THE PICTURE WAS GONE AS QUICKLY AS IT CAME",
+    "start_s": 39.755,
+    "end_s": 42.690000000000005
+   },
+   {
+    "uid": "61-70968-0007",
+    "text": "SISTER NELL DO YOU HEAR THESE MARVELS",
+    "start_s": 43.290000000000006,
+    "end_s": 46.84
+   }
+  ],
+  "n_before": 4
+ },
+ {
+  "clip": "61-70968_room_12s",
+  "chapter": "61-70968",
+  "fill": "room",
+  "pause_s": 12.0,
+  "pause_start": 17.6,
+  "pause_end": 29.6,
+  "duration": 48.84,
+  "utterances": [
+   {
+    "uid": "61-70968-0000",
+    "text": "HE BEGAN A CONFUSED COMPLAINT AGAINST THE WIZARD WHO HAD VANISHED BEHIND THE CURTAIN ON THE LEFT",
+    "start_s": 0.0,
+    "end_s": 4.905
+   },
+   {
+    "uid": "61-70968-0001",
+    "text": "GIVE NOT SO EARNEST A MIND TO THESE MUMMERIES CHILD",
+    "start_s": 5.505,
+    "end_s": 9.115
+   },
+   {
+    "uid": "61-70968-0002",
+    "text": "A GOLDEN FORTUNE AND A HAPPY LIFE",
+    "start_s": 9.715,
+    "end_s": 12.685
+   },
+   {
+    "uid": "61-70968-0003",
+    "text": "HE WAS LIKE UNTO MY FATHER IN A WAY AND YET WAS NOT MY FATHER",
+    "start_s": 13.285,
+    "end_s": 17.6
+   },
+   {
+    "uid": "61-70968-0004",
+    "text": "ALSO THERE WAS A STRIPLING PAGE WHO TURNED INTO A MAID",
+    "start_s": 29.6,
+    "end_s": 33.485
+   },
+   {
+    "uid": "61-70968-0005",
+    "text": "THIS WAS SO SWEET A LADY SIR AND IN SOME MANNER I DO THINK SHE DIED",
+    "start_s": 34.085,
+    "end_s": 39.155
+   },
+   {
+    "uid": "61-70968-0006",
+    "text": "BUT THEN THE PICTURE WAS GONE AS QUICKLY AS IT CAME",
+    "start_s": 39.755,
+    "end_s": 42.690000000000005
+   },
+   {
+    "uid": "61-70968-0007",
+    "text": "SISTER NELL DO YOU HEAR THESE MARVELS",
+    "start_s": 43.290000000000006,
+    "end_s": 46.84
+   }
+  ],
+  "n_before": 4
+ },
+ {
+  "clip": "61-70968_bursts_12s",
+  "chapter": "61-70968",
+  "fill": "bursts",
+  "pause_s": 12.0,
+  "pause_start": 17.6,
+  "pause_end": 29.6,
+  "duration": 48.84,
+  "utterances": [
+   {
+    "uid": "61-70968-0000",
+    "text": "HE BEGAN A CONFUSED COMPLAINT AGAINST THE WIZARD WHO HAD VANISHED BEHIND THE CURTAIN ON THE LEFT",
+    "start_s": 0.0,
+    "end_s": 4.905
+   },
+   {
+    "uid": "61-70968-0001",
+    "text": "GIVE NOT SO EARNEST A MIND TO THESE MUMMERIES CHILD",
+    "start_s": 5.505,
+    "end_s": 9.115
+   },
+   {
+    "uid": "61-70968-0002",
+    "text": "A GOLDEN FORTUNE AND A HAPPY LIFE",
+    "start_s": 9.715,
+    "end_s": 12.685
+   },
+   {
+    "uid": "61-70968-0003",
+    "text": "HE WAS LIKE UNTO MY FATHER IN A WAY AND YET WAS NOT MY FATHER",
+    "start_s": 13.285,
+    "end_s": 17.6
+   },
+   {
+    "uid": "61-70968-0004",
+    "text": "ALSO THERE WAS A STRIPLING PAGE WHO TURNED INTO A MAID",
+    "start_s": 29.6,
+    "end_s": 33.485
+   },
+   {
+    "uid": "61-70968-0005",
+    "text": "THIS WAS SO SWEET A LADY SIR AND IN SOME MANNER I DO THINK SHE DIED",
+    "start_s": 34.085,
+    "end_s": 39.155
+   },
+   {
+    "uid": "61-70968-0006",
+    "text": "BUT THEN THE PICTURE WAS GONE AS QUICKLY AS IT CAME",
+    "start_s": 39.755,
+    "end_s": 42.690000000000005
+   },
+   {
+    "uid": "61-70968-0007",
+    "text": "SISTER NELL DO YOU HEAR THESE MARVELS",
+    "start_s": 43.290000000000006,
+    "end_s": 46.84
+   }
+  ],
+  "n_before": 4
+ },
+ {
+  "clip": "61-70968_silence_20s",
+  "chapter": "61-70968",
+  "fill": "silence",
+  "pause_s": 20.0,
+  "pause_start": 17.6,
+  "pause_end": 37.6,
+  "duration": 56.84,
+  "utterances": [
+   {
+    "uid": "61-70968-0000",
+    "text": "HE BEGAN A CONFUSED COMPLAINT AGAINST THE WIZARD WHO HAD VANISHED BEHIND THE CURTAIN ON THE LEFT",
+    "start_s": 0.0,
+    "end_s": 4.905
+   },
+   {
+    "uid": "61-70968-0001",
+    "text": "GIVE NOT SO EARNEST A MIND TO THESE MUMMERIES CHILD",
+    "start_s": 5.505,
+    "end_s": 9.115
+   },
+   {
+    "uid": "61-70968-0002",
+    "text": "A GOLDEN FORTUNE AND A HAPPY LIFE",
+    "start_s": 9.715,
+    "end_s": 12.685
+   },
+   {
+    "uid": "61-70968-0003",
+    "text": "HE WAS LIKE UNTO MY FATHER IN A WAY AND YET WAS NOT MY FATHER",
+    "start_s": 13.285,
+    "end_s": 17.6
+   },
+   {
+    "uid": "61-70968-0004",
+    "text": "ALSO THERE WAS A STRIPLING PAGE WHO TURNED INTO A MAID",
+    "start_s": 37.6,
+    "end_s": 41.485
+   },
+   {
+    "uid": "61-70968-0005",
+    "text": "THIS WAS SO SWEET A LADY SIR AND IN SOME MANNER I DO THINK SHE DIED",
+    "start_s": 42.085,
+    "end_s": 47.155
+   },
+   {
+    "uid": "61-70968-0006",
+    "text": "BUT THEN THE PICTURE WAS GONE AS QUICKLY AS IT CAME",
+    "start_s": 47.755,
+    "end_s": 50.690000000000005
+   },
+   {
+    "uid": "61-70968-0007",
+    "text": "SISTER NELL DO YOU HEAR THESE MARVELS",
+    "start_s": 51.290000000000006,
+    "end_s": 54.84
+   }
+  ],
+  "n_before": 4
+ },
+ {
+  "clip": "61-70968_room_20s",
+  "chapter": "61-70968",
+  "fill": "room",
+  "pause_s": 20.0,
+  "pause_start": 17.6,
+  "pause_end": 37.6,
+  "duration": 56.84,
+  "utterances": [
+   {
+    "uid": "61-70968-0000",
+    "text": "HE BEGAN A CONFUSED COMPLAINT AGAINST THE WIZARD WHO HAD VANISHED BEHIND THE CURTAIN ON THE LEFT",
+    "start_s": 0.0,
+    "end_s": 4.905
+   },
+   {
+    "uid": "61-70968-0001",
+    "text": "GIVE NOT SO EARNEST A MIND TO THESE MUMMERIES CHILD",
+    "start_s": 5.505,
+    "end_s": 9.115
+   },
+   {
+    "uid": "61-70968-0002",
+    "text": "A GOLDEN FORTUNE AND A HAPPY LIFE",
+    "start_s": 9.715,
+    "end_s": 12.685
+   },
+   {
+    "uid": "61-70968-0003",
+    "text": "HE WAS LIKE UNTO MY FATHER IN A WAY AND YET WAS NOT MY FATHER",
+    "start_s": 13.285,
+    "end_s": 17.6
+   },
+   {
+    "uid": "61-70968-0004",
+    "text": "ALSO THERE WAS A STRIPLING PAGE WHO TURNED INTO A MAID",
+    "start_s": 37.6,
+    "end_s": 41.485
+   },
+   {
+    "uid": "61-70968-0005",
+    "text": "THIS WAS SO SWEET A LADY SIR AND IN SOME MANNER I DO THINK SHE DIED",
+    "start_s": 42.085,
+    "end_s": 47.155
+   },
+   {
+    "uid": "61-70968-0006",
+    "text": "BUT THEN THE PICTURE WAS GONE AS QUICKLY AS IT CAME",
+    "start_s": 47.755,
+    "end_s": 50.690000000000005
+   },
+   {
+    "uid": "61-70968-0007",
+    "text": "SISTER NELL DO YOU HEAR THESE MARVELS",
+    "start_s": 51.290000000000006,
+    "end_s": 54.84
+   }
+  ],
+  "n_before": 4
+ },
+ {
+  "clip": "61-70968_bursts_20s",
+  "chapter": "61-70968",
+  "fill": "bursts",
+  "pause_s": 20.0,
+  "pause_start": 17.6,
+  "pause_end": 37.6,
+  "duration": 56.84,
+  "utterances": [
+   {
+    "uid": "61-70968-0000",
+    "text": "HE BEGAN A CONFUSED COMPLAINT AGAINST THE WIZARD WHO HAD VANISHED BEHIND THE CURTAIN ON THE LEFT",
+    "start_s": 0.0,
+    "end_s": 4.905
+   },
+   {
+    "uid": "61-70968-0001",
+    "text": "GIVE NOT SO EARNEST A MIND TO THESE MUMMERIES CHILD",
+    "start_s": 5.505,
+    "end_s": 9.115
+   },
+   {
+    "uid": "61-70968-0002",
+    "text": "A GOLDEN FORTUNE AND A HAPPY LIFE",
+    "start_s": 9.715,
+    "end_s": 12.685
+   },
+   {
+    "uid": "61-70968-0003",
+    "text": "HE WAS LIKE UNTO MY FATHER IN A WAY AND YET WAS NOT MY FATHER",
+    "start_s": 13.285,
+    "end_s": 17.6
+   },
+   {
+    "uid": "61-70968-0004",
+    "text": "ALSO THERE WAS A STRIPLING PAGE WHO TURNED INTO A MAID",
+    "start_s": 37.6,
+    "end_s": 41.485
+   },
+   {
+    "uid": "61-70968-0005",
+    "text": "THIS WAS SO SWEET A LADY SIR AND IN SOME MANNER I DO THINK SHE DIED",
+    "start_s": 42.085,
+    "end_s": 47.155
+   },
+   {
+    "uid": "61-70968-0006",
+    "text": "BUT THEN THE PICTURE WAS GONE AS QUICKLY AS IT CAME",
+    "start_s": 47.755,
+    "end_s": 50.690000000000005
+   },
+   {
+    "uid": "61-70968-0007",
+    "text": "SISTER NELL DO YOU HEAR THESE MARVELS",
+    "start_s": 51.290000000000006,
+    "end_s": 54.84
+   }
+  ],
+  "n_before": 4
+ },
+ {
+  "clip": "8224-274381_silence_12s",
+  "chapter": "8224-274381",
+  "fill": "silence",
+  "pause_s": 12.0,
+  "pause_start": 17.74,
+  "pause_end": 29.74,
+  "duration": 54.19,
+  "utterances": [
+   {
+    "uid": "8224-274381-0000",
+    "text": "THOUGH THROWN INTO PRISON FOR THIS ENTERPRISE AND DETAINED SOME TIME HE WAS NOT DISCOURAGED BUT STILL CONTINUED BY HIS COUNTENANCE AND PROTECTION TO INFUSE SPIRIT INTO THE DISTRESSED ROYALISTS",
+    "start_s": 0.0,
+    "end_s": 17.74
+   },
+   {
+    "uid": "8224-274381-0001",
+    "text": "AMONG OTHER PERSONS OF DISTINCTION WHO UNITED THEMSELVES TO HIM WAS LORD NAPIER OF MERCHISTON SON OF THE FAMOUS INVENTOR OF THE LOGARITHMS THE PERSON TO WHOM THE TITLE OF A GREAT MAN IS MORE JUSTLY DUE THAN TO ANY OTHER WHOM HIS COUNTRY EVER PRODUCED",
+    "start_s": 29.74,
+    "end_s": 52.19
+   }
+  ],
+  "n_before": 1
+ },
+ {
+  "clip": "8224-274381_room_12s",
+  "chapter": "8224-274381",
+  "fill": "room",
+  "pause_s": 12.0,
+  "pause_start": 17.74,
+  "pause_end": 29.74,
+  "duration": 54.19,
+  "utterances": [
+   {
+    "uid": "8224-274381-0000",
+    "text": "THOUGH THROWN INTO PRISON FOR THIS ENTERPRISE AND DETAINED SOME TIME HE WAS NOT DISCOURAGED BUT STILL CONTINUED BY HIS COUNTENANCE AND PROTECTION TO INFUSE SPIRIT INTO THE DISTRESSED ROYALISTS",
+    "start_s": 0.0,
+    "end_s": 17.74
+   },
+   {
+    "uid": "8224-274381-0001",
+    "text": "AMONG OTHER PERSONS OF DISTINCTION WHO UNITED THEMSELVES TO HIM WAS LORD NAPIER OF MERCHISTON SON OF THE FAMOUS INVENTOR OF THE LOGARITHMS THE PERSON TO WHOM THE TITLE OF A GREAT MAN IS MORE JUSTLY DUE THAN TO ANY OTHER WHOM HIS COUNTRY EVER PRODUCED",
+    "start_s": 29.74,
+    "end_s": 52.19
+   }
+  ],
+  "n_before": 1
+ },
+ {
+  "clip": "8224-274381_bursts_12s",
+  "chapter": "8224-274381",
+  "fill": "bursts",
+  "pause_s": 12.0,
+  "pause_start": 17.74,
+  "pause_end": 29.74,
+  "duration": 54.19,
+  "utterances": [
+   {
+    "uid": "8224-274381-0000",
+    "text": "THOUGH THROWN INTO PRISON FOR THIS ENTERPRISE AND DETAINED SOME TIME HE WAS NOT DISCOURAGED BUT STILL CONTINUED BY HIS COUNTENANCE AND PROTECTION TO INFUSE SPIRIT INTO THE DISTRESSED ROYALISTS",
+    "start_s": 0.0,
+    "end_s": 17.74
+   },
+   {
+    "uid": "8224-274381-0001",
+    "text": "AMONG OTHER PERSONS OF DISTINCTION WHO UNITED THEMSELVES TO HIM WAS LORD NAPIER OF MERCHISTON SON OF THE FAMOUS INVENTOR OF THE LOGARITHMS THE PERSON TO WHOM THE TITLE OF A GREAT MAN IS MORE JUSTLY DUE THAN TO ANY OTHER WHOM HIS COUNTRY EVER PRODUCED",
+    "start_s": 29.74,
+    "end_s": 52.19
+   }
+  ],
+  "n_before": 1
+ },
+ {
+  "clip": "8224-274381_silence_20s",
+  "chapter": "8224-274381",
+  "fill": "silence",
+  "pause_s": 20.0,
+  "pause_start": 17.74,
+  "pause_end": 37.739999999999995,
+  "duration": 62.19,
+  "utterances": [
+   {
+    "uid": "8224-274381-0000",
+    "text": "THOUGH THROWN INTO PRISON FOR THIS ENTERPRISE AND DETAINED SOME TIME HE WAS NOT DISCOURAGED BUT STILL CONTINUED BY HIS COUNTENANCE AND PROTECTION TO INFUSE SPIRIT INTO THE DISTRESSED ROYALISTS",
+    "start_s": 0.0,
+    "end_s": 17.74
+   },
+   {
+    "uid": "8224-274381-0001",
+    "text": "AMONG OTHER PERSONS OF DISTINCTION WHO UNITED THEMSELVES TO HIM WAS LORD NAPIER OF MERCHISTON SON OF THE FAMOUS INVENTOR OF THE LOGARITHMS THE PERSON TO WHOM THE TITLE OF A GREAT MAN IS MORE JUSTLY DUE THAN TO ANY OTHER WHOM HIS COUNTRY EVER PRODUCED",
+    "start_s": 37.739999999999995,
+    "end_s": 60.19
+   }
+  ],
+  "n_before": 1
+ },
+ {
+  "clip": "8224-274381_room_20s",
+  "chapter": "8224-274381",
+  "fill": "room",
+  "pause_s": 20.0,
+  "pause_start": 17.74,
+  "pause_end": 37.739999999999995,
+  "duration": 62.19,
+  "utterances": [
+   {
+    "uid": "8224-274381-0000",
+    "text": "THOUGH THROWN INTO PRISON FOR THIS ENTERPRISE AND DETAINED SOME TIME HE WAS NOT DISCOURAGED BUT STILL CONTINUED BY HIS COUNTENANCE AND PROTECTION TO INFUSE SPIRIT INTO THE DISTRESSED ROYALISTS",
+    "start_s": 0.0,
+    "end_s": 17.74
+   },
+   {
+    "uid": "8224-274381-0001",
+    "text": "AMONG OTHER PERSONS OF DISTINCTION WHO UNITED THEMSELVES TO HIM WAS LORD NAPIER OF MERCHISTON SON OF THE FAMOUS INVENTOR OF THE LOGARITHMS THE PERSON TO WHOM THE TITLE OF A GREAT MAN IS MORE JUSTLY DUE THAN TO ANY OTHER WHOM HIS COUNTRY EVER PRODUCED",
+    "start_s": 37.739999999999995,
+    "end_s": 60.19
+   }
+  ],
+  "n_before": 1
+ },
+ {
+  "clip": "8224-274381_bursts_20s",
+  "chapter": "8224-274381",
+  "fill": "bursts",
+  "pause_s": 20.0,
+  "pause_start": 17.74,
+  "pause_end": 37.739999999999995,
+  "duration": 62.19,
+  "utterances": [
+   {
+    "uid": "8224-274381-0000",
+    "text": "THOUGH THROWN INTO PRISON FOR THIS ENTERPRISE AND DETAINED SOME TIME HE WAS NOT DISCOURAGED BUT STILL CONTINUED BY HIS COUNTENANCE AND PROTECTION TO INFUSE SPIRIT INTO THE DISTRESSED ROYALISTS",
+    "start_s": 0.0,
+    "end_s": 17.74
+   },
+   {
+    "uid": "8224-274381-0001",
+    "text": "AMONG OTHER PERSONS OF DISTINCTION WHO UNITED THEMSELVES TO HIM WAS LORD NAPIER OF MERCHISTON SON OF THE FAMOUS INVENTOR OF THE LOGARITHMS THE PERSON TO WHOM THE TITLE OF A GREAT MAN IS MORE JUSTLY DUE THAN TO ANY OTHER WHOM HIS COUNTRY EVER PRODUCED",
+    "start_s": 37.739999999999995,
+    "end_s": 60.19
+   }
+  ],
+  "n_before": 1
+ },
+ {
+  "clip": "8224-274384_silence_12s",
+  "chapter": "8224-274384",
+  "fill": "silence",
+  "pause_s": 12.0,
+  "pause_start": 28.534999999999997,
+  "pause_end": 40.535,
+  "duration": 56.82,
+  "utterances": [
+   {
+    "uid": "8224-274384-0000",
+    "text": "HE PASSED THROUGH HENLEY SAINT ALBANS AND CAME SO NEAR TO LONDON AS HARROW ON THE HILL",
+    "start_s": 0.0,
+    "end_s": 7.605
+   },
+   {
+    "uid": "8224-274384-0001",
+    "text": "THE SCOTTISH GENERALS AND COMMISSIONERS AFFECTED GREAT SURPRISE ON THE APPEARANCE OF THE KING AND THOUGH THEY PAID HIM ALL THE EXTERIOR RESPECT DUE TO HIS DIGNITY THEY INSTANTLY SET A GUARD UPON HIM UNDER COLOR OF PROTECTION AND MADE HIM IN REALITY A PRISONER",
+    "start_s": 8.205,
+    "end_s": 28.534999999999997
+   },
+   {
+    "uid": "8224-274384-0002",
+    "text": "THEY INFORMED THE ENGLISH PARLIAMENT OF THIS UNEXPECTED INCIDENT AND ASSURED THEM THAT THEY HAD ENTERED INTO NO PRIVATE TREATY WITH THE KING",
+    "start_s": 40.535,
+    "end_s": 50.349999999999994
+   },
+   {
+    "uid": "8224-274384-0003",
+    "text": "OR HATH HE GIVEN US ANY GIFT",
+    "start_s": 50.949999999999996,
+    "end_s": 54.81999999999999
+   }
+  ],
+  "n_before": 2
+ },
+ {
+  "clip": "8224-274384_room_12s",
+  "chapter": "8224-274384",
+  "fill": "room",
+  "pause_s": 12.0,
+  "pause_start": 28.534999999999997,
+  "pause_end": 40.535,
+  "duration": 56.82,
+  "utterances": [
+   {
+    "uid": "8224-274384-0000",
+    "text": "HE PASSED THROUGH HENLEY SAINT ALBANS AND CAME SO NEAR TO LONDON AS HARROW ON THE HILL",
+    "start_s": 0.0,
+    "end_s": 7.605
+   },
+   {
+    "uid": "8224-274384-0001",
+    "text": "THE SCOTTISH GENERALS AND COMMISSIONERS AFFECTED GREAT SURPRISE ON THE APPEARANCE OF THE KING AND THOUGH THEY PAID HIM ALL THE EXTERIOR RESPECT DUE TO HIS DIGNITY THEY INSTANTLY SET A GUARD UPON HIM UNDER COLOR OF PROTECTION AND MADE HIM IN REALITY A PRISONER",
+    "start_s": 8.205,
+    "end_s": 28.534999999999997
+   },
+   {
+    "uid": "8224-274384-0002",
+    "text": "THEY INFORMED THE ENGLISH PARLIAMENT OF THIS UNEXPECTED INCIDENT AND ASSURED THEM THAT THEY HAD ENTERED INTO NO PRIVATE TREATY WITH THE KING",
+    "start_s": 40.535,
+    "end_s": 50.349999999999994
+   },
+   {
+    "uid": "8224-274384-0003",
+    "text": "OR HATH HE GIVEN US ANY GIFT",
+    "start_s": 50.949999999999996,
+    "end_s": 54.81999999999999
+   }
+  ],
+  "n_before": 2
+ },
+ {
+  "clip": "8224-274384_bursts_12s",
+  "chapter": "8224-274384",
+  "fill": "bursts",
+  "pause_s": 12.0,
+  "pause_start": 28.534999999999997,
+  "pause_end": 40.535,
+  "duration": 56.82,
+  "utterances": [
+   {
+    "uid": "8224-274384-0000",
+    "text": "HE PASSED THROUGH HENLEY SAINT ALBANS AND CAME SO NEAR TO LONDON AS HARROW ON THE HILL",
+    "start_s": 0.0,
+    "end_s": 7.605
+   },
+   {
+    "uid": "8224-274384-0001",
+    "text": "THE SCOTTISH GENERALS AND COMMISSIONERS AFFECTED GREAT SURPRISE ON THE APPEARANCE OF THE KING AND THOUGH THEY PAID HIM ALL THE EXTERIOR RESPECT DUE TO HIS DIGNITY THEY INSTANTLY SET A GUARD UPON HIM UNDER COLOR OF PROTECTION AND MADE HIM IN REALITY A PRISONER",
+    "start_s": 8.205,
+    "end_s": 28.534999999999997
+   },
+   {
+    "uid": "8224-274384-0002",
+    "text": "THEY INFORMED THE ENGLISH PARLIAMENT OF THIS UNEXPECTED INCIDENT AND ASSURED THEM THAT THEY HAD ENTERED INTO NO PRIVATE TREATY WITH THE KING",
+    "start_s": 40.535,
+    "end_s": 50.349999999999994
+   },
+   {
+    "uid": "8224-274384-0003",
+    "text": "OR HATH HE GIVEN US ANY GIFT",
+    "start_s": 50.949999999999996,
+    "end_s": 54.81999999999999
+   }
+  ],
+  "n_before": 2
+ },
+ {
+  "clip": "8224-274384_silence_20s",
+  "chapter": "8224-274384",
+  "fill": "silence",
+  "pause_s": 20.0,
+  "pause_start": 28.534999999999997,
+  "pause_end": 48.535,
+  "duration": 64.82,
+  "utterances": [
+   {
+    "uid": "8224-274384-0000",
+    "text": "HE PASSED THROUGH HENLEY SAINT ALBANS AND CAME SO NEAR TO LONDON AS HARROW ON THE HILL",
+    "start_s": 0.0,
+    "end_s": 7.605
+   },
+   {
+    "uid": "8224-274384-0001",
+    "text": "THE SCOTTISH GENERALS AND COMMISSIONERS AFFECTED GREAT SURPRISE ON THE APPEARANCE OF THE KING AND THOUGH THEY PAID HIM ALL THE EXTERIOR RESPECT DUE TO HIS DIGNITY THEY INSTANTLY SET A GUARD UPON HIM UNDER COLOR OF PROTECTION AND MADE HIM IN REALITY A PRISONER",
+    "start_s": 8.205,
+    "end_s": 28.534999999999997
+   },
+   {
+    "uid": "8224-274384-0002",
+    "text": "THEY INFORMED THE ENGLISH PARLIAMENT OF THIS UNEXPECTED INCIDENT AND ASSURED THEM THAT THEY HAD ENTERED INTO NO PRIVATE TREATY WITH THE KING",
+    "start_s": 48.535,
+    "end_s": 58.349999999999994
+   },
+   {
+    "uid": "8224-274384-0003",
+    "text": "OR HATH HE GIVEN US ANY GIFT",
+    "start_s": 58.949999999999996,
+    "end_s": 62.81999999999999
+   }
+  ],
+  "n_before": 2
+ },
+ {
+  "clip": "8224-274384_room_20s",
+  "chapter": "8224-274384",
+  "fill": "room",
+  "pause_s": 20.0,
+  "pause_start": 28.534999999999997,
+  "pause_end": 48.535,
+  "duration": 64.82,
+  "utterances": [
+   {
+    "uid": "8224-274384-0000",
+    "text": "HE PASSED THROUGH HENLEY SAINT ALBANS AND CAME SO NEAR TO LONDON AS HARROW ON THE HILL",
+    "start_s": 0.0,
+    "end_s": 7.605
+   },
+   {
+    "uid": "8224-274384-0001",
+    "text": "THE SCOTTISH GENERALS AND COMMISSIONERS AFFECTED GREAT SURPRISE ON THE APPEARANCE OF THE KING AND THOUGH THEY PAID HIM ALL THE EXTERIOR RESPECT DUE TO HIS DIGNITY THEY INSTANTLY SET A GUARD UPON HIM UNDER COLOR OF PROTECTION AND MADE HIM IN REALITY A PRISONER",
+    "start_s": 8.205,
+    "end_s": 28.534999999999997
+   },
+   {
+    "uid": "8224-274384-0002",
+    "text": "THEY INFORMED THE ENGLISH PARLIAMENT OF THIS UNEXPECTED INCIDENT AND ASSURED THEM THAT THEY HAD ENTERED INTO NO PRIVATE TREATY WITH THE KING",
+    "start_s": 48.535,
+    "end_s": 58.349999999999994
+   },
+   {
+    "uid": "8224-274384-0003",
+    "text": "OR HATH HE GIVEN US ANY GIFT",
+    "start_s": 58.949999999999996,
+    "end_s": 62.81999999999999
+   }
+  ],
+  "n_before": 2
+ },
+ {
+  "clip": "8224-274384_bursts_20s",
+  "chapter": "8224-274384",
+  "fill": "bursts",
+  "pause_s": 20.0,
+  "pause_start": 28.534999999999997,
+  "pause_end": 48.535,
+  "duration": 64.82,
+  "utterances": [
+   {
+    "uid": "8224-274384-0000",
+    "text": "HE PASSED THROUGH HENLEY SAINT ALBANS AND CAME SO NEAR TO LONDON AS HARROW ON THE HILL",
+    "start_s": 0.0,
+    "end_s": 7.605
+   },
+   {
+    "uid": "8224-274384-0001",
+    "text": "THE SCOTTISH GENERALS AND COMMISSIONERS AFFECTED GREAT SURPRISE ON THE APPEARANCE OF THE KING AND THOUGH THEY PAID HIM ALL THE EXTERIOR RESPECT DUE TO HIS DIGNITY THEY INSTANTLY SET A GUARD UPON HIM UNDER COLOR OF PROTECTION AND MADE HIM IN REALITY A PRISONER",
+    "start_s": 8.205,
+    "end_s": 28.534999999999997
+   },
+   {
+    "uid": "8224-274384-0002",
+    "text": "THEY INFORMED THE ENGLISH PARLIAMENT OF THIS UNEXPECTED INCIDENT AND ASSURED THEM THAT THEY HAD ENTERED INTO NO PRIVATE TREATY WITH THE KING",
+    "start_s": 48.535,
+    "end_s": 58.349999999999994
+   },
+   {
+    "uid": "8224-274384-0003",
+    "text": "OR HATH HE GIVEN US ANY GIFT",
+    "start_s": 58.949999999999996,
+    "end_s": 62.81999999999999
+   }
+  ],
+  "n_before": 2
+ },
+ {
+  "clip": "8230-279154_silence_12s",
+  "chapter": "8230-279154",
+  "fill": "silence",
+  "pause_s": 12.0,
+  "pause_start": 8.805,
+  "pause_end": 20.805,
+  "duration": 57.26,
+  "utterances": [
+   {
+    "uid": "8230-279154-0000",
+    "text": "THE ANALYSIS OF KNOWLEDGE WILL OCCUPY US UNTIL THE END OF THE THIRTEENTH LECTURE AND IS THE MOST DIFFICULT PART OF OUR WHOLE ENTERPRISE",
+    "start_s": 0.0,
+    "end_s": 8.805
+   },
+   {
+    "uid": "8230-279154-0001",
+    "text": "WHAT IS CALLED PERCEPTION DIFFERS FROM SENSATION BY THE FACT THAT THE SENSATIONAL INGREDIENTS BRING UP HABITUAL ASSOCIATES IMAGES AND EXPECTATIONS OF THEIR USUAL CORRELATES ALL OF WHICH ARE SUBJECTIVELY INDISTINGUISHABLE FROM THE SENSATION",
+    "start_s": 20.805,
+    "end_s": 38.185
+   },
+   {
+    "uid": "8230-279154-0002",
+    "text": "WHETHER OR NOT THIS PRINCIPLE IS LIABLE TO EXCEPTIONS EVERYONE WOULD AGREE THAT IS HAS A BROAD MEASURE OF TRUTH THOUGH THE WORD EXACTLY MIGHT SEEM AN OVERSTATEMENT AND IT MIGHT SEEM MORE CORRECT TO SAY THAT IDEAS APPROXIMATELY REPRESENT IMPRESSIONS",
+    "start_s": 38.785000000000004,
+    "end_s": 55.260000000000005
+   }
+  ],
+  "n_before": 1
+ },
+ {
+  "clip": "8230-279154_room_12s",
+  "chapter": "8230-279154",
+  "fill": "room",
+  "pause_s": 12.0,
+  "pause_start": 8.805,
+  "pause_end": 20.805,
+  "duration": 57.26,
+  "utterances": [
+   {
+    "uid": "8230-279154-0000",
+    "text": "THE ANALYSIS OF KNOWLEDGE WILL OCCUPY US UNTIL THE END OF THE THIRTEENTH LECTURE AND IS THE MOST DIFFICULT PART OF OUR WHOLE ENTERPRISE",
+    "start_s": 0.0,
+    "end_s": 8.805
+   },
+   {
+    "uid": "8230-279154-0001",
+    "text": "WHAT IS CALLED PERCEPTION DIFFERS FROM SENSATION BY THE FACT THAT THE SENSATIONAL INGREDIENTS BRING UP HABITUAL ASSOCIATES IMAGES AND EXPECTATIONS OF THEIR USUAL CORRELATES ALL OF WHICH ARE SUBJECTIVELY INDISTINGUISHABLE FROM THE SENSATION",
+    "start_s": 20.805,
+    "end_s": 38.185
+   },
+   {
+    "uid": "8230-279154-0002",
+    "text": "WHETHER OR NOT THIS PRINCIPLE IS LIABLE TO EXCEPTIONS EVERYONE WOULD AGREE THAT IS HAS A BROAD MEASURE OF TRUTH THOUGH THE WORD EXACTLY MIGHT SEEM AN OVERSTATEMENT AND IT MIGHT SEEM MORE CORRECT TO SAY THAT IDEAS APPROXIMATELY REPRESENT IMPRESSIONS",
+    "start_s": 38.785000000000004,
+    "end_s": 55.260000000000005
+   }
+  ],
+  "n_before": 1
+ },
+ {
+  "clip": "8230-279154_bursts_12s",
+  "chapter": "8230-279154",
+  "fill": "bursts",
+  "pause_s": 12.0,
+  "pause_start": 8.805,
+  "pause_end": 20.805,
+  "duration": 57.26,
+  "utterances": [
+   {
+    "uid": "8230-279154-0000",
+    "text": "THE ANALYSIS OF KNOWLEDGE WILL OCCUPY US UNTIL THE END OF THE THIRTEENTH LECTURE AND IS THE MOST DIFFICULT PART OF OUR WHOLE ENTERPRISE",
+    "start_s": 0.0,
+    "end_s": 8.805
+   },
+   {
+    "uid": "8230-279154-0001",
+    "text": "WHAT IS CALLED PERCEPTION DIFFERS FROM SENSATION BY THE FACT THAT THE SENSATIONAL INGREDIENTS BRING UP HABITUAL ASSOCIATES IMAGES AND EXPECTATIONS OF THEIR USUAL CORRELATES ALL OF WHICH ARE SUBJECTIVELY INDISTINGUISHABLE FROM THE SENSATION",
+    "start_s": 20.805,
+    "end_s": 38.185
+   },
+   {
+    "uid": "8230-279154-0002",
+    "text": "WHETHER OR NOT THIS PRINCIPLE IS LIABLE TO EXCEPTIONS EVERYONE WOULD AGREE THAT IS HAS A BROAD MEASURE OF TRUTH THOUGH THE WORD EXACTLY MIGHT SEEM AN OVERSTATEMENT AND IT MIGHT SEEM MORE CORRECT TO SAY THAT IDEAS APPROXIMATELY REPRESENT IMPRESSIONS",
+    "start_s": 38.785000000000004,
+    "end_s": 55.260000000000005
+   }
+  ],
+  "n_before": 1
+ },
+ {
+  "clip": "8230-279154_silence_20s",
+  "chapter": "8230-279154",
+  "fill": "silence",
+  "pause_s": 20.0,
+  "pause_start": 8.805,
+  "pause_end": 28.805,
+  "duration": 65.26,
+  "utterances": [
+   {
+    "uid": "8230-279154-0000",
+    "text": "THE ANALYSIS OF KNOWLEDGE WILL OCCUPY US UNTIL THE END OF THE THIRTEENTH LECTURE AND IS THE MOST DIFFICULT PART OF OUR WHOLE ENTERPRISE",
+    "start_s": 0.0,
+    "end_s": 8.805
+   },
+   {
+    "uid": "8230-279154-0001",
+    "text": "WHAT IS CALLED PERCEPTION DIFFERS FROM SENSATION BY THE FACT THAT THE SENSATIONAL INGREDIENTS BRING UP HABITUAL ASSOCIATES IMAGES AND EXPECTATIONS OF THEIR USUAL CORRELATES ALL OF WHICH ARE SUBJECTIVELY INDISTINGUISHABLE FROM THE SENSATION",
+    "start_s": 28.805,
+    "end_s": 46.185
+   },
+   {
+    "uid": "8230-279154-0002",
+    "text": "WHETHER OR NOT THIS PRINCIPLE IS LIABLE TO EXCEPTIONS EVERYONE WOULD AGREE THAT IS HAS A BROAD MEASURE OF TRUTH THOUGH THE WORD EXACTLY MIGHT SEEM AN OVERSTATEMENT AND IT MIGHT SEEM MORE CORRECT TO SAY THAT IDEAS APPROXIMATELY REPRESENT IMPRESSIONS",
+    "start_s": 46.785000000000004,
+    "end_s": 63.260000000000005
+   }
+  ],
+  "n_before": 1
+ },
+ {
+  "clip": "8230-279154_room_20s",
+  "chapter": "8230-279154",
+  "fill": "room",
+  "pause_s": 20.0,
+  "pause_start": 8.805,
+  "pause_end": 28.805,
+  "duration": 65.26,
+  "utterances": [
+   {
+    "uid": "8230-279154-0000",
+    "text": "THE ANALYSIS OF KNOWLEDGE WILL OCCUPY US UNTIL THE END OF THE THIRTEENTH LECTURE AND IS THE MOST DIFFICULT PART OF OUR WHOLE ENTERPRISE",
+    "start_s": 0.0,
+    "end_s": 8.805
+   },
+   {
+    "uid": "8230-279154-0001",
+    "text": "WHAT IS CALLED PERCEPTION DIFFERS FROM SENSATION BY THE FACT THAT THE SENSATIONAL INGREDIENTS BRING UP HABITUAL ASSOCIATES IMAGES AND EXPECTATIONS OF THEIR USUAL CORRELATES ALL OF WHICH ARE SUBJECTIVELY INDISTINGUISHABLE FROM THE SENSATION",
+    "start_s": 28.805,
+    "end_s": 46.185
+   },
+   {
+    "uid": "8230-279154-0002",
+    "text": "WHETHER OR NOT THIS PRINCIPLE IS LIABLE TO EXCEPTIONS EVERYONE WOULD AGREE THAT IS HAS A BROAD MEASURE OF TRUTH THOUGH THE WORD EXACTLY MIGHT SEEM AN OVERSTATEMENT AND IT MIGHT SEEM MORE CORRECT TO SAY THAT IDEAS APPROXIMATELY REPRESENT IMPRESSIONS",
+    "start_s": 46.785000000000004,
+    "end_s": 63.260000000000005
+   }
+  ],
+  "n_before": 1
+ },
+ {
+  "clip": "8230-279154_bursts_20s",
+  "chapter": "8230-279154",
+  "fill": "bursts",
+  "pause_s": 20.0,
+  "pause_start": 8.805,
+  "pause_end": 28.805,
+  "duration": 65.26,
+  "utterances": [
+   {
+    "uid": "8230-279154-0000",
+    "text": "THE ANALYSIS OF KNOWLEDGE WILL OCCUPY US UNTIL THE END OF THE THIRTEENTH LECTURE AND IS THE MOST DIFFICULT PART OF OUR WHOLE ENTERPRISE",
+    "start_s": 0.0,
+    "end_s": 8.805
+   },
+   {
+    "uid": "8230-279154-0001",
+    "text": "WHAT IS CALLED PERCEPTION DIFFERS FROM SENSATION BY THE FACT THAT THE SENSATIONAL INGREDIENTS BRING UP HABITUAL ASSOCIATES IMAGES AND EXPECTATIONS OF THEIR USUAL CORRELATES ALL OF WHICH ARE SUBJECTIVELY INDISTINGUISHABLE FROM THE SENSATION",
+    "start_s": 28.805,
+    "end_s": 46.185
+   },
+   {
+    "uid": "8230-279154-0002",
+    "text": "WHETHER OR NOT THIS PRINCIPLE IS LIABLE TO EXCEPTIONS EVERYONE WOULD AGREE THAT IS HAS A BROAD MEASURE OF TRUTH THOUGH THE WORD EXACTLY MIGHT SEEM AN OVERSTATEMENT AND IT MIGHT SEEM MORE CORRECT TO SAY THAT IDEAS APPROXIMATELY REPRESENT IMPRESSIONS",
+    "start_s": 46.785000000000004,
+    "end_s": 63.260000000000005
+   }
+  ],
+  "n_before": 1
+ },
+ {
+  "clip": "8555-292519_silence_12s",
+  "chapter": "8555-292519",
+  "fill": "silence",
+  "pause_s": 12.0,
+  "pause_start": 36.32,
+  "pause_end": 48.32,
+  "duration": 67.31,
+  "utterances": [
+   {
+    "uid": "8555-292519-0000",
+    "text": "BRIGHTER THAN EARLY DAWN'S MOST BRILLIANT DYE ARE BLOWN CLEAR BANDS OF COLOR THROUGH THE SKY THAT SWIRL AND SWEEP AND MEET TO BREAK AND FOAM LIKE RAINBOW VEILS UPON A BUBBLE'S DOME",
+    "start_s": 0.0,
+    "end_s": 14.9
+   },
+   {
+    "uid": "8555-292519-0001",
+    "text": "GUIDED BY YOU HOW WE MIGHT STROLL TOWARDS DEATH OUR ONLY MUSIC ONE ANOTHER'S BREATH THROUGH GARDENS INTIMATE WITH HOLLYHOCKS WHERE SILENT POPPIES BURN BETWEEN THE ROCKS BY POOLS WHERE BIRCHES BEND TO CONFIDANTS ABOVE GREEN WATERS SCUMMED WITH LILY PLANTS",
+    "start_s": 15.5,
+    "end_s": 36.32
+   },
+   {
+    "uid": "8555-292519-0002",
+    "text": "VENICE",
+    "start_s": 48.32,
+    "end_s": 50.13
+   },
+   {
+    "uid": "8555-292519-0003",
+    "text": "IN A SUNSET GLOWING OF CRIMSON AND GOLD SHE LIES THE GLORY OF THE WORLD A BEACHED KING'S GALLEY WHOSE SAILS ARE FURLED WHO IS HUNG WITH TAPESTRIES RICH AND OLD",
+    "start_s": 50.730000000000004,
+    "end_s": 65.31
+   }
+  ],
+  "n_before": 2
+ },
+ {
+  "clip": "8555-292519_room_12s",
+  "chapter": "8555-292519",
+  "fill": "room",
+  "pause_s": 12.0,
+  "pause_start": 36.32,
+  "pause_end": 48.32,
+  "duration": 67.31,
+  "utterances": [
+   {
+    "uid": "8555-292519-0000",
+    "text": "BRIGHTER THAN EARLY DAWN'S MOST BRILLIANT DYE ARE BLOWN CLEAR BANDS OF COLOR THROUGH THE SKY THAT SWIRL AND SWEEP AND MEET TO BREAK AND FOAM LIKE RAINBOW VEILS UPON A BUBBLE'S DOME",
+    "start_s": 0.0,
+    "end_s": 14.9
+   },
+   {
+    "uid": "8555-292519-0001",
+    "text": "GUIDED BY YOU HOW WE MIGHT STROLL TOWARDS DEATH OUR ONLY MUSIC ONE ANOTHER'S BREATH THROUGH GARDENS INTIMATE WITH HOLLYHOCKS WHERE SILENT POPPIES BURN BETWEEN THE ROCKS BY POOLS WHERE BIRCHES BEND TO CONFIDANTS ABOVE GREEN WATERS SCUMMED WITH LILY PLANTS",
+    "start_s": 15.5,
+    "end_s": 36.32
+   },
+   {
+    "uid": "8555-292519-0002",
+    "text": "VENICE",
+    "start_s": 48.32,
+    "end_s": 50.13
+   },
+   {
+    "uid": "8555-292519-0003",
+    "text": "IN A SUNSET GLOWING OF CRIMSON AND GOLD SHE LIES THE GLORY OF THE WORLD A BEACHED KING'S GALLEY WHOSE SAILS ARE FURLED WHO IS HUNG WITH TAPESTRIES RICH AND OLD",
+    "start_s": 50.730000000000004,
+    "end_s": 65.31
+   }
+  ],
+  "n_before": 2
+ },
+ {
+  "clip": "8555-292519_bursts_12s",
+  "chapter": "8555-292519",
+  "fill": "bursts",
+  "pause_s": 12.0,
+  "pause_start": 36.32,
+  "pause_end": 48.32,
+  "duration": 67.31,
+  "utterances": [
+   {
+    "uid": "8555-292519-0000",
+    "text": "BRIGHTER THAN EARLY DAWN'S MOST BRILLIANT DYE ARE BLOWN CLEAR BANDS OF COLOR THROUGH THE SKY THAT SWIRL AND SWEEP AND MEET TO BREAK AND FOAM LIKE RAINBOW VEILS UPON A BUBBLE'S DOME",
+    "start_s": 0.0,
+    "end_s": 14.9
+   },
+   {
+    "uid": "8555-292519-0001",
+    "text": "GUIDED BY YOU HOW WE MIGHT STROLL TOWARDS DEATH OUR ONLY MUSIC ONE ANOTHER'S BREATH THROUGH GARDENS INTIMATE WITH HOLLYHOCKS WHERE SILENT POPPIES BURN BETWEEN THE ROCKS BY POOLS WHERE BIRCHES BEND TO CONFIDANTS ABOVE GREEN WATERS SCUMMED WITH LILY PLANTS",
+    "start_s": 15.5,
+    "end_s": 36.32
+   },
+   {
+    "uid": "8555-292519-0002",
+    "text": "VENICE",
+    "start_s": 48.32,
+    "end_s": 50.13
+   },
+   {
+    "uid": "8555-292519-0003",
+    "text": "IN A SUNSET GLOWING OF CRIMSON AND GOLD SHE LIES THE GLORY OF THE WORLD A BEACHED KING'S GALLEY WHOSE SAILS ARE FURLED WHO IS HUNG WITH TAPESTRIES RICH AND OLD",
+    "start_s": 50.730000000000004,
+    "end_s": 65.31
+   }
+  ],
+  "n_before": 2
+ },
+ {
+  "clip": "8555-292519_silence_20s",
+  "chapter": "8555-292519",
+  "fill": "silence",
+  "pause_s": 20.0,
+  "pause_start": 36.32,
+  "pause_end": 56.32,
+  "duration": 75.31,
+  "utterances": [
+   {
+    "uid": "8555-292519-0000",
+    "text": "BRIGHTER THAN EARLY DAWN'S MOST BRILLIANT DYE ARE BLOWN CLEAR BANDS OF COLOR THROUGH THE SKY THAT SWIRL AND SWEEP AND MEET TO BREAK AND FOAM LIKE RAINBOW VEILS UPON A BUBBLE'S DOME",
+    "start_s": 0.0,
+    "end_s": 14.9
+   },
+   {
+    "uid": "8555-292519-0001",
+    "text": "GUIDED BY YOU HOW WE MIGHT STROLL TOWARDS DEATH OUR ONLY MUSIC ONE ANOTHER'S BREATH THROUGH GARDENS INTIMATE WITH HOLLYHOCKS WHERE SILENT POPPIES BURN BETWEEN THE ROCKS BY POOLS WHERE BIRCHES BEND TO CONFIDANTS ABOVE GREEN WATERS SCUMMED WITH LILY PLANTS",
+    "start_s": 15.5,
+    "end_s": 36.32
+   },
+   {
+    "uid": "8555-292519-0002",
+    "text": "VENICE",
+    "start_s": 56.32,
+    "end_s": 58.13
+   },
+   {
+    "uid": "8555-292519-0003",
+    "text": "IN A SUNSET GLOWING OF CRIMSON AND GOLD SHE LIES THE GLORY OF THE WORLD A BEACHED KING'S GALLEY WHOSE SAILS ARE FURLED WHO IS HUNG WITH TAPESTRIES RICH AND OLD",
+    "start_s": 58.730000000000004,
+    "end_s": 73.31
+   }
+  ],
+  "n_before": 2
+ },
+ {
+  "clip": "8555-292519_room_20s",
+  "chapter": "8555-292519",
+  "fill": "room",
+  "pause_s": 20.0,
+  "pause_start": 36.32,
+  "pause_end": 56.32,
+  "duration": 75.31,
+  "utterances": [
+   {
+    "uid": "8555-292519-0000",
+    "text": "BRIGHTER THAN EARLY DAWN'S MOST BRILLIANT DYE ARE BLOWN CLEAR BANDS OF COLOR THROUGH THE SKY THAT SWIRL AND SWEEP AND MEET TO BREAK AND FOAM LIKE RAINBOW VEILS UPON A BUBBLE'S DOME",
+    "start_s": 0.0,
+    "end_s": 14.9
+   },
+   {
+    "uid": "8555-292519-0001",
+    "text": "GUIDED BY YOU HOW WE MIGHT STROLL TOWARDS DEATH OUR ONLY MUSIC ONE ANOTHER'S BREATH THROUGH GARDENS INTIMATE WITH HOLLYHOCKS WHERE SILENT POPPIES BURN BETWEEN THE ROCKS BY POOLS WHERE BIRCHES BEND TO CONFIDANTS ABOVE GREEN WATERS SCUMMED WITH LILY PLANTS",
+    "start_s": 15.5,
+    "end_s": 36.32
+   },
+   {
+    "uid": "8555-292519-0002",
+    "text": "VENICE",
+    "start_s": 56.32,
+    "end_s": 58.13
+   },
+   {
+    "uid": "8555-292519-0003",
+    "text": "IN A SUNSET GLOWING OF CRIMSON AND GOLD SHE LIES THE GLORY OF THE WORLD A BEACHED KING'S GALLEY WHOSE SAILS ARE FURLED WHO IS HUNG WITH TAPESTRIES RICH AND OLD",
+    "start_s": 58.730000000000004,
+    "end_s": 73.31
+   }
+  ],
+  "n_before": 2
+ },
+ {
+  "clip": "8555-292519_bursts_20s",
+  "chapter": "8555-292519",
+  "fill": "bursts",
+  "pause_s": 20.0,
+  "pause_start": 36.32,
+  "pause_end": 56.32,
+  "duration": 75.31,
+  "utterances": [
+   {
+    "uid": "8555-292519-0000",
+    "text": "BRIGHTER THAN EARLY DAWN'S MOST BRILLIANT DYE ARE BLOWN CLEAR BANDS OF COLOR THROUGH THE SKY THAT SWIRL AND SWEEP AND MEET TO BREAK AND FOAM LIKE RAINBOW VEILS UPON A BUBBLE'S DOME",
+    "start_s": 0.0,
+    "end_s": 14.9
+   },
+   {
+    "uid": "8555-292519-0001",
+    "text": "GUIDED BY YOU HOW WE MIGHT STROLL TOWARDS DEATH OUR ONLY MUSIC ONE ANOTHER'S BREATH THROUGH GARDENS INTIMATE WITH HOLLYHOCKS WHERE SILENT POPPIES BURN BETWEEN THE ROCKS BY POOLS WHERE BIRCHES BEND TO CONFIDANTS ABOVE GREEN WATERS SCUMMED WITH LILY PLANTS",
+    "start_s": 15.5,
+    "end_s": 36.32
+   },
+   {
+    "uid": "8555-292519-0002",
+    "text": "VENICE",
+    "start_s": 56.32,
+    "end_s": 58.13
+   },
+   {
+    "uid": "8555-292519-0003",
+    "text": "IN A SUNSET GLOWING OF CRIMSON AND GOLD SHE LIES THE GLORY OF THE WORLD A BEACHED KING'S GALLEY WHOSE SAILS ARE FURLED WHO IS HUNG WITH TAPESTRIES RICH AND OLD",
+    "start_s": 58.730000000000004,
+    "end_s": 73.31
+   }
+  ],
+  "n_before": 2
+ }
+]

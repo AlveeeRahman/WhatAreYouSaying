@@ -1,6 +1,8 @@
 (install-and-use)=
 # Install and use
 
+## Setup and first run
+
 ```{include} ../README.md
 :start-after: "## Install and use"
 :end-before: "## How it works"

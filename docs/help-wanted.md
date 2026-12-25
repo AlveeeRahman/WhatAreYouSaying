@@ -1,12 +1,12 @@
 # Help wanted
 
-WAYS is at version 0.4.1 and open to contributors. These are the open pieces of work, each sized so one person can own it. Read [CONTRIBUTING.md](../CONTRIBUTING.md) first, and open an issue before starting anything bigger than a fix so we can agree on the approach.
+WAYS is at version 1.0.0 and open to contributors. These are the open pieces of work, each sized so one person can own it. Read [CONTRIBUTING.md](../CONTRIBUTING.md) first, and open an issue before starting anything bigger than a fix so we can agree on the approach.
 
 ## Good first issues
 
 ### A CI workflow
 
-The commands are fixed: `make test` (the CPU suite, about half a minute) and `make lint` (ruff). A GitHub Actions workflow should run both on pull requests, on Linux, with CPU torch (`make install` uses CPU torch by default). The two end-to-end HTTP checks need a GPU and stay out (`-m "gpu or slow"` selects them). When it passes, the README's "CI: not set up yet" badge can point at the workflow.
+The commands are fixed: `make test` (the CPU suite, under a minute) and `make lint` (ruff). A GitHub Actions workflow should run both on pull requests, on Linux, with CPU torch (`make install` uses CPU torch by default). The two end-to-end HTTP checks need a GPU and stay out (`-m "gpu or slow"` selects them). When it passes, the README's "CI: not set up yet" badge can point at the workflow.
 
 ### Reproduce a result on your machine
 

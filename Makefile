@@ -2,12 +2,13 @@
 PY ?= python
 TORCH_INDEX ?= cpu            # cpu or cu128
 
-.PHONY: install test test-gpu lint clean-env figures tools help
+.PHONY: install test test-gpu test-default-path lint clean-env figures tools help
 
 help:
 	@echo "install    pinned requirements (TORCH_INDEX=$(TORCH_INDEX)) and the package, editable"
 	@echo "test       the CPU test suite"
 	@echo "test-gpu   the two end-to-end checks against the mock server (CUDA, cached weights, WAYS_DATA)"
+	@echo "test-default-path  the original path against main at a467fc8, byte for byte, on the CPU and the GPU"
 	@echo "lint       ruff over the package, the experiments and the tests"
 	@echo "clean-env  the clean-environment execution test (fresh venv, pip check, tests, lock file)"
 	@echo "figures    the hand-drawn figures and the two charts (Playwright Chromium)"
@@ -21,7 +22,10 @@ test:
 	$(PY) -m pytest tests -q -m "not gpu and not slow"
 
 test-gpu:
-	$(PY) -m pytest tests -q -m "gpu or slow"
+	$(PY) -m pytest tests -q -m "(gpu or slow) and not regression"
+
+test-default-path:
+	$(PY) -m pytest tests -q -m regression
 
 lint:
 	$(PY) -m ruff check ways experiments tests scripts docs/images

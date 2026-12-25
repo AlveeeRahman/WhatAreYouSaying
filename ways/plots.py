@@ -244,12 +244,22 @@ def _tokens_on_mel(axm, att, rows, dur, axis_in=8.1):
                  zorder=4, clip_on=True, bbox=dict(boxstyle="square,pad=0.08", fc=BG, ec="none", alpha=0.75))
 
 
-def clip_figure(att: Attribution, probs, wav, path, title="", window=None):
-    """One model on one clip, through the universal figure (ways.figure.ways_figure)."""
-    from .figure import from_attribution, ways_figure
+def clip_figure(att: Attribution, probs, wav, path, title="", window=None, widths=(10.0,)):
+    """One model on one clip, through the universal figure (ways.figure.ways_figure). widths are tried in
+    order: a figure whose word labels cannot be separated at one width is drawn again at the next, and the
+    last width raises LayoutError as before. The default is the one width the figure always had."""
+    from .figure import LayoutError, from_attribution, ways_figure
 
-    fig = ways_figure(wav, 16000, quality=probs, quality_hop=SEG_S, quality_classes=CLASSES,
-                      models=[from_attribution(att, att.model)], window=window, title=title, out=path, style=dict(width_in=10.0))
+    for i, width in enumerate(widths):
+        try:
+            fig = ways_figure(wav, 16000, quality=probs, quality_hop=SEG_S, quality_classes=CLASSES,
+                              models=[from_attribution(att, att.model)], window=window, title=title, out=path, style=dict(width_in=width),
+                              time_offset=getattr(att, "offset_s", 0.0))
+            break
+        except LayoutError:
+            plt.close(plt.gcf())
+            if i == len(widths) - 1:
+                raise
     plt.close(fig)
 
 

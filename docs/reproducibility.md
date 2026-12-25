@@ -132,8 +132,17 @@ python experiments/ambiguous_case.py && python experiments/ambiguous_wer.py
 # the tool example figures on one partly degraded clip, and the two checks of the method
 python experiments/tool_examples.py "$WAYS_DATA"
 python experiments/check_timestamps.py && python experiments/check_spillover_frontend.py
-# the scoring-speed check, then the two circuit experiments (development slice to fit, test clips scored once)
+# the scoring-speed check
 python experiments/check_fast_attention.py "$WAYS_DATA"
+# made-up words in long pauses (needs LibriSpeech test-clean above): 60 recordings, long-form Whisper with and
+# without earlier-text conditioning, then WAYS on the windows around the pause, with and without Whisper's earlier text
+python experiments/hallucination_case.py build
+python experiments/hallucination_case.py transcribe openai/whisper-base && python experiments/hallucination_case.py score openai/whisper-base
+python experiments/hallucination_case.py transcribe openai/whisper-large-v3 && python experiments/hallucination_case.py score openai/whisper-large-v3 --patch 0.2 --bands 4 --batch 8
+python experiments/hallucination_case.py sources openai/whisper-large-v3 --batch 4
+python experiments/hallucination_case.py summarise
+# the README's word sources figure (from the result file) and light-mode figure (whisper-tiny on the CPU)
+python experiments/readme_figures.py sources && python experiments/readme_figures.py light
 # the hand-drawn workflow figures and the two charts (fonts are in docs/images/fonts, no internet needed)
 python -m playwright install chromium
 python docs/images/src/make_detector_figure.py && python docs/images/src/make_demand_figure.py && python docs/images/render.py

@@ -7,6 +7,10 @@ The server only returns text, so the erasure test is scored by re-decoding: eras
 the erased audio, align the new transcript to the original one word by word, and mark the words
 that changed. That is the discrete "did the model's token selection change" form of representation
 erasure, and it needs no access to logits.
+
+Two things need the logits and are refused here with a message: scoring a transcript the caller gives
+(it cannot be teacher-forced) and earlier text (a server may ignore a prompt without saying so, and
+the re-decoded clips would then not match what the caller asked for).
 """
 from __future__ import annotations
 
@@ -53,7 +57,8 @@ class OpenAICompatBackend(Backend):
         r = self.client.chat.completions.create(model=self.model_id, messages=msg, temperature=0)
         return (r.choices[0].message.content or "").strip()
 
-    def transcribe(self, wav: np.ndarray) -> Transcript:
+    def transcribe(self, wav: np.ndarray, prev_text: str | None = None) -> Transcript:
+        self.check_prev_text(prev_text)
         text = self._text(wav)
         words = text.split()
         pieces = [" " + w for w in words]

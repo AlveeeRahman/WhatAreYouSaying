@@ -4,12 +4,32 @@ AADD v3 gives, every 20 ms, the probability of each of 12 degradations. WAYS use
 frame is "flagged" when any class probability is at or above 0.5 (AADD's default threshold), and
 the flagged mask is what the noise-focus ratio in ways.metrics is computed against. The class
 order below is AADD's.
+
+AADD is not on PyPI, so it is not a dependency of the package. It is imported only when a degradation
+timeline is asked for, and a missing AADD raises MissingAADD with the command that installs the
+commit the results in this repository were made with (AADD_REQUIREMENT, also pinned in requirements.txt).
 """
 from __future__ import annotations
 
 import numpy as np
 
 SEG_S = 0.02
+AADD_REQUIREMENT = "aadd @ git+https://github.com/gertelrina/aadd@c6a2debc706b55d940426dffcc4ac31c85e875be"
+
+
+class MissingAADD(ImportError):
+    """AADD is needed for a degradation timeline and is not installed."""
+
+
+def _detector():
+    try:
+        from aadd.infer import Detector
+    except ImportError as e:
+        raise MissingAADD("the degradation timeline (--aadd, ways quality) needs AADD, which is not on PyPI. Install it with\n"
+                          f"    pip install \"{AADD_REQUIREMENT}\"") from e
+    return Detector
+
+
 CLASSES = ["noise", "music", "reverb", "clipping", "lowpass", "highpass", "codec", "packet_loss",
            "hum", "clicks", "pitch_shift", "time_stretch"]
 
@@ -18,8 +38,7 @@ class Quality:
     """Thin wrapper over aadd.infer.Detector with the v3 frame model at 20 ms resolution."""
 
     def __init__(self, model: str = "v3", device: str | None = None, threshold: float = 0.5):
-        from aadd.infer import Detector
-
+        Detector = _detector()
         self.det = Detector(model=model, device=device, threshold=threshold, resolution=SEG_S)
         self.classes = list(self.det.classes)
         self.threshold = threshold
