@@ -98,3 +98,23 @@ Re-decoded with `--prev-text-auto`: different words from the long-form run.
 | made up | 24 | 0% | 0% | 0.68 | 0.74 | 12% | 25% | 0% | 17% |
 | spoken | 73 | 0% | 0% | 0.00 | 0.00 | 1% | 7% | 0% | 86% |
 
+## whisper-large-v3, word sources on the long-form windows as Whisper saw them
+
+Every word of every window of the recordings above, replayed: 8555-292519_room_12s (3 windows, replay matches the saved transcript), 8224-274384_bursts_20s (5 windows, replay matches the saved transcript), 8230-279154_silence_20s (3 windows, replay matches the saved transcript). The d columns are medians of the rise in surprisal (nats) when the source is taken away. A word leans on the source with the largest rise.
+
+| recording | class | words | median surprisal | d audio | d earlier text | d earlier words | lean audio | lean earlier text | lean earlier words | lean none |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 8555-292519_room_12s | spoken | 106 | 0.02 | 5.03 | 0.00 | 10.29 | 4% | 4% | 92% | 0% |
+| 8555-292519_room_12s | loop | 72 | 0.06 | 0.01 | 0.01 | 1.74 | 0% | 0% | 100% | 0% |
+| 8555-292519_room_12s | dropped | 19 | 0.19 | -0.05 | -0.05 | 8.09 | 0% | 0% | 100% | 0% |
+| 8224-274384_bursts_20s | spoken | 92 | 0.00 | 4.74 | 0.00 | 11.48 | 4% | 0% | 96% | 0% |
+| 8224-274384_bursts_20s | copy | 752 | 0.00 | -0.00 | 0.00 | 7.89 | 0% | 4% | 96% | 0% |
+| 8224-274384_bursts_20s | dropped | 40 | 0.00 | -0.00 | 0.00 | 7.88 | 0% | 0% | 100% | 0% |
+| 8230-279154_silence_20s | spoken | 99 | 0.00 | 4.27 | 0.01 | 11.44 | 8% | 0% | 92% | 0% |
+| 8230-279154_silence_20s | invented | 20 | 0.38 | 0.31 | 0.05 | 10.63 | 0% | 10% | 90% | 0% |
+| all three | spoken | 297 | 0.01 | 4.76 | 0.00 | 11.02 | 5% | 1% | 93% | 0% |
+| all three | invented | 20 | 0.38 | 0.31 | 0.05 | 10.63 | 0% | 10% | 90% | 0% |
+| all three | loop | 72 | 0.06 | 0.01 | 0.01 | 1.74 | 0% | 0% | 100% | 0% |
+| all three | copy | 752 | 0.00 | -0.00 | 0.00 | 7.89 | 0% | 4% | 96% | 0% |
+| all three | dropped | 59 | 0.00 | -0.00 | 0.00 | 8.09 | 0% | 0% | 100% | 0% |
+
