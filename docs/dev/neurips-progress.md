@@ -5,8 +5,10 @@ check passed. Each ticked line gives the commit and the evidence file.
 
 ## Phase A: close WAYS 1.0.0 (`release/v1.0.0`)
 
-- [ ] A1. Frozen clock in `tests/test_default_path.py`, `make test-default-path` on CPU and GPU, white box and black box. Check: 4 of 4 pass with every byte compared.
-- [ ] A2. README, CLI reference and PyPI long description say fix 3 measures, never that it detects a hallucination. Humanizer on every changed public paragraph.
+- [x] A1. Frozen clock in `tests/test_default_path.py`, `make test-default-path` on CPU and GPU, white box and black box. Check: 4 of 4 pass with every byte compared.
+  Done at `b3db092`: `4 passed, 95 deselected in 633.46s`, every output file and stdout byte for byte, `seconds` included. Evidence: `logs/neurips/A1-test-default-path.log` (local, not committed).
+- [x] A2. README, CLI reference and PyPI long description say fix 3 measures, never that it detects a hallucination. Humanizer on every changed public paragraph.
+  Done at `b3db092`, no change needed: no public text says word sources detect or prove anything, and the README says the numbers describe what the model relied on, not whether a word was said. Evidence: `logs/neurips/A2-wording.txt` (local).
 - [ ] A3. Full check list at one head: lint, `make test`, `make test-gpu`, `make test-default-path`, both clean-environment runs, the lowest-versions run, the wheel check, the docs build.
 - [ ] A4. README in main's style: header and badges, Contents line, a section per new feature (paragraph, centred figure with caption, commands, Python), the word sources figure from a committed script, "What I verified" part on the reproduction, PyPI claim fixed and install from GitHub, word sources in Status. Flags checked against `ways --help` and `ways explain --help`, humanizer, hall-hunter, `sh docs-src/build.sh`. Check: 0 docs problems, nothing left from hall-hunter.
 - [ ] A5. Step A3 again at the final head, PR #14 body updated point by point, merged with `gh pr merge 14 --merge`. Check: main's head is the merge commit, `make test` passes in a fresh clone of main.
@@ -51,3 +53,5 @@ check passed. Each ticked line gives the commit and the evidence file.
 Choices and their reasons, in order.
 
 1. This file sits on `release/v1.0.0` during Phase A, so it reaches main with the merge of PR #14, next to `docs/dev/v1.0-report.md`. Phase A is the only work allowed on that branch, and the brief asks for the file on the first iteration.
+2. Check logs stay out of the repository (they hold machine paths). They are kept in `logs/neurips/`, which git ignores, and each step here quotes the line that proves it.
+3. The clock is frozen by a copy of the `time` module, handed to `ways.attribution` only, whose `time()` returns 0.0. Nothing else in the process sees it, so the mock server, torch and the CLI keep the real clock.
