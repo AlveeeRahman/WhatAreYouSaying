@@ -179,3 +179,20 @@ above.
   `twine check` reads the metadata PyPI will read, and the wheel alone is installed into a fresh
   environment (no `requirements.txt`, no AADD) where `ways --help`, `ways explain --help` and the CPU
   tests run against the installed package.
+
+Measured on 2026-12-25 from commit `60beef3` onward, Python 3.12.3:
+
+| check | result |
+|---|---|
+| `TORCH_INDEX=cpu scripts/reproduce_clean_env.sh` | passed: 77 tests, 16 claimed packages, 61 distributions loaded (3.8x), 84 versions in `provenance/requirements-lock.txt` |
+| `TORCH_INDEX=cu128 scripts/reproduce_clean_env.sh` on the GPU | passed: all 85 tests, 64 loaded (4.0x), 103 versions in `provenance/requirements-lock-cu128.txt` |
+| lowest versions the ranges allow (`uv pip install --resolution lowest-direct`, CPU torch) | all 85 tests passed, the model tests on the CPU from cached weights, with numpy 2.0.0, scipy 1.13.0, torch 2.4.0, transformers 5.0.0, huggingface_hub 1.3.0, soundfile 0.12.1, librosa 0.10.2, jiwer 3.0.5, pandas 2.2.2, matplotlib 3.8.4, openai 1.55.3 |
+| wheel and sdist (`python -m build`, `twine check --strict`) | both passed. The wheel holds only the `ways` package |
+| the wheel alone in a fresh environment, no AADD | `ways --help`, `ways explain --help` and `python -m ways.testclip --help` ran, and 77 CPU tests passed against the installed package |
+
+The first lowest-versions run failed six tests and so changed the ranges. jiwer 3.0.0 raises
+`NotImplementedError` in the word error rate with the rapidfuzz it pins, and openai before 1.55.3
+passes `proxies` to httpx, which httpx 0.28 removed. The lower bounds are now jiwer 3.0.5 and openai
+1.55.3, the versions the tests passed on. Four other bounds were raised to the versions the resolver
+picks anyway, because older releases of matplotlib and pandas do not allow numpy 2 and transformers
+5.0 needs huggingface_hub 1.3.
