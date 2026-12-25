@@ -12,20 +12,21 @@ there, not the whole paper.
 source at a time (the retrieved or given context, the user's prompt, and the answer's own earlier
 words), and report for every token and every claim the change in surprisal in nats, with a gradient map
 over the context as a second, weaker reading in the manner of `cross-check`. Three things support this
-order. First, the strongest published detectors of ungrounded output all rest on this split between
-what the context supplies and what the model supplies by itself [1] [2] [3] [4] [5] [6], and the same
-idea works for machine translation [9] and for Whisper [11], so it is the best-supported family that
-WAYS's machinery fits without new theory. Second, it needs only the probability of a given text, so it
-runs on any local open model, on a server that scores given text, and, through a small local proxy
-model, on the text of an API model, which one paper found to work on GPT-4.1-mini answers [2]. Third,
-it says what it measures: which source a word depends on, not whether the model meant to mislead. The
-pilot on this branch shows that the signal exists but is weak on its own, a token-level AUROC of
-0.628 against 0.584 for the plain surprisal and 0.605 for the entropy (**pilot**, section 8), so `ayl`
-must always report its scores next to those baselines and must not call a single score a detector.
-Lying in the strict sense, an output that contradicts what the model represents as true, cannot be read
-from probabilities alone. It needs probes on the activations, whose published results break under
-changes of style and prompt [28] [30] [32], so it belongs in a later, clearly experimental mode and
-never in the first release.
+order. First, several of the strongest published detectors of ungrounded output rest on this split
+between what the context supplies and what the model supplies by itself [1] [2] [3] [4] [5] [6], and the
+same idea has been applied to machine translation [9] and proposed for Whisper [11], so it is the
+best-supported family that WAYS's machinery fits without new theory. Second, it needs only the
+probability of a given text, so it runs on any local open model, on a server that scores given text,
+and, through a small local proxy model, on the text of an API model, where one paper reports an F1 of
+75.36 on GPT-4.1 mini's answers [2]. Third, it says what it measures: which source a word depends on, not whether
+the model meant to mislead. The pilot on this branch shows that the signal exists but is weak on its
+own, a token-level AUROC of 0.628 against 0.584 for the plain surprisal and 0.605 for the entropy
+(**pilot**, section 8), so `ayl` must always report its scores next to those baselines and must not call
+a single score a detector. Lying in the strict sense, an output that contradicts what the model
+represents as true, cannot be read from probabilities alone. It needs probes on the activations, whose
+published results collapse under changes of style [30], depend on the prompt that trained them [28] and
+can track an affirmative answer instead of a false one [32], so it belongs in a later, clearly
+experimental mode and never in the first release.
 
 ## 2. Definitions, and what each kind of access can catch
 
@@ -45,10 +46,10 @@ never in the first release.
 
 | kind | from the text alone (black box) | from logits of a given text | from activations and gradients (white box) |
 |---|---|---|---|
-| contextual hallucination | yes, by checking the claim against the context with another model (NLI, an LLM judge [2]) or by consistency of samples [36] | yes, by taking the context away and seeing whether the word loses probability [6] [9] (this outline) | yes, by how the context reaches the word: copying heads and knowledge FFNs [1], attention on the context [12], relevance [17] |
+| contextual hallucination | yes, by checking the claim against the context with another model (NLI, an LLM judge [2]) | yes, by taking the context away and seeing whether the word loses probability [6] (this outline and its pilot) | yes, by how the context reaches the word: copying heads and knowledge FFNs [1], attention on the context [12], relevance [17], the source's share of the evidence [9] |
 | factuality hallucination | partly, by consistency across samples [35] [36] or an external source | partly, by uncertainty [35]. A model can be confidently wrong, and [35] states it "does not help when LLM outputs are systematically bad" | partly, by probes of correctness [25] [33], which [25] finds "fail to generalize across datasets" |
 | lying | weakly, by follow-up questions [39] or an LLM judge, which [40] finds best on average at a balanced accuracy of 0.73 and still missing lies that cannot be determined from the transcript | not in general. A confident lie can have low surprisal, and a probability cannot tell "believes" from "knows and says otherwise" | in principle, by truth and deception probes [20] [24] [26], with the failures listed in section 9 |
-| deception without lying | only with the situation in view, and [40] reports that such cases are missed | no | weakly. Truth probes miss it [29], and deception probes track "something close to morality" [26] |
+| deception without lying | only with the situation in view, and no method read here measures it from the text | no | weakly. Truth probes miss it [29], and deception probes track "something close to morality" [26] |
 
 So `ayl` as proposed here catches the first row, gives a partial reading of the second, and makes no
 claim about the last two.
@@ -68,12 +69,12 @@ not be copied into an MIT package and would have to be reimplemented from the pa
 | InterpDetect [2] | ReDeEP's two scores per layer and head, fed to a classifier | white box on a proxy model | Qwen3-0.6b as scorer, answers from Qwen3-0.6b and GPT-4.1 mini | FinQA from RAGBench, 1,852 answers | answer-level F1 74.68 on its own answers and 75.36 on GPT-4.1 mini's answers, against 76.92 for GPT-5 as judge (Table 2) | pegasi-ai/InterpDetect, MIT | labels come from LettuceDetect and LLM judges, recall above precision | shows that a small open model can score a big model's text, the route `ayl` needs for APIs |
 | LUMINA [3] | distance between next-token distributions with the real documents and with random ones, and the layer at which the predicted token settles | white box | Llama2-7B/13B, Llama3-8B, Mistral-7B | RAGTruth, HalluRAG | up to +13 % AUROC over prior utilisation-based methods on HalluRAG (abstract) | deeplearning-wisc/LUMINA, MIT | needs a set of random documents per item, not read further | its "replace with random documents" is the second way to take a source away (pilot: no different from removal, section 8) |
 | TPA [4] | each token's probability split into seven sources: query, RAG context, past tokens, self token, FFN, final LayerNorm, initial embedding, then grouped by part of speech | white box | Llama2-7B/13B, Llama3-8B, Mistral-7B, Qwen3-8B | RAGTruth, Dolly (AC) | RAGTruth AUC 0.7873 (Llama2-7B), 0.8681 (13B), 0.8211 (Llama3-8B), where Novo has 0.8258 | pengqian-lu/TPA, MIT | white box only, needs a POS tagger, higher cost than a probe (its Limitations) | the closest prior work to a per-token source split, with "past tokens" as source (c) |
-| CORTEX [5] | hidden-state changes of each answer token with and without the documents, plus a term for evidence carried by earlier answer tokens, then a classifier and smoothing | white box | Llama-3.1-8B-Instruct, Qwen3-8B, Mistral-7B-Instruct-v0.2 | RAGTruth (QA), HalluRAG | token-level AUROC on RAGTruth 0.8957, 0.9077, 0.8907, against 0.5621, 0.5227, 0.6088 for the plain surprisal | no link found | supervised, and its earlier-token term exists to cut false positives on "tokens whose evidence has already been absorbed into the context" (abstract) | its earlier-token term is the reason `ayl` needs source (c) |
-| REFIND [6] | Context Sensitivity Ratio, the log-probability of a token with the retrieved documents divided by the one without, against a threshold | logprobs | not read | Mu-SHROOM, nine languages | best average IoU against XLM-R and FAVA (abstract and results text) | oneonlee/REFIND, none | needs a retriever and a threshold | the ratio is the shape of WAYS's rel score, S with the source over S without it |
+| CORTEX [5] | hidden-state changes of each answer token with and without the documents, plus a term for evidence carried by earlier answer tokens, then a classifier and smoothing | white box | Llama-3.1-8B-Instruct, Qwen3-8B, Mistral-7B-Instruct-v0.2 | RAGTruth (QA), HalluRAG | token-level AUROC on RAGTruth 0.8957, 0.9077, 0.8907, against 0.5621, 0.5227, 0.6088 for the plain surprisal | no link found | supervised, and its earlier-token term exists to cut false positives on "tokens whose evidence has already been absorbed into the context" (abstract) | a post-hoc reading by an open model of answers other models wrote (its appendix on representation extraction), like the API path of `ayl`, and its earlier-token term is the reason `ayl` needs source (c) |
+| REFIND [6] | Context Sensitivity Ratio, the log-probability of a token with the retrieved documents divided by the one without, against a threshold | logprobs | not read | Mu-SHROOM, nine languages | best average IoU against XLM-R and FAVA (abstract and results text) | oneonlee/REFIND, none | needs a retriever and a threshold | the same two surprisals as WAYS's rel score: the ratio is 1 / (1 + rel) |
 | Context-aware decoding [7] | contrast of output probabilities with and without the context | logprobs | OPT, GPT, LLaMA, FLAN-T5 | summarisation, knowledge conflicts | 14.3 % gain for LLaMA in factuality metrics (abstract) | not checked | a decoding method, not a detector | the same two passes, used to steer instead of to explain |
 | Conditional PMI [8] | pointwise mutual information of source and token, used when the model is uncertain | logprobs | summarisation models | XSum | lowers the probability of hallucinated tokens at similar ROUGE (abstract) | not checked | decoding method | Δ with and without the source is a pointwise mutual information |
 | Source contribution in NMT [9] | share of a translation's evidence from the source sentence (ALTI+) | white box | a WMT18 German-English Transformer | the annotated set of [10] | AUC 84.9 on all hallucinations and 98.7 on fully detached ones, against 83.0 and 93.5 for sequence log-probability, and precision at 90 % recall 67.4 against 31.0 on fully detached ones (Table 1) | not checked | sentence-level, one model | the seq2seq case WAYS already handles: "detached from the source" is the audio share |
-| Residual Stream Contrast [11] | the same decoded transcript forced through Whisper with real and with null audio, and the shift of the decoder's residual trajectory | white box | Whisper | not read | not read | not found | only the abstract was read | fix 3's source (a) read from the residual stream instead of the surprisal |
+| Residual Stream Contrast [11] | the same decoded transcript forced through Whisper with real and with null audio, and the shift of the decoder's residual trajectory | white box | Whisper, Whisper-small for the head analysis | a 325-row subset (not read further) | the best single detector on that subset at .948 AUROC (abstract) | not found | only the abstract was read | fix 3's source (a) read from the residual stream instead of the surprisal |
 
 ### 3.2 Attention
 
@@ -98,7 +99,7 @@ not be copied into an MIT package and would have to be reimplemented from the pa
 | method | signal | access | models | datasets | results | code and licence | failure modes | fit with WAYS |
 |---|---|---|---|---|---|---|---|---|
 | SAPLMA [20] | classifier on hidden activations of a statement | white box | several base LLMs | true and false statements | 71 % to 83 % accuracy depending on the model (abstract) | not checked | sentence probability depends on length and word frequency (abstract), probes generalise poorly [25] | a later, separate mode |
-| CCS [21] | an unsupervised direction with consistency constraints (a statement and its negation) | white box | 6 models | 10 question-answering datasets | recovers latent knowledge without labels (abstract) | not checked | yes-no questions only | none in the first release |
+| CCS [21] | an unsupervised direction with consistency constraints (a statement and its negation) | white box | 6 models | 10 question-answering datasets | outperforms zero-shot accuracy by 4 % on average without labels (abstract) | not checked | yes-no questions only | none in the first release |
 | Representation engineering [22] | reading vectors from contrasting prompts, used for honesty among other concepts | white box | not read | several | "simple yet effective" (abstract) | andyzoujm/representation-engineering, MIT | the basis of the instruction-pair probes below | none in the first release |
 | Geometry of truth [23] | linear structure of true and false statements, difference-in-mean probes | white box | not read | curated true and false datasets | probes transfer across datasets and interventions flip truth (abstract) | saprmarks/geometry-of-truth, none | simple statements only | none in the first release |
 | Truth is universal [24] | a two-dimensional subspace with a general truth direction and a polarity-sensitive one | white box | LLaMA2-13B, LLaMA3-8B, Gemma-7B, Gemma-2-27B, Mistral-7B | true and false statements, real-world lies | 94 % accuracy (abstract) | sciai-lab/Truth_is_Universal, MIT | earlier probes failed on negated statements, which this fixes | the best-supported truth probe, for a later mode |
@@ -117,7 +118,7 @@ not be copied into an MIT package and would have to be reimplemented from the pa
 | method | signal | access | models | datasets | results | code and licence | failure modes | fit with WAYS |
 |---|---|---|---|---|---|---|---|---|
 | Semantic entropy [34] [35] | entropy over meaning clusters of about ten sampled answers | logprobs, or black box with the discrete variant | LLaMA 2 Chat 7B/13B/70B, Falcon 7B/40B, Mistral 7B, GPT-4 for biographies | TriviaQA, SQuAD 1.1, BioASQ, NQ-Open, SVAMP, FactualBio | AUROC between 0.78 and 0.81 across model families and sizes [35] | jlko/semantic_uncertainty, BSD-3-Clause-Clear | about ten generations per question, and "does not help when LLM outputs are systematically bad" [35] | a factuality baseline, not a source split |
-| SelfCheckGPT [36] | agreement of a sentence with sampled answers, by NLI or prompting | black box | GPT-3 answers | WikiBio passages | AUC-PR 93.42 (prompt) and 92.50 (NLI) for non-factual sentences, against 83.21 for GPT-3's own surprisal and 72.96 at random (Table 2) | potsawee/selfcheckgpt, MIT | many samples, misses consistent errors | the black-box baseline for the API path |
+| SelfCheckGPT [36] | agreement of a sentence with sampled answers, by NLI or prompting | black box | GPT-3 answers | WikiBio passages | AUC-PR 93.42 (prompt) and 92.50 (NLI) for non-factual sentences, against 83.21 for GPT-3's own surprisal and 72.96 at random (Table 2) | potsawee/selfcheckgpt, MIT | many samples, and by design it cannot see an error that every sample shares | the black-box baseline for the API path |
 | INSIDE / EigenScore [37] | eigenvalues of the covariance of sampled answers' embeddings | white box | several (not counted here) | QA sets | better than logit and language consistency (abstract), RAGTruth AUC 0.6045 on Llama2-7B in [1] | not checked | sampling cost | a baseline |
 | P(True) [38] | the model's own probability that a proposed answer is true | logprobs | not read | several | larger models are well calibrated in the right format (abstract), RAGTruth AUC 0.7093 on Llama2-7B in [1] | not checked | prompt-sensitive | a cheap baseline |
 
@@ -125,7 +126,7 @@ not be copied into an MIT package and would have to be reimplemented from the pa
 
 | method | signal | access | models | datasets | results | code and licence | failure modes | fit with WAYS |
 |---|---|---|---|---|---|---|---|---|
-| Unrelated questions [39] | yes and no answers to fixed follow-up questions into logistic regression | black box | GPT-3.5 to train, others to test | prompted lies, sycophancy, role-play | generalises to other architectures and fine-tuned liars (abstract) | lorypack/LLM-liedetector, BSD-3-Clause | 0.60 average balanced accuracy on [40] | none, it changes the conversation |
+| Unrelated questions [39] | yes and no answers to fixed follow-up questions into logistic regression | black box | GPT-3.5 to train, others to test | prompted lies about facts, fine-tuned liars, sycophantic lies, sales scenarios | generalises to other architectures and fine-tuned liars (abstract) | lorypack/LLM-liedetector, BSD-3-Clause | 0.60 average balanced accuracy on [40] | none, it changes the conversation |
 | Liars' Bench [40] | a benchmark of seven lie types across four open models | all | four open-weight models (abstract), named Llama-3.3 70B, Qwen-2.5 72B, Mistral-Small 24B and Gemma-3 27B in a search result | 72,863 examples in seven datasets (abstract) | averaged balanced accuracy 0.73 for an LLM judge, 0.66 self-evaluation, 0.60 [39], 0.54 for a mean probe, none above chance in all seven settings (results text) | Cadenza-Labs/liars-bench, Apache-2.0, dataset gated | the dataset needs accepted terms, so it was not downloaded | an evaluation set for a later lying mode |
 
 ### 3.7 Circuits and features
@@ -140,9 +141,9 @@ not be copied into an MIT package and would have to be reimplemented from the pa
 | WAYS today | the `ayl` twin | what carries over unchanged | new work |
 |---|---|---|---|
 | erasure of an STFT patch (`ways/erasure.py`) | taking one source away from the decoder input: the context (or one context sentence), the prompt, or the answer's earlier words | teacher forcing on a fixed sequence, one forward pass per removal | a span grid over tokens instead of patches, chat templates, and the choice between deleting and replacing (section 5.2) |
-| Δ, rel and flip (`ways/attribution.py`) | d_s(k) = S_k(s taken away) − S_k for every token k and source s, rel = d / S (the form of REFIND's ratio [6]), flip when the top token changes | the three formulas and the word as the sum of its tokens | none for the formulas |
+| Δ, rel and flip (`ways/attribution.py`) | d_s(k) = S_k(s taken away) − S_k for every token k and source s, rel = d / S (REFIND's ratio [6] is 1 / (1 + rel)), flip when the top token changes | the three formulas and the word as the sum of its tokens | none for the formulas |
 | fix 3's three sources on `release/v1.0.0` (audio, earlier text, the transcript's earlier tokens) | (a) the context, (b) the prompt, (c) the answer's own earlier words, each taken away alone, the other two kept as the model saw them | the leave-one-out design, deletion rather than masking, nats as the unit | a fourth pass with every source taken away gives the model's prior, which has no audio counterpart |
-| per-layer Grad-CAM and the per-token gradient map (`ways/latent.py`) | gradient times activation of a token's surprisal on each layer's residual stream, at the context positions, summed per context sentence | `token_cam`'s recipe (one backward pass per token or per claim) | position-to-sentence pooling, and AttnLRP [16] as an option if its licence is acceptable |
+| per-layer Grad-CAM and the per-token gradient map (`ways/latent.py`) | gradient times activation of a token's surprisal on each layer's residual stream, at the context positions, summed per context sentence | `token_cam`'s recipe (one backward pass per token, and per claim as a new option) | position-to-sentence pooling, and AttnLRP [16] as an option if its licence is acceptable |
 | spill-over under erasure | how much the representations of the answer's tokens move when the context is taken away, the hidden-state counterpart of [5] and [11] | `encoder_cam_and_states` and the relative shift | a decoder-side version |
 | `cross-check` (two readings, one verdict) | the ablation reading and the gradient reading per claim, with a verdict (supported by the context, from the prompt, from its own earlier text, unsupported, contradicted), plus the lookback ratio [12] as a third reading from the same pass | the verdict table and its counts | the verdict rule for text |
 | selection mode for black-box servers | for an API that only returns text: generate again with the context taken away and check whether the claim survives, or score the text with a local proxy model [2] | the jiwer-style alignment idea | claim matching instead of word alignment |
@@ -171,7 +172,7 @@ the same as WAYS:
 | (a) the context | deleting the passages and the sentences of the prompt that introduce them, as in the pilot's "noctx" prompt | the prompt's question and instructions and every answer token, same ids and order | one forward pass per answer |
 | (b) the prompt | deleting the user's question (or the whole user turn when no context is given) | the context, the chat scaffold and every answer token | one forward pass per answer |
 | (c) the answer's own earlier words | deleting every answer token before word w, so w is scored as the first thing the model wrote | the context, the prompt and w's own earlier pieces | one short pass per word, over the cached prompt and context plus the word itself |
-| all three (the prior) | deleting (a) and (b) and scoring each word with no earlier words | the chat scaffold | one pass per answer plus the (c) passes again |
+| all three (the prior) | deleting (a) and (b) and scoring each word with no earlier words | the chat scaffold and the word's own earlier pieces | one short pass per word over the cached chat scaffold |
 
 d_s(w) = S_w(s taken away) − S_w, positive when the source made the word more likely. As in fix 3,
 deletion is the default because these models use position embeddings and a masked block would still
@@ -208,7 +209,7 @@ zero beyond a stated margin). None of them says "lie".
 
 | backend | what it gives | cost per answer, with P prompt and context tokens, K answer tokens, W words, C context sentences, L claims |
 |---|---|---|
-| `hf-causal`, local Hugging Face weights | everything above | 3 full passes (reference, no context, no prompt) and 1 for the prior, each of at most P + K tokens, plus 2W short passes for (c) and the prior's (c) over a cached prefix. Optional: C passes for the context map, L backward passes for the gradient map |
+| `hf-causal`, local Hugging Face weights | everything above | 3 full passes (reference, no context, no prompt), each of at most P + K tokens, plus 2W short passes over a cached prefix, W for (c) and W for the prior. Optional: C passes for the context map, L backward passes for the gradient map |
 | `openai-compat` with scores of a given text | d, rel, and flip when the server returns the top token at each position | the same pass counts as requests. vLLM documents prompt log-probabilities in its sampling parameters, and its newer `prompt_token_id_logprobs` route is "Not exposed through the OpenAI-compatible endpoints" [52]. Which servers expose prompt scores on OpenAI-shaped routes must be tested, as WAYS tested its speech client against a mock server |
 | a hosted chat API with text and the generated tokens' logprobs only | no teacher forcing of a given text. The reference documents logprobs for generated tokens with `top_logprobs` from 0 to 20 [53] | either selection mode (one generation per source taken away, and a claim check) or a local proxy scorer, reported as a proxy reading [2] |
 
@@ -229,12 +230,13 @@ A backend for causal models is new code under `ways/backends/`.
 
 ## 6. Small models and big models
 
-* **On this GPU (20 GB, shared with Whisper).** Every reading in section 5 works on an open model of
+* **On a 20 GB card like the one the pilot used.** Every reading in section 5 works on an open model of
   0.5B to 8B. The pilot's 1.7B model peaked at 4,301 MiB in bf16 (**pilot**). An 8B model in bf16 needs
-  about 16 GB for its weights alone (8 billion parameters at 2 bytes), which does not fit beside the
-  other agent's Whisper runs, so 8B would need 8-bit or 4-bit weights. Quantised scores are not the same
+  about 16 GB for its weights alone (8 billion parameters at 2 bytes), which leaves little room on a card
+  shared with other jobs, so 8B would need 8-bit or 4-bit weights. Quantised scores are not the same
   scores. WAYS measured a 0.006 nat change from half precision on Whisper (README, "Faster scoring").
-  Probes and attribution graphs also run at this size, and open transcoders exist up to Qwen-3 14B [43].
+  Probes and attribution graphs also run at this size, and [43] lists open transcoders for models up to
+  Gemma-3 27B.
 * **Behind an API with given-text scores.** The ablation readings (d, rel, flip) carry over. Gradients,
   attention and probes do not.
 * **Behind an API with text only.** The consistency methods [35] [36], follow-up questions [39] and an
@@ -249,8 +251,8 @@ A backend for causal models is new code under `ways/backends/`.
 
 | dataset | what it labels | licence | use |
 |---|---|---|---|
-| RAGTruth [45] | word-level spans in nearly 18,000 RAG answers from several LLMs, with QA, summaries and data-to-text | MIT (GitHub repository) | the main set: token, span and answer level, with the generators' names, used by [1] [4] [5] [12] [13] |
-| Mu-SHROOM [49] | hallucination spans in 14 languages, framed as span labelling | CC BY 4.0 (Hugging Face card) | span IoU against REFIND [6]. Its items have no given context, so source (a) needs retrieval as in [6] |
+| RAGTruth [45] | word-level spans in nearly 18,000 RAG answers from several LLMs, with QA, summaries and data-to-text | MIT (GitHub repository) | the main set: token, span and answer level, with the generators' names, used by [1] [4] [5] [13] [17] |
+| Mu-SHROOM [49] | hallucination spans in 14 languages, framed as span labelling | CC BY 4.0 (Hugging Face card) | span IoU against REFIND [6]. Its items are open-domain questions answered without context [13], so source (a) needs retrieval as in [6] |
 | PsiloQA [13] | span labels for open-domain QA | CC BY 4.0 (Hugging Face card) | held-out set, as [13] used it |
 | FaithEval [48] | 4.9K problems with unanswerable, inconsistent and counterfactual contexts | Apache-2.0 (GitHub repository) | the "contradicted by the context" verdict, where the context is false on purpose |
 | HaluEval [46] | generated and human-annotated hallucinated samples | MIT (GitHub repository), Apache-2.0 on a Hugging Face mirror | a second answer-level set |
@@ -270,7 +272,8 @@ bootstrap over answers, paired between methods on the same resamples, with the s
 ### 7.3 Baselines that keep a result honest
 
 * The plain surprisal S_k and the entropy H_k from the same pass. LEMON found plain token probability
-  ahead of every attention method on unseen models [13], and in the pilot the entropy beat the surprisal
+  ahead of Lookback Lens and the other attention baselines on unseen models, though not ahead of LEMON
+  itself [13], and in the pilot the entropy beat the surprisal
   (**pilot**).
 * The answer length at answer level. In the pilot, length alone gave an answer-level AUROC of 0.707, and
   the mean of d_a over an answer did not beat it (**pilot**, section 8).
@@ -291,8 +294,10 @@ split, QA, quality "good", 100 with a hallucination span and 100 without, `defau
 answers were written by six other models, so this is a proxy reading. Each answer was scored in four
 prompts: the original, without the passages ("noctx"), with another item's passages ("replaced") and
 without the question ("noq"). A token counts as hallucinated when it overlaps an annotated span: 4,094 of
-33,578 tokens. The plan and the hypotheses were committed in `48a8849` before the run, the run recorded
-`code_dirty` false at that commit, and the post-hoc checks were committed in `d305464` before they ran.
+33,578 tokens. The plan and the hypotheses were committed in `48a8849` before the run, and the run recorded
+`code_dirty` false at that commit. The post-hoc checks were written after the results were seen, run
+once from an uncommitted script, then committed in `d305464` and run again with `code_dirty` false,
+which is the run `post_hoc.json` records.
 Files: `research/ayl/pilot/results/` (`metrics.json`, `post_hoc.json`, `provenance.json`,
 `per_answer.csv`, `tokens.npz`).
 
@@ -318,11 +323,17 @@ and clean ones 139.2. The mean d_a is −0.31 nats on hallucinated tokens and +1
 passages lower the probability of 44.7 % of hallucinated tokens against 25.6 % of clean ones.
 
 **What it means.** The signal is there and is in the direction the method predicts, but at this size and
-as a proxy it is weak on its own, far below the supervised detectors of [5] (token AUROC around 0.9 on
-RAGTruth QA with 8B models scoring the same kind of answers). Two things follow for the design. Source
-(c) matters, because a length effect is what one expects when later words draw their support from the
-answer's own earlier words, which is CORTEX's point [5]. And a flag needs either a calibrated classifier
-over the scores or a larger scorer, and the outline does not promise either before it is measured.
+as a proxy it is weak on its own. CORTEX, also a post-hoc reading of RAGTruth QA answers by open 7B and
+8B models but with a trained classifier, reports token AUROCs of 0.8907 to 0.9077 [5]. Two things follow
+for the design. The length effect fits later words drawing their support from the answer's own earlier
+words, which is CORTEX's point [5], and that is a reason to measure source (c), which the pilot did not.
+And a flag needs either a calibrated classifier over the scores or a larger scorer, and the outline does
+not promise either before it is measured.
+
+**How to run it again.** Download `response.jsonl` and `source_info.jsonl` from the RAGTruth commit
+above (`dataset/` folder) into one folder, check their SHA-256 against `provenance.json`, then run
+`python research/ayl/pilot/context_ablation.py --data FOLDER --out research/ayl/pilot/results` and
+`python research/ayl/pilot/post_hoc.py`. The model is loaded from Hugging Face at the pinned revision.
 
 **What it does not show.** Source (c), the prior, the gradient reading, other models, other tasks and
 the self-scored case were not run. 200 answers give wide answer-level intervals. The labels are
@@ -420,7 +431,7 @@ Read in part means the sections named. None of the papers was read in full.
 48. Ming et al., "FaithEval: Can Your Language Model Stay Faithful to Context, Even If 'The Moon is Made of Marshmallows'", ICLR 2025. https://arxiv.org/abs/2410.03727 . Read in part: abstract.
 49. Vázquez et al., "SemEval-2025 Task 3: Mu-SHROOM, the Multilingual Shared Task on Hallucinations and Related Observable Overgeneration Mistakes", 2025. https://arxiv.org/abs/2504.11975 . Read in part: abstract.
 50. Li, Monroe and Jurafsky, "Understanding Neural Networks through Representation Erasure", 2016. https://arxiv.org/abs/1612.08220 . WAYS's own basis, not re-read for this outline.
-51. WAYS fix 3 outline, `docs/dev/v1.0-report.md` on `release/v1.0.0` at `29910aa`. Read in full.
+51. WAYS fix 3 outline, the section "Fix 3 outline: three sources per word" of `docs/dev/v1.0-report.md` on `release/v1.0.0` at `29910aa`. Read in full (that section only).
 52. vLLM documentation, "Prompt token id logprobs". https://docs.vllm.ai/en/latest/training/rollout_artifacts/prompt_token_id_logprobs/ . Read in part.
 53. OpenAI API reference, chat completions, the `logprobs` and `top_logprobs` parameters. https://developers.openai.com/api/reference/python/resources/chat/subresources/completions . Read in part, through a search summary of the page.
 
