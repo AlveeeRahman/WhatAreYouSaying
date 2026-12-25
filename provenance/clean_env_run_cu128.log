@@ -11,8 +11,8 @@ clean venv at <tmp>/ways-clean-venv, Python 3.12.3, torch index cu128
     with strategy, WheelFile(wheel_path, "w") as wheel_obj:
 No broken requirements found.
 torch 2.11.0+cu128 on NVIDIA RTX 4000 Ada Generation
-........................................................................ [ 84%]
-.............                                                            [100%]
+........................................................................ [ 75%]
+.......................                                                  [100%]
 =============================== warnings summary ===============================
 tests/test_figure.py::test_strict_layout_error_is_raised_when_text_cannot_be_separated
   ways/figure.py:576: UserWarning: figure has overlapping text: 'reverb' / 'page edge'; 'Damage per 20 ms frame (dark blue = sure). A boxed stretch r' / 'page edge'; '3.0' / 'page edge'; 'Hz (mel)' / 'page edge'; '1.9 k' / 'page edge'; '3.0' / 'page edge'
@@ -23,7 +23,7 @@ tests/test_tools.py::test_granular_figures_with_many_layers_and_long_title
     fig = plt.figure(figsize=(S.width_in, 1.0))
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-85 passed, 2 warnings in 52.39s
+95 passed, 4 deselected, 2 warnings in 53.03s
 claimed 16 packages, runtime 64, multiplier 4.0x; not claimed: 49
 lock file: 103 pinned distributions in provenance/requirements-lock-cu128.txt
 clean-environment run passed

@@ -9,7 +9,7 @@
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.12%2B-blue.svg" alt="Python 3.12+"></a>
   <a href="requirements.txt"><img src="https://img.shields.io/badge/PyTorch-2.11-EE4C2C.svg" alt="PyTorch 2.11"></a>
   <a href="https://github.com/gertelrina/aadd"><img src="https://img.shields.io/badge/AADD-v3.1-191919.svg" alt="AADD v3.1"></a>
-  <a href="tests/"><img src="https://img.shields.io/badge/tests-85%20passed-brightgreen.svg" alt="tests: 85 passed"></a>
+  <a href="tests/"><img src="https://img.shields.io/badge/tests-95%20passed-brightgreen.svg" alt="tests: 95 passed"></a>
   <a href="provenance/clean_env_run.log"><img src="https://img.shields.io/badge/clean--env%20run-passed-brightgreen.svg" alt="clean-environment run: passed"></a>
   <a href="#reproducibility"><img src="https://img.shields.io/badge/CI-not%20set%20up%20yet-lightgrey.svg" alt="CI: not set up yet"></a>
 </p>
@@ -735,7 +735,7 @@ commands a workflow would run are `make test` and `make lint`.
 
 <p align="center">
   <img src="docs/images/workflow_experiments.png" width="900" alt="Workflow diagram of the experiments, six numbered cards: 100 VoxCeleb clips from a hashed test slice; 60 LibriSpeech clips with known damage; three models over every patch; every run writes provenance.json; statistics; the clean-room test, with the dependency gap it caught in red">
-  <br><sub>The diagram covers the first two datasets. Since then the VoiceBank-DEMAND set, the CPU test suite (now 77 checks) and two more detectors (five in all) were added. The bullets below give the current state. "Dr Malik's group" on the diagram is the group behind references [5] and [6].</sub>
+  <br><sub>The diagram covers the first two datasets. Since then the VoiceBank-DEMAND set, the CPU test suite (now 85 checks) and two more detectors (five in all) were added. The bullets below give the current state. "Dr Malik's group" on the diagram is the group behind references [5] and [6].</sub>
 </p>
 
 * The 100 clips are `default_rng(8001).choice(1500, 100, replace=False)` on a test slice with a
@@ -751,9 +751,10 @@ commands a workflow would run are `make test` and `make lint`.
   those runs. The next run of each script writes a new one.
 * `scripts/reproduce_clean_env.sh` builds a fresh venv, installs only `requirements.txt`, runs the
   tests, imports every third-party module the code uses, and records what loaded. It passed for
-  both torch builds. CPU: 77 tests, 16 claimed packages, 61 distributions loaded, 84 versions in
-  `provenance/requirements-lock.txt`. CUDA 12.8 on the GPU above: all 85 tests, 64 loaded, 103
-  versions in `provenance/requirements-lock-cu128.txt`.
+  both torch builds. CPU: 85 tests, 16 claimed packages, 61 distributions loaded, 84 versions in
+  `provenance/requirements-lock.txt`. CUDA 12.8 on the GPU above: 95 tests, 64 loaded, 103 versions
+  in `provenance/requirements-lock-cu128.txt`. The comparison of the original path with 0.4.1 runs
+  on its own (`make test-default-path`).
 
 </details>
 
