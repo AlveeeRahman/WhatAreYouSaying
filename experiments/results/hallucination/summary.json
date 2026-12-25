@@ -44,11 +44,15 @@
     "end_s": 39.0,
     "auto_same_words": true,
     "groups": {
-     "placed in the pause": {
+     "spoken": {
       "n": 23,
       "s_with": 0.028484271839261055,
       "s_without": 0.03289661183953285,
       "rise": 0.004199853166937828,
+      "rise_over_half": 0.043478260869565216,
+      "placed": 1.0,
+      "copied": 0.0,
+      "flips": 0.21739130434782608,
       "in_pause": 0.043478260869565216,
       "in_segment": 0.043478260869565216,
       "dist": 0.10999755859374716
@@ -60,23 +64,218 @@
     "end_s": 52.0,
     "auto_same_words": false,
     "groups": {
-     "copied from the earlier text": {
+     "made up": {
       "n": 22,
       "s_with": 0.01292597921565175,
       "s_without": 0.020008299965411425,
       "rise": 0.0007527768611907959,
+      "rise_over_half": 0.0,
+      "placed": 0.0,
+      "copied": 1.0,
+      "flips": 0.045454545454545456,
       "in_pause": 0.0,
       "in_segment": 0.9545454545454546,
       "dist": 0.1200000762939446
      },
-     "other": {
+     "spoken": {
       "n": 21,
       "s_with": 0.010927477851510048,
       "s_without": 0.007232436444610357,
       "rise": -9.222887456417084e-05,
+      "rise_over_half": 0.0,
+      "placed": 0.0,
+      "copied": 0.0,
+      "flips": 0.09523809523809523,
       "in_pause": 0.0,
       "in_segment": 0.9523809523809523,
       "dist": 0.09000091552734091
+     }
+    }
+   }
+  ],
+  "whisper-large-v3": [
+   {
+    "start_s": 36.32,
+    "end_s": 66.32,
+    "auto_same_words": false,
+    "groups": {
+     "made up": {
+      "n": 71,
+      "s_with": 0.15394391119480133,
+      "s_without": 0.18949249386787415,
+      "rise": 0.03520667552947998,
+      "rise_over_half": 0.0,
+      "placed": 0.7183098591549296,
+      "copied": 0.0,
+      "flips": 0.0,
+      "in_pause": 0.0,
+      "in_segment": 0.014084507042253521,
+      "dist": 10.679998474121092
+     },
+     "spoken": {
+      "n": 15,
+      "s_with": 0.4285999536514282,
+      "s_without": 0.5196026563644409,
+      "rise": 0.08013874292373657,
+      "rise_over_half": 0.0,
+      "placed": 1.0,
+      "copied": 0.0,
+      "flips": 0.2,
+      "in_pause": 0.0,
+      "in_segment": 0.0,
+      "dist": 10.660001831054686
+     }
+    }
+   },
+   {
+    "start_s": 45.36,
+    "end_s": 67.31,
+    "auto_same_words": false,
+    "groups": {
+     "made up": {
+      "n": 72,
+      "s_with": 0.08996539935469627,
+      "s_without": 0.09435140714049339,
+      "rise": 0.005124684423208237,
+      "rise_over_half": 0.0,
+      "placed": 0.7083333333333334,
+      "copied": 0.0,
+      "flips": 0.0,
+      "in_pause": 0.0,
+      "in_segment": 0.013888888888888888,
+      "dist": 4.570001068115232
+     },
+     "spoken": {
+      "n": 25,
+      "s_with": 0.2734382152557373,
+      "s_without": 0.295797199010849,
+      "rise": 0.012554585933685303,
+      "rise_over_half": 0.04,
+      "placed": 0.56,
+      "copied": 0.0,
+      "flips": 0.12,
+      "in_pause": 0.0,
+      "in_segment": 0.0,
+      "dist": 3.6999993896484398
+     }
+    }
+   },
+   {
+    "start_s": 29.3,
+    "end_s": 59.3,
+    "auto_same_words": false,
+    "groups": {
+     "made up": {
+      "n": 184,
+      "s_with": 0.0023255699779838324,
+      "s_without": 0.005045594414696097,
+      "rise": 0.0015689927677158266,
+      "rise_over_half": 0.0,
+      "placed": 0.0,
+      "copied": 0.0,
+      "flips": 0.04891304347826087,
+      "in_pause": 0.021739130434782608,
+      "in_segment": 0.0,
+      "dist": 4.479998779296878
+     },
+     "spoken": {
+      "n": 23,
+      "s_with": 0.0036826191935688257,
+      "s_without": 0.0046434905380010605,
+      "rise": -0.0003549219109117985,
+      "rise_over_half": 0.08695652173913043,
+      "placed": 1.0,
+      "copied": 0.0,
+      "flips": 0.0,
+      "in_pause": 0.0,
+      "in_segment": 1.0,
+      "dist": 0.04000015258789347
+     }
+    }
+   },
+   {
+    "start_s": 58.94,
+    "end_s": 64.82,
+    "auto_same_words": false,
+    "groups": {
+     "made up": {
+      "n": 207,
+      "s_with": 0.006195387803018093,
+      "s_without": 0.0065583232790231705,
+      "rise": 0.00029827654361724854,
+      "rise_over_half": 0.13526570048309178,
+      "placed": 0.0,
+      "copied": 1.0,
+      "flips": 0.024154589371980676,
+      "in_pause": 0.0,
+      "in_segment": 0.0,
+      "dist": 2.179999694824218
+     }
+    }
+   },
+   {
+    "start_s": 8.1,
+    "end_s": 38.1,
+    "auto_same_words": false,
+    "groups": {
+     "made up": {
+      "n": 24,
+      "s_with": 0.447121262550354,
+      "s_without": 0.5269686430692673,
+      "rise": 0.08613573014736176,
+      "rise_over_half": 0.125,
+      "placed": 0.0,
+      "copied": 0.0,
+      "flips": 0.3333333333333333,
+      "in_pause": 0.0,
+      "in_segment": 0.041666666666666664,
+      "dist": 4.680001831054689
+     },
+     "spoken": {
+      "n": 19,
+      "s_with": 0.0084925452247262,
+      "s_without": 0.007481769192963839,
+      "rise": -0.00045019062235951424,
+      "rise_over_half": 0.0,
+      "placed": 1.0,
+      "copied": 0.0,
+      "flips": 0.0,
+      "in_pause": 0.0,
+      "in_segment": 0.9473684210526315,
+      "dist": 0.159999084472652
+     }
+    }
+   },
+   {
+    "start_s": 37.4,
+    "end_s": 65.26,
+    "auto_same_words": false,
+    "groups": {
+     "made up": {
+      "n": 24,
+      "s_with": 0.6801940351724625,
+      "s_without": 0.7382565140724182,
+      "rise": -0.02459697425365448,
+      "rise_over_half": 0.125,
+      "placed": 0.0,
+      "copied": 0.0,
+      "flips": 0.25,
+      "in_pause": 0.0,
+      "in_segment": 0.16666666666666666,
+      "dist": 3.719999313354492
+     },
+     "spoken": {
+      "n": 73,
+      "s_with": 0.00356300943531096,
+      "s_without": 0.004129454959183931,
+      "rise": -0.0001835160655900836,
+      "rise_over_half": 0.0136986301369863,
+      "placed": 0.0,
+      "copied": 0.0,
+      "flips": 0.0684931506849315,
+      "in_pause": 0.0,
+      "in_segment": 0.863013698630137,
+      "dist": 0.10000305175780966
      }
     }
    }

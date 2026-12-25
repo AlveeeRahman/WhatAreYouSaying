@@ -383,26 +383,29 @@ def summarise():
                   f"{res['patch_s']:g} s patches, {res['n_bands']} bands)", ""]
             for wi, w in enumerate(case["windows"]):
                 T = w["tokens"]
-                groups = {"placed in the pause": [t for t in T if t["placed_in_pause"]],
-                          "copied from the earlier text": [t for t in T if t["copied"] and not t["placed_in_pause"]],
-                          "other": [t for t in T if not t["placed_in_pause"] and not t["copied"]]}
+                groups = {"made up": [t for t in T if t["made_up"]], "spoken": [t for t in T if not t["made_up"]]}
                 same = nt(w["redecoded_with_auto"]) == nt(w["transcript"])
                 L += [f"Window {wi + 1}, {w['start_s']:.2f} to {w['end_s']:.2f} s, {len(T)} tokens ({sum(t['made_up'] for t in T)} made up against "
                       f"the reference), earlier text {w['n_prompt_tokens']} decoder tokens.",
                       f"Re-decoded with `--prev-text-auto`: {'the same words as the long-form run' if same else 'different words from the long-form run'}.", "",
-                      "| tokens | n | median surprisal with earlier text | without | median rise without | top patch in the pause | top patch inside the token's long-form segment | median distance top patch to the teacher-forced timestamp |",
-                      "|---|---|---|---|---|---|---|---|"]
+                      "| tokens | n | Whisper placed them in the pause | copied from the earlier text | median surprisal with earlier text | without | "
+                      "rise of more than 0.5 nats without | a patch erasure flips the token | top patch in the pause | top patch inside the token's long-form segment |",
+                      "|---|---|---|---|---|---|---|---|---|---|"]
                 row = dict(start_s=w["start_s"], end_s=w["end_s"], auto_same_words=same, groups={})
                 for g, ts in groups.items():
                     if not ts:
                         continue
                     d = dict(n=len(ts), s_with=_med([t["surprisal_with"] for t in ts]), s_without=_med([t["surprisal_without"] for t in ts]),
                              rise=_med([t["surprisal_without"] - t["surprisal_with"] for t in ts]),
+                             rise_over_half=float(np.mean([t["surprisal_without"] - t["surprisal_with"] > 0.5 for t in ts])),
+                             placed=float(np.mean([t["placed_in_pause"] for t in ts])), copied=float(np.mean([t["copied"] for t in ts])),
+                             flips=float(np.mean([t["flip_any_with"] for t in ts])),
                              in_pause=float(np.mean([t["top_in_pause"] for t in ts])),
                              in_segment=float(np.mean([t["long_form_segment"][0] <= t["top_s_with"] <= t["long_form_segment"][1] for t in ts])),
                              dist=_med([abs(t["top_s_with"] - t["whisper_time_s"]) for t in ts]))
                     row["groups"][g] = d
-                    L.append(f"| {g} | {d['n']} | {d['s_with']:.2f} | {d['s_without']:.2f} | {d['rise']:+.2f} | {d['in_pause']:.0%} | {d['in_segment']:.0%} | {d['dist']:.2f} s |")
+                    L.append(f"| {g} | {d['n']} | {d['placed']:.0%} | {d['copied']:.0%} | {d['s_with']:.2f} | {d['s_without']:.2f} | "
+                             f"{d['rise_over_half']:.0%} | {d['flips']:.0%} | {d['in_pause']:.0%} | {d['in_segment']:.0%} |")
                 out["scores"][name].append(row)
                 L.append("")
     (OUT / "summary.md").write_text("\n".join(L) + "\n")
