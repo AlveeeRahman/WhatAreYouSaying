@@ -9,7 +9,11 @@ check passed. Each ticked line gives the commit and the evidence file.
   Done at `b3db092`: `4 passed, 95 deselected in 633.46s`, every output file and stdout byte for byte, `seconds` included. Evidence: `logs/neurips/A1-test-default-path.log` (local, not committed).
 - [x] A2. README, CLI reference and PyPI long description say fix 3 measures, never that it detects a hallucination. Humanizer on every changed public paragraph.
   Done at `b3db092`, no change needed: no public text says word sources detect or prove anything, and the README says the numbers describe what the model relied on, not whether a word was said. Evidence: `logs/neurips/A2-wording.txt` (local).
-- [ ] A3. Full check list at one head: lint, `make test`, `make test-gpu`, `make test-default-path`, both clean-environment runs, the lowest-versions run, the wheel check, the docs build.
+- [x] A3. Full check list at one head: lint, `make test`, `make test-gpu`, `make test-default-path`, both clean-environment runs, the lowest-versions run, the wheel check, the docs build.
+  Done at `cea2a9a` (clean tree), 13:06 to 13:25: lint passed, `make test` 85 passed, `make test-gpu` 10 passed, `make test-default-path` 4 passed (every byte),
+  clean environment CPU 85 passed (16 claimed, 61 loaded, 84 versions), cu128 95 passed (64 loaded, 103 versions), lowest versions 95 passed and 4 skipped
+  (no git history and no CUDA there), wheel: twine strict passed, the wheel alone 85 passed, no AADD, docs: 24 pages, 44 links, 0 problems.
+  Evidence: `logs/neurips/checks-A3/` (local). The run rewrote the two clean-environment logs (test time only) and the docs bundle, committed next.
 - [ ] A4. README in main's style: header and badges, Contents line, a section per new feature (paragraph, centred figure with caption, commands, Python), the word sources figure from a committed script, "What I verified" part on the reproduction, PyPI claim fixed and install from GitHub, word sources in Status. Flags checked against `ways --help` and `ways explain --help`, humanizer, hall-hunter, `sh docs-src/build.sh`. Check: 0 docs problems, nothing left from hall-hunter.
 - [ ] A5. Step A3 again at the final head, PR #14 body updated point by point, merged with `gh pr merge 14 --merge`. Check: main's head is the merge commit, `make test` passes in a fresh clone of main.
 - [ ] A6. `release/v1.0.0` deleted once merged, wheel and sdist rebuilt from the merge commit and swapped into the draft release v1.0.0, merge commit and both sha256 values posted.
