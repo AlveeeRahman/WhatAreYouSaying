@@ -743,10 +743,12 @@ commands a workflow would run are `make test` and `make lint`.
 
 ## Status
 
-* Done (0.4.1): operator, three backends, scores, summaries, AADD context, the figure system, the
+* Done (1.0.0): operator, three backends, scores, summaries, AADD context, the figure system, the
   latent view, the tool framework with three registered tools and plug-in discovery, the per-token
   gradient view and the ambiguous-clip experiment, tests, the three datasets through three models,
-  the detector-backbone check, clean-environment run, provenance.
+  the detector-backbone check, clean-environment run, provenance, scoring a given transcript,
+  Whisper's earlier text, stretches of long recordings, the light mode and its test clip, and the
+  package on PyPI as `whatareyousaying`.
 * Next: a CI workflow once Actions minutes are available (the test command is fixed), a live vLLM
   transcription run, a larger model on the same clips. Each is open to contributors in
   [docs/help-wanted.md](docs/help-wanted.md).
@@ -779,19 +781,20 @@ commands a workflow would run are `make test` and `make lint`.
 | `ways/erasure.py` | the STFT patch grid and the erasure operator |
 | `ways/attribution.py` | `explain()`: Δ, r and flip per token and patch; the black-box word-change map |
 | `ways/backends/` | `hf_whisper.py`, `hf_moonshine.py`, `openai_compat.py` (vLLM, llama.cpp) |
-| `ways/quality.py` | AADD wrapper, flagged mask, degraded intervals |
+| `ways/quality.py` | AADD wrapper, flagged mask, degraded intervals; AADD is imported only here, with an install message when it is missing |
+| `ways/testclip.py` | `python -m ways.testclip`: a noisy test clip with a gap and a burst, from a clean speech clip and a seed |
 | `ways/metrics.py` | token and clip summaries, noise-focus ratio, WER, bootstrap |
 | `ways/figure.py` | the clip figure, the latent figure, the granular aud-cam lanes, the per-token figure and the cross-check figure, self-contained: text and style as data, overlap and page-edge check, repeatable bytes |
 | `ways/latent.py` | spill-over under erasure, Grad-CAM per encoder layer, the per-token gradient map |
 | `ways/plots.py` | the method, comparison and controlled-summary figures |
 | `ways/provenance.py` | the provenance manifest (claimed and runtime dependencies, hashes, model commits, public paths) |
 | `ways/tools/` | the tool framework: `base.py` (Tool, ToolResult), `registry.py` (register, get, schemas, entry-point discovery), `sound_token.py`, `aud_cam.py`, `cross_check.py` |
-| `ways/cli.py` | `ways sound-token`, `ways aud-cam`, `ways cross-check`, `ways explain`, `ways latent`, `ways quality` |
+| `ways/cli.py` | `ways sound-token`, `ways aud-cam`, `ways cross-check`, `ways explain` (with `--transcript`, `--prev-text`, `--start`, `--end`, `--light`), `ways latent`, `ways quality` |
 | `tests/` | operator, formula, figure and tool checks; mock OpenAI-compatible server and the HTTP test |
-| `experiments/` | sample selection, the three-model runs, the detector runs, the controlled LibriSpeech set (`controlled.py`), the VoiceBank-DEMAND set (`demand.py`), the latent runs; `common.py` holds the data-folder layout and the pinned model revisions |
+| `experiments/` | sample selection, the three-model runs, the detector runs, the controlled LibriSpeech set (`controlled.py`), the VoiceBank-DEMAND set (`demand.py`), the latent runs, made-up words in long pauses (`hallucination_case.py`); `common.py` holds the data-folder layout and the pinned model revisions |
 | `experiments/results/` | per-clip rows, per-token tables, summaries, provenance (npz maps are not committed) |
 | `figures/` | every figure in this README and its SVG twin |
-| `docs/` | backends, reproducibility checklist and audit; `docs/images/`: the icon, the workflow figures and the two charts (sources in `src/`, rendered by `render.py`), the GIFs |
+| `docs/` | backends, reproducibility checklist and audit, the light-mode guide, the PyPI page (`pypi.md`); `docs/images/`: the icon, the workflow figures and the two charts (sources in `src/`, rendered by `render.py`), the GIFs; `docs/dev/`: the 1.0.0 build report |
 | `provenance/` | clean-environment run logs, runtime dependency sets and lock files, for the CPU and the CUDA 12.8 torch builds |
 | `scripts/reproduce_clean_env.sh` | the clean-environment execution test |
 | `Makefile`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CITATION.cff` | day-to-day targets, release notes, how to add a tool, what the code does with the network, how to cite |

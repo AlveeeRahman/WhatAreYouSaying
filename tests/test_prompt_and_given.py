@@ -147,8 +147,10 @@ def test_explain_scores_a_given_transcript_with_earlier_text_on_a_stretch():
 def test_a_ready_transcript_without_that_earlier_text_is_refused():
     be = FakeBackend()
     tr = be.transcribe(_wav())
-    with pytest.raises(ValueError, match="built without that earlier text"):
+    with pytest.raises(ValueError, match="holds no earlier text"):
         explain(be, _wav(), patch_s=0.5, n_bands=2, transcript=tr, prev_text="something else")
+    tr.n_prompt, tr.prev_text = 3, "said before, shortened"
+    assert explain(be, _wav(), patch_s=0.5, n_bands=2, transcript=tr, prev_text="said before").prev_text == "said before, shortened"
 
 
 def test_cut_checks_the_stretch():

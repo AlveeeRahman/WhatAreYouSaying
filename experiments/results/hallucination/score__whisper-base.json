@@ -1,0 +1,1301 @@
+{
+ "model": "whisper-base",
+ "patch_s": 0.1,
+ "n_bands": 8,
+ "cases": [
+  {
+   "clip": "8230-279154_bursts_20s",
+   "why": "most made-up words in pause segments",
+   "pause": [
+    8.805,
+    28.805
+   ],
+   "windows": [
+    {
+     "start_s": 9.0,
+     "end_s": 39.0,
+     "figure": "not drawn: overlapping text after widening the rows: '4 differs' / '9 fact'; '5 from' / '6 ",
+     "transcript": "What is called perception differs from sensation by the fact that the sensational ingredients bring up habitual associates, images and expectations.",
+     "earlier_text": "The analysis of knowledge will occupy us until the end of the 13th lecture, and is the most difficult part of our whole enterprise.",
+     "earlier_text_used": "The analysis of knowledge will occupy us until the end of the 13th lecture, and is the most difficult part of our whole enterprise.",
+     "n_prompt_tokens": 28,
+     "auto_earlier_text": "The analysis of knowledge will occupy us until the end of the 13th lecture, and is the most difficult part of our whole enterprise.",
+     "redecoded_with_auto": "What is called perception differs from sensation by the fact that the sensational ingredients bring up habitual associates, images and expectations.",
+     "seconds": 69.72158193588257,
+     "n_forward": 4802,
+     "tokens": [
+      {
+       "k": 0,
+       "piece": " What",
+       "word": 0,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": true,
+       "long_form_segment": [
+        9.0,
+        22.0
+       ],
+       "whisper_time_s": 9.0,
+       "surprisal_with": 0.4780145287513733,
+       "surprisal_without": 1.0901474952697754,
+       "top_s_with": 9.05,
+       "top_s_without": 31.35,
+       "top_in_pause": true,
+       "flip_any_with": false
+      },
+      {
+       "k": 1,
+       "piece": " is",
+       "word": 1,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": true,
+       "long_form_segment": [
+        9.0,
+        22.0
+       ],
+       "whisper_time_s": 29.3799991607666,
+       "surprisal_with": 0.010076958686113358,
+       "surprisal_without": 0.020929086953401566,
+       "top_s_with": 29.55,
+       "top_s_without": 29.55,
+       "top_in_pause": false,
+       "flip_any_with": true
+      },
+      {
+       "k": 2,
+       "piece": " called",
+       "word": 2,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": true,
+       "long_form_segment": [
+        9.0,
+        22.0
+       ],
+       "whisper_time_s": 29.6200008392334,
+       "surprisal_with": 0.00666218064725399,
+       "surprisal_without": 0.010862033814191818,
+       "top_s_with": 29.55,
+       "top_s_without": 29.55,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 3,
+       "piece": " perception",
+       "word": 3,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": true,
+       "long_form_segment": [
+        9.0,
+        22.0
+       ],
+       "whisper_time_s": 30.479999542236328,
+       "surprisal_with": 0.5189438462257385,
+       "surprisal_without": 0.4588271677494049,
+       "top_s_with": 30.450000000000003,
+       "top_s_without": 30.450000000000003,
+       "top_in_pause": false,
+       "flip_any_with": true
+      },
+      {
+       "k": 4,
+       "piece": " differs",
+       "word": 4,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": true,
+       "long_form_segment": [
+        9.0,
+        22.0
+       ],
+       "whisper_time_s": 31.280000686645508,
+       "surprisal_with": 0.012375352904200554,
+       "surprisal_without": 0.027106771245598793,
+       "top_s_with": 31.35,
+       "top_s_without": 31.35,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 5,
+       "piece": " from",
+       "word": 5,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": true,
+       "long_form_segment": [
+        9.0,
+        22.0
+       ],
+       "whisper_time_s": 31.639999389648438,
+       "surprisal_with": 0.0035605148877948523,
+       "surprisal_without": 0.005978202912956476,
+       "top_s_with": 31.55,
+       "top_s_without": 31.55,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 6,
+       "piece": " sensation",
+       "word": 6,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": true,
+       "long_form_segment": [
+        9.0,
+        22.0
+       ],
+       "whisper_time_s": 32.279998779296875,
+       "surprisal_with": 0.02399011328816414,
+       "surprisal_without": 0.03289661183953285,
+       "top_s_with": 32.05,
+       "top_s_without": 32.05,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 7,
+       "piece": " by",
+       "word": 7,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": true,
+       "long_form_segment": [
+        9.0,
+        22.0
+       ],
+       "whisper_time_s": 32.720001220703125,
+       "surprisal_with": 0.05709462985396385,
+       "surprisal_without": 0.040596138685941696,
+       "top_s_with": 32.650000000000006,
+       "top_s_without": 32.650000000000006,
+       "top_in_pause": false,
+       "flip_any_with": true
+      },
+      {
+       "k": 8,
+       "piece": " the",
+       "word": 8,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": true,
+       "long_form_segment": [
+        9.0,
+        22.0
+       ],
+       "whisper_time_s": 32.84000015258789,
+       "surprisal_with": 0.009189452975988388,
+       "surprisal_without": 0.011343862861394882,
+       "top_s_with": 33.35,
+       "top_s_without": 33.35,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 9,
+       "piece": " fact",
+       "word": 9,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": true,
+       "long_form_segment": [
+        9.0,
+        22.0
+       ],
+       "whisper_time_s": 33.12000274658203,
+       "surprisal_with": 0.000366263062460348,
+       "surprisal_without": 0.0008593680104240775,
+       "top_s_with": 33.55,
+       "top_s_without": 33.55,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 10,
+       "piece": " that",
+       "word": 10,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": true,
+       "long_form_segment": [
+        9.0,
+        22.0
+       ],
+       "whisper_time_s": 33.44000244140625,
+       "surprisal_with": 0.009555081836879253,
+       "surprisal_without": 0.013030026108026505,
+       "top_s_with": 33.55,
+       "top_s_without": 33.55,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 11,
+       "piece": " the",
+       "word": 11,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": true,
+       "long_form_segment": [
+        9.0,
+        22.0
+       ],
+       "whisper_time_s": 33.599998474121094,
+       "surprisal_with": 0.043618980795145035,
+       "surprisal_without": 0.054320529103279114,
+       "top_s_with": 33.55,
+       "top_s_without": 33.55,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 12,
+       "piece": " sensational",
+       "word": 12,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": true,
+       "long_form_segment": [
+        9.0,
+        22.0
+       ],
+       "whisper_time_s": 34.279998779296875,
+       "surprisal_with": 0.09281083941459656,
+       "surprisal_without": 0.15509463846683502,
+       "top_s_with": 33.75,
+       "top_s_without": 33.75,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 13,
+       "piece": " ingredients",
+       "word": 13,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": true,
+       "long_form_segment": [
+        9.0,
+        22.0
+       ],
+       "whisper_time_s": 34.97999954223633,
+       "surprisal_with": 0.018651694059371948,
+       "surprisal_without": 0.03159656375646591,
+       "top_s_with": 35.150000000000006,
+       "top_s_without": 35.150000000000006,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 14,
+       "piece": " bring",
+       "word": 14,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": true,
+       "long_form_segment": [
+        9.0,
+        22.0
+       ],
+       "whisper_time_s": 35.52000045776367,
+       "surprisal_with": 0.028484271839261055,
+       "surprisal_without": 0.03259677067399025,
+       "top_s_with": 35.55,
+       "top_s_without": 35.55,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 15,
+       "piece": " up",
+       "word": 15,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": true,
+       "long_form_segment": [
+        9.0,
+        22.0
+       ],
+       "whisper_time_s": 35.68000030517578,
+       "surprisal_with": 0.005418851040303707,
+       "surprisal_without": 0.005138286389410496,
+       "top_s_with": 34.95,
+       "top_s_without": 35.650000000000006,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 16,
+       "piece": " habitual",
+       "word": 16,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": true,
+       "long_form_segment": [
+        9.0,
+        22.0
+       ],
+       "whisper_time_s": 36.279998779296875,
+       "surprisal_with": 0.007564590312540531,
+       "surprisal_without": 0.008752081543207169,
+       "top_s_with": 36.35,
+       "top_s_without": 36.35,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 17,
+       "piece": " associates",
+       "word": 17,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": true,
+       "long_form_segment": [
+        9.0,
+        22.0
+       ],
+       "whisper_time_s": 37.20000076293945,
+       "surprisal_with": 0.03233238682150841,
+       "surprisal_without": 0.04426378756761551,
+       "top_s_with": 36.35,
+       "top_s_without": 36.35,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 18,
+       "piece": ",",
+       "word": 17,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": true,
+       "long_form_segment": [
+        9.0,
+        22.0
+       ],
+       "whisper_time_s": 38.05999755859375,
+       "surprisal_with": 0.5016674995422363,
+       "surprisal_without": 0.6318550705909729,
+       "top_s_with": 38.45,
+       "top_s_without": 38.45,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 19,
+       "piece": " images",
+       "word": 18,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": true,
+       "long_form_segment": [
+        9.0,
+        22.0
+       ],
+       "whisper_time_s": 38.41999816894531,
+       "surprisal_with": 0.15765364468097687,
+       "surprisal_without": 0.0879465863108635,
+       "top_s_with": 38.150000000000006,
+       "top_s_without": 38.150000000000006,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 20,
+       "piece": " and",
+       "word": 19,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": true,
+       "long_form_segment": [
+        9.0,
+        22.0
+       ],
+       "whisper_time_s": 38.70000076293945,
+       "surprisal_with": 0.23464898765087128,
+       "surprisal_without": 0.23921774327754974,
+       "top_s_with": 38.55,
+       "top_s_without": 38.55,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 21,
+       "piece": " expectations",
+       "word": 20,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": true,
+       "long_form_segment": [
+        9.0,
+        22.0
+       ],
+       "whisper_time_s": 38.97999954223633,
+       "surprisal_with": 1.0345231294631958,
+       "surprisal_without": 1.099997639656067,
+       "top_s_with": 38.95,
+       "top_s_without": 38.95,
+       "top_in_pause": false,
+       "flip_any_with": true
+      },
+      {
+       "k": 22,
+       "piece": ".",
+       "word": 20,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": true,
+       "long_form_segment": [
+        9.0,
+        22.0
+       ],
+       "whisper_time_s": 38.97999954223633,
+       "surprisal_with": 0.9600168466567993,
+       "surprisal_without": 0.8680532574653625,
+       "top_s_with": 38.95,
+       "top_s_without": 38.95,
+       "top_in_pause": false,
+       "flip_any_with": true
+      }
+     ]
+    },
+    {
+     "start_s": 22.0,
+     "end_s": 52.0,
+     "figure": "whisper-base__8230-279154_bursts_20s__window2.png",
+     "transcript": "What is called perception differs from sensation by the fact that the sensational ingredients bring up habitual associates, images and expectations of their usual correlates, all of which are subjectively indistinguishable from the sensation.",
+     "earlier_text": "The analysis of knowledge will occupy us until the end of the 13th lecture, and is the most difficult part of our whole enterprise. What is called perception differs from sensation by the fact that the sensational ingredients bring up habitual associates, images and expectations.",
+     "earlier_text_used": "The analysis of knowledge will occupy us until the end of the 13th lecture, and is the most difficult part of our whole enterprise. What is called perception differs from sensation by the fact that the sensational ingredients bring up habitual associates, images and expectations.",
+     "n_prompt_tokens": 51,
+     "auto_earlier_text": "The analysis of knowledge will occupy us until the end of the 13th lecture, and is the most difficult part of our whole enterprise.",
+     "redecoded_with_auto": "What is called perception differs from sensation by the fact that the sensational ingredients bring up habitual associates, images and expectations of their usual correlates, all of which are subjectively indistinguishable from the sensation. Whether or not this principle is liable to exceptions, everyone would agree that it has a",
+     "seconds": 70.24116110801697,
+     "n_forward": 4802,
+     "tokens": [
+      {
+       "k": 0,
+       "piece": " What",
+       "word": 0,
+       "made_up": true,
+       "copied": true,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 22.0,
+       "surprisal_with": 3.163503646850586,
+       "surprisal_without": 1.2232407331466675,
+       "top_s_with": 41.85,
+       "top_s_without": 22.05,
+       "top_in_pause": false,
+       "flip_any_with": true
+      },
+      {
+       "k": 1,
+       "piece": " is",
+       "word": 1,
+       "made_up": true,
+       "copied": true,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 22.0,
+       "surprisal_with": 0.06599674373865128,
+       "surprisal_without": 0.012007927522063255,
+       "top_s_with": 47.35,
+       "top_s_without": 29.55,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 2,
+       "piece": " called",
+       "word": 2,
+       "made_up": true,
+       "copied": true,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 22.0,
+       "surprisal_with": 0.00957550946623087,
+       "surprisal_without": 0.009616243652999401,
+       "top_s_with": 29.55,
+       "top_s_without": 29.55,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 3,
+       "piece": " perception",
+       "word": 3,
+       "made_up": true,
+       "copied": true,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 30.479999542236328,
+       "surprisal_with": 0.01270509697496891,
+       "surprisal_without": 0.2295522689819336,
+       "top_s_with": 30.450000000000003,
+       "top_s_without": 30.450000000000003,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 4,
+       "piece": " differs",
+       "word": 4,
+       "made_up": true,
+       "copied": true,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 31.299999237060547,
+       "surprisal_with": 0.007687271106988192,
+       "surprisal_without": 0.026464154943823814,
+       "top_s_with": 31.450000000000003,
+       "top_s_without": 31.450000000000003,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 5,
+       "piece": " from",
+       "word": 5,
+       "made_up": true,
+       "copied": true,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 31.639999389648438,
+       "surprisal_with": 0.00371029251255095,
+       "surprisal_without": 0.0036454431246966124,
+       "top_s_with": 31.75,
+       "top_s_without": 31.55,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 6,
+       "piece": " sensation",
+       "word": 6,
+       "made_up": true,
+       "copied": true,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 32.220001220703125,
+       "surprisal_with": 0.013146861456334591,
+       "surprisal_without": 0.030372770503163338,
+       "top_s_with": 32.35,
+       "top_s_without": 32.05,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 7,
+       "piece": " by",
+       "word": 7,
+       "made_up": true,
+       "copied": true,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 32.70000076293945,
+       "surprisal_with": 0.018903343006968498,
+       "surprisal_without": 0.04730048403143883,
+       "top_s_with": 32.65,
+       "top_s_without": 32.65,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 8,
+       "piece": " the",
+       "word": 8,
+       "made_up": true,
+       "copied": true,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 32.84000015258789,
+       "surprisal_with": 0.016532452777028084,
+       "surprisal_without": 0.007377404719591141,
+       "top_s_with": 33.15,
+       "top_s_without": 33.35,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 9,
+       "piece": " fact",
+       "word": 9,
+       "made_up": true,
+       "copied": true,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 33.13999938964844,
+       "surprisal_with": 0.0005659647285938263,
+       "surprisal_without": 0.000552263343706727,
+       "top_s_with": 33.15,
+       "top_s_without": 33.15,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 10,
+       "piece": " that",
+       "word": 10,
+       "made_up": true,
+       "copied": true,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 33.439998626708984,
+       "surprisal_with": 0.008593011647462845,
+       "surprisal_without": 0.007808990776538849,
+       "top_s_with": 33.55,
+       "top_s_without": 33.55,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 11,
+       "piece": " the",
+       "word": 11,
+       "made_up": true,
+       "copied": true,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 33.58000183105469,
+       "surprisal_with": 0.10106636583805084,
+       "surprisal_without": 0.035879991948604584,
+       "top_s_with": 33.55,
+       "top_s_without": 33.55,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 12,
+       "piece": " sensational",
+       "word": 12,
+       "made_up": true,
+       "copied": true,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 34.18000030517578,
+       "surprisal_with": 0.017629822716116905,
+       "surprisal_without": 0.20578907430171967,
+       "top_s_with": 34.15,
+       "top_s_without": 33.75,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 13,
+       "piece": " ingredients",
+       "word": 13,
+       "made_up": true,
+       "copied": true,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 34.959999084472656,
+       "surprisal_with": 0.004202107898890972,
+       "surprisal_without": 0.011510037817060947,
+       "top_s_with": 35.15,
+       "top_s_without": 35.15,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 14,
+       "piece": " bring",
+       "word": 14,
+       "made_up": true,
+       "copied": true,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 35.5,
+       "surprisal_with": 0.01778324507176876,
+       "surprisal_without": 0.013552444986999035,
+       "top_s_with": 35.55,
+       "top_s_without": 35.55,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 15,
+       "piece": " up",
+       "word": 15,
+       "made_up": true,
+       "copied": true,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 35.68000030517578,
+       "surprisal_with": 0.002393121598288417,
+       "surprisal_without": 0.0019357530400156975,
+       "top_s_with": 34.95,
+       "top_s_without": 35.65,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 16,
+       "piece": " habitual",
+       "word": 16,
+       "made_up": true,
+       "copied": true,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 36.279998779296875,
+       "surprisal_with": 0.004397958982735872,
+       "surprisal_without": 0.005862778518348932,
+       "top_s_with": 36.35,
+       "top_s_without": 36.35,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 17,
+       "piece": " associates",
+       "word": 17,
+       "made_up": true,
+       "copied": true,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 37.20000076293945,
+       "surprisal_with": 0.011315692216157913,
+       "surprisal_without": 0.03291552886366844,
+       "top_s_with": 36.35,
+       "top_s_without": 36.35,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 18,
+       "piece": ",",
+       "word": 17,
+       "made_up": true,
+       "copied": true,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 38.05999755859375,
+       "surprisal_with": 0.10706724226474762,
+       "surprisal_without": 0.2344176173210144,
+       "top_s_with": 38.150000000000006,
+       "top_s_without": 38.150000000000006,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 19,
+       "piece": " images",
+       "word": 18,
+       "made_up": true,
+       "copied": true,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 38.400001525878906,
+       "surprisal_with": 0.029286524280905724,
+       "surprisal_without": 0.037972211837768555,
+       "top_s_with": 38.150000000000006,
+       "top_s_without": 38.45,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 20,
+       "piece": " and",
+       "word": 19,
+       "made_up": true,
+       "copied": true,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 38.68000030517578,
+       "surprisal_with": 0.09024988114833832,
+       "surprisal_without": 0.2527117133140564,
+       "top_s_with": 38.75,
+       "top_s_without": 38.55,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 21,
+       "piece": " expectations",
+       "word": 20,
+       "made_up": true,
+       "copied": true,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 39.220001220703125,
+       "surprisal_with": 0.006345244590193033,
+       "surprisal_without": 0.005804350133985281,
+       "top_s_with": 38.75,
+       "top_s_without": 39.05,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 22,
+       "piece": " of",
+       "word": 21,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 39.79999923706055,
+       "surprisal_with": 0.007782731670886278,
+       "surprisal_without": 0.005352452397346497,
+       "top_s_with": 39.75,
+       "top_s_without": 39.75,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 23,
+       "piece": " their",
+       "word": 22,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 39.959999084472656,
+       "surprisal_with": 0.011674772016704082,
+       "surprisal_without": 0.005874037276953459,
+       "top_s_with": 39.95,
+       "top_s_without": 39.95,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 24,
+       "piece": " usual",
+       "word": 23,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 40.400001525878906,
+       "surprisal_with": 0.017029371112585068,
+       "surprisal_without": 0.01362770888954401,
+       "top_s_with": 40.35,
+       "top_s_without": 40.35,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 25,
+       "piece": " correl",
+       "word": 24,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 40.76000213623047,
+       "surprisal_with": 0.021292082965373993,
+       "surprisal_without": 0.029494306072592735,
+       "top_s_with": 40.650000000000006,
+       "top_s_without": 40.650000000000006,
+       "top_in_pause": false,
+       "flip_any_with": true
+      },
+      {
+       "k": 26,
+       "piece": "ates",
+       "word": 24,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 41.20000076293945,
+       "surprisal_with": 0.0035095547791570425,
+       "surprisal_without": 0.004153316840529442,
+       "top_s_with": 40.95,
+       "top_s_without": 40.95,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 27,
+       "piece": ",",
+       "word": 24,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 41.65999984741211,
+       "surprisal_with": 0.17410220205783844,
+       "surprisal_without": 0.2075749933719635,
+       "top_s_with": 42.55,
+       "top_s_without": 42.55,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 28,
+       "piece": " all",
+       "word": 25,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 41.84000015258789,
+       "surprisal_with": 0.013299797661602497,
+       "surprisal_without": 0.013207568787038326,
+       "top_s_with": 41.95,
+       "top_s_without": 41.95,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 29,
+       "piece": " of",
+       "word": 26,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 42.040000915527344,
+       "surprisal_with": 0.006777512840926647,
+       "surprisal_without": 0.006122997961938381,
+       "top_s_with": 41.95,
+       "top_s_without": 41.95,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 30,
+       "piece": " which",
+       "word": 27,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 42.23999786376953,
+       "surprisal_with": 0.0020437799394130707,
+       "surprisal_without": 0.0019858418963849545,
+       "top_s_with": 42.25,
+       "top_s_without": 42.25,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 31,
+       "piece": " are",
+       "word": 28,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 42.599998474121094,
+       "surprisal_with": 0.0061847250908613205,
+       "surprisal_without": 0.007232436444610357,
+       "top_s_with": 42.55,
+       "top_s_without": 42.55,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 32,
+       "piece": " subject",
+       "word": 29,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 43.05999755859375,
+       "surprisal_with": 0.09526164829730988,
+       "surprisal_without": 0.10127872228622437,
+       "top_s_with": 42.85,
+       "top_s_without": 42.85,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 33,
+       "piece": "ively",
+       "word": 29,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 43.459999084472656,
+       "surprisal_with": 0.004514976870268583,
+       "surprisal_without": 0.00365256960503757,
+       "top_s_with": 43.25,
+       "top_s_without": 43.25,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 34,
+       "piece": " ind",
+       "word": 30,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 43.779998779296875,
+       "surprisal_with": 0.010927477851510048,
+       "surprisal_without": 0.010707308538258076,
+       "top_s_with": 43.75,
+       "top_s_without": 43.75,
+       "top_in_pause": false,
+       "flip_any_with": true
+      },
+      {
+       "k": 35,
+       "piece": "ist",
+       "word": 30,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 43.959999084472656,
+       "surprisal_with": 0.04504185914993286,
+       "surprisal_without": 0.03889348357915878,
+       "top_s_with": 44.05,
+       "top_s_without": 44.05,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 36,
+       "piece": "ingu",
+       "word": 30,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 44.099998474121094,
+       "surprisal_with": 0.0002712835557758808,
+       "surprisal_without": 0.00025376438861712813,
+       "top_s_with": 44.150000000000006,
+       "top_s_without": 44.150000000000006,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 37,
+       "piece": "ish",
+       "word": 30,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 44.23999786376953,
+       "surprisal_with": 0.004228698089718819,
+       "surprisal_without": 0.005003668367862701,
+       "top_s_with": 44.25,
+       "top_s_without": 44.25,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 38,
+       "piece": "able",
+       "word": 30,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 44.52000045776367,
+       "surprisal_with": 0.0014105618465691805,
+       "surprisal_without": 0.0013610394671559334,
+       "top_s_with": 44.35,
+       "top_s_without": 44.35,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 39,
+       "piece": " from",
+       "word": 31,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 44.959999084472656,
+       "surprisal_with": 0.027041681110858917,
+       "surprisal_without": 0.022222431376576424,
+       "top_s_with": 44.95,
+       "top_s_without": 44.95,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 40,
+       "piece": " the",
+       "word": 32,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 45.12000274658203,
+       "surprisal_with": 0.04950682073831558,
+       "surprisal_without": 0.040496088564395905,
+       "top_s_with": 45.05,
+       "top_s_without": 45.05,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 41,
+       "piece": " sensation",
+       "word": 33,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 45.73999786376953,
+       "surprisal_with": 0.009681060910224915,
+       "surprisal_without": 0.006474234163761139,
+       "top_s_with": 45.45,
+       "top_s_without": 45.45,
+       "top_in_pause": false,
+       "flip_any_with": false
+      },
+      {
+       "k": 42,
+       "piece": ".",
+       "word": 33,
+       "made_up": false,
+       "copied": false,
+       "placed_in_pause": false,
+       "long_form_segment": [
+        22.0,
+        46.0
+       ],
+       "whisper_time_s": 46.87999725341797,
+       "surprisal_with": 0.019066862761974335,
+       "surprisal_without": 0.0269380621612072,
+       "top_s_with": 47.45,
+       "top_s_without": 46.45,
+       "top_in_pause": false,
+       "flip_any_with": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

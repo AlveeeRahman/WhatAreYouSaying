@@ -158,3 +158,24 @@ now loads the whole stack (transformers, AADD, librosa, openai), not because any
 committed JSON before the audit also listed `ways` itself under "not claimed", which the script
 already filters out. Re-running it unchanged removed that entry, so that copy had been produced by
 an older version of the script.
+
+## 6. Version 1.0.0: what changed for PyPI
+
+The 1.0.0 release puts WAYS on PyPI as `whatareyousaying`. Three changes touch the dependency layers
+above.
+
+* **The AADD line left `pyproject.toml`.** PyPI refuses a package that declares a direct URL
+  dependency, in an extra as well ("Can't have direct dependency"). The row "Direct-URL dependency"
+  in section 2 was right for a clone of the repository and does not hold for PyPI. AADD is now
+  imported only when a degradation timeline is asked for (`ways/quality.py`). A missing AADD stops
+  with the command that installs the pinned commit, and a test checks that the command holds the same
+  line as `requirements.txt`. `requirements.txt` still pins AADD to `c6a2debc`, so the claimed set of
+  a reproduction (D_c) is unchanged.
+* **Library dependencies have ranges.** `pyproject.toml` gives each library a lower bound and the next
+  major version as the upper bound. `requirements.txt` and the lock files in `provenance/` keep the
+  exact versions the results were made with. The lower bounds were checked by installing the lowest
+  versions the ranges allow into a fresh environment and running the tests (below).
+* **The wheel is checked on its own.** The wheel and the sdist are built from the committed tree,
+  `twine check` reads the metadata PyPI will read, and the wheel alone is installed into a fresh
+  environment (no `requirements.txt`, no AADD) where `ways --help`, `ways explain --help` and the CPU
+  tests run against the installed package.

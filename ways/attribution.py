@@ -91,7 +91,8 @@ def explain(backend: Backend, wav: np.ndarray, patch_s: float = 0.1, n_bands: in
     """Run the erasure test over every patch of the grid for one clip.
 
     transcript: None to score the model's own transcript, a string to score that text (tokenized with
-    the model's tokenizer and teacher-forced, white-box backends only), or a ready Transcript.
+    the model's tokenizer and teacher-forced, white-box backends only), or a ready Transcript, which
+    carries its own earlier text.
     prev_text: earlier text the decoder reads before the transcript (hf-whisper only). It is used to
     decode the transcript and in every scoring pass, and is never scored itself.
     start, end: seconds of `wav` to score instead of the whole clip. Every time in the result is then
@@ -187,8 +188,8 @@ def _transcript(backend, wav, transcript, prev_text):
     if isinstance(transcript, str):
         return backend.transcript_from_text(transcript, prev_text=prev_text, wav=wav)
     if transcript is not None:
-        if prev_text and transcript.prev_text != prev_text:
-            raise ValueError("this Transcript was built without that earlier text. Build it with the earlier text "
+        if prev_text and not transcript.n_prompt:
+            raise ValueError("this Transcript holds no earlier text. Build it with the earlier text "
                              "(backend.transcribe(wav, prev_text=...) or backend.transcript_from_text(text, prev_text=...)).")
         return transcript
     if prev_text:

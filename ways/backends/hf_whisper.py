@@ -118,7 +118,7 @@ class WhisperBackend(Backend):
         seq = out["sequences"][0].cpu().numpy()
         times = out["token_timestamps"][0].float().cpu().numpy() if self.has_alignment_heads else None
         if len(prompt) and not np.array_equal(seq[:len(prompt)], prompt):
-            raise RuntimeError("generate did not return the prompt in front of the transcript; this transformers version is not supported")
+            raise RuntimeError("generate did not return the prompt in front of the transcript. This transformers version is not supported.")
         return self._sequence(prompt, seq[len(prompt):], used, "model", times=times)
 
     def transcribe_long(self, wav: np.ndarray) -> str:

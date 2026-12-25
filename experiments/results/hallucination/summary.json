@@ -1,0 +1,85 @@
+{
+ "transcripts": {
+  "whisper-base": {
+   "on": {
+    "n": 60,
+    "mean_wer": 0.0453695546887842,
+    "clips_made_up_pause": 7,
+    "made_up_pause": 27,
+    "clips_copied": 1,
+    "copied": 18
+   },
+   "off": {
+    "n": 60,
+    "mean_wer": 0.046627903621231655,
+    "clips_made_up_pause": 3,
+    "made_up_pause": 3,
+    "clips_copied": 0,
+    "copied": 0
+   }
+  },
+  "whisper-large-v3": {
+   "on": {
+    "n": 60,
+    "mean_wer": 0.27792063167540965,
+    "clips_made_up_pause": 6,
+    "made_up_pause": 151,
+    "clips_copied": 8,
+    "copied": 742
+   },
+   "off": {
+    "n": 60,
+    "mean_wer": 0.015803027871920658,
+    "clips_made_up_pause": 0,
+    "made_up_pause": 0,
+    "clips_copied": 0,
+    "copied": 0
+   }
+  }
+ },
+ "scores": {
+  "whisper-base": [
+   {
+    "start_s": 9.0,
+    "end_s": 39.0,
+    "auto_same_words": true,
+    "groups": {
+     "placed in the pause": {
+      "n": 23,
+      "s_with": 0.028484271839261055,
+      "s_without": 0.03289661183953285,
+      "rise": 0.004199853166937828,
+      "in_pause": 0.043478260869565216,
+      "in_segment": 0.043478260869565216,
+      "dist": 0.10999755859374716
+     }
+    }
+   },
+   {
+    "start_s": 22.0,
+    "end_s": 52.0,
+    "auto_same_words": false,
+    "groups": {
+     "copied from the earlier text": {
+      "n": 22,
+      "s_with": 0.01292597921565175,
+      "s_without": 0.020008299965411425,
+      "rise": 0.0007527768611907959,
+      "in_pause": 0.0,
+      "in_segment": 0.9545454545454546,
+      "dist": 0.1200000762939446
+     },
+     "other": {
+      "n": 21,
+      "s_with": 0.010927477851510048,
+      "s_without": 0.007232436444610357,
+      "rise": -9.222887456417084e-05,
+      "in_pause": 0.0,
+      "in_segment": 0.9523809523809523,
+      "dist": 0.09000091552734091
+     }
+    }
+   }
+  ]
+ }
+}

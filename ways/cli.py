@@ -214,9 +214,9 @@ def main(argv=None):
     e.add_argument("--revision", default=None, help="Hugging Face commit of the model (hf-* backends); default: latest")
     e.add_argument("--base-url", default="http://localhost:8000/v1")
     e.add_argument("--route", default="transcriptions", choices=["transcriptions", "chat"])
-    e.add_argument("--patch", type=float, default=None, help="patch length in seconds (multiple of 0.01); default 0.1")
-    e.add_argument("--bands", type=int, default=None, help="frequency bands; default 8")
-    e.add_argument("--batch", type=int, default=None, help="erased clips scored at once; default 64")
+    e.add_argument("--patch", type=float, default=None, help="patch length in seconds (multiple of 0.01), default 0.1")
+    e.add_argument("--bands", type=int, default=None, help="frequency bands, default 8")
+    e.add_argument("--batch", type=int, default=None, help="erased clips scored at once, default 64")
     e.add_argument("--light", action="store_true",
                    help="small-laptop preset: whisper-tiny on the CPU, --patch 0.2 --bands 4 --batch 8 (a flag you give wins)")
     e.add_argument("--transcript", default=None, help="score this text instead of the model's own transcript (white-box backends)")
