@@ -110,6 +110,16 @@ def build():
     print(f"{len(rows)} recordings, {sum(r['duration'] for r in rows) / 60:.1f} min, in {CACHE.relative_to(HERE.parent)}")
 
 
+def _provenance(path, dirty_at_start, **kw):
+    """The provenance record of a step, with the state of the code when the step started: the step's
+    own result files are tracked, so the state at the end would always read as changed."""
+    from ways import provenance
+
+    m = provenance.manifest(**kw)
+    m["code_dirty"] = dirty_at_start
+    Path(path).write_text(json.dumps(m, indent=1, default=str))
+
+
 def _manifest():
     return json.loads((OUT / "manifest.json").read_text())
 
@@ -166,7 +176,9 @@ def transcribe(model_id):
     import torch
 
     from ways import load_backend
+    from ways.provenance import git_dirty
 
+    dirty = git_dirty()
     be = load_backend("hf-whisper", model_id, revision=REVISIONS.get(model_id))
     name = model_id.split("/")[-1]
     out_rows = []
@@ -185,8 +197,7 @@ def transcribe(model_id):
             print(f"{r['clip']:28} {'on ' if cond else 'off'} WER {c['wer']:.3f} made up {c['n_made_up']:3d} "
                   f"(in pause segments {c['n_made_up_pause_segments']:3d}) copied 4-grams {c['repeated_4grams']:3d}", flush=True)
     (OUT / f"transcripts__{name}.json").write_text(json.dumps(out_rows, indent=1) + "\n")
-    from ways import provenance
-    provenance.write(OUT / f"provenance__{name}__transcribe.json", inputs={"manifest": str(OUT / "manifest.json")},
+    _provenance(OUT / f"provenance__{name}__transcribe.json", dirty, inputs={"manifest": str(OUT / "manifest.json")},
                      seeds={"build": SEED}, models={model_id: REVISIONS.get(model_id)},
                      extra=dict(step="transcribe", decoding="greedy long-form, return_timestamps, condition_on_prev_tokens on and off"))
 
@@ -260,7 +271,9 @@ def score(model_id, patch=0.1, bands=8, batch=32):
     """WAYS on two windows of two recordings: the one with the most made-up words in its pause
     segments, and the one with the most copied text (one recording when they are the same)."""
     from ways import load_backend
+    from ways.provenance import git_dirty
 
+    dirty = git_dirty()
     name = model_id.split("/")[-1]
     rows = [r for r in json.loads((OUT / f"transcripts__{name}.json").read_text()) if r["condition_on_prev"]]
     man = {r["clip"]: r for r in _manifest()}
@@ -281,8 +294,7 @@ def score(model_id, patch=0.1, bands=8, batch=32):
     if not cases:
         results["note"] = "no made-up words in any pause and no copied text"
     (OUT / f"score__{name}.json").write_text(json.dumps(results, indent=1, default=float) + "\n")
-    from ways import provenance
-    provenance.write(OUT / f"provenance__{name}__score.json", inputs={"manifest": str(OUT / "manifest.json")},
+    _provenance(OUT / f"provenance__{name}__score.json", dirty, inputs={"manifest": str(OUT / "manifest.json")},
                      seeds={"build": SEED}, models={model_id: REVISIONS.get(model_id)}, extra=dict(step="score", patch_s=patch, n_bands=bands,
                      clips=[c[1]["clip"] for c in cases]))
 
