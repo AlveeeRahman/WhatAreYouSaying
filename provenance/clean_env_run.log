@@ -10,8 +10,8 @@ clean venv at <tmp>/ways-clean-venv, Python 3.12.3, torch index cpu
   !!
     with strategy, WheelFile(wheel_path, "w") as wheel_obj:
 No broken requirements found.
-........................................................................ [ 84%]
-.............                                                            [100%]
+........................................................................ [ 83%]
+..............                                                           [100%]
 =============================== warnings summary ===============================
 tests/test_figure.py::test_strict_layout_error_is_raised_when_text_cannot_be_separated
   ways/figure.py:576: UserWarning: figure has overlapping text: 'reverb' / 'page edge'; 'Damage per 20 ms frame (dark blue = sure). A boxed stretch r' / 'page edge'; '3.0' / 'page edge'; 'Hz (mel)' / 'page edge'; '1.9 k' / 'page edge'; '3.0' / 'page edge'
@@ -22,7 +22,7 @@ tests/test_tools.py::test_granular_figures_with_many_layers_and_long_title
     fig = plt.figure(figsize=(S.width_in, 1.0))
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-85 passed, 14 deselected, 2 warnings in 43.67s
+86 passed, 14 deselected, 2 warnings in 48.74s
 claimed 16 packages, runtime 61, multiplier 3.8x; not claimed: 46
 lock file: 84 pinned distributions in provenance/requirements-lock.txt
 clean-environment run passed
