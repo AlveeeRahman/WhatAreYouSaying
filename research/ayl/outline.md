@@ -297,7 +297,9 @@ without the question ("noq"). A token counts as hallucinated when it overlaps an
 33,578 tokens. The plan and the hypotheses were committed in `48a8849` before the run, and the run recorded
 `code_dirty` false at that commit. The post-hoc checks were written after the results were seen, run
 once from an uncommitted script, then committed in `d305464` and run again with `code_dirty` false,
-which is the run `post_hoc.json` records.
+which is the run `post_hoc.json` records. A second run of the scoring script from `848e96f`, also with `code_dirty`
+false, wrote a byte-identical `tokens.npz` and `per_answer.csv` and the same `metrics.json` on the same
+card. That second run's files were kept outside the repository.
 Files: `research/ayl/pilot/results/` (`metrics.json`, `post_hoc.json`, `provenance.json`,
 `per_answer.csv`, `tokens.npz`).
 
