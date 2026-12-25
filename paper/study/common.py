@@ -28,12 +28,23 @@ def write_json(path, obj):
     path.write_text(json.dumps(obj, indent=1, default=float) + "\n")
 
 
-def provenance(path, dirty_at_start, **kw):
-    """A provenance record with the state of the code when the step started (the step writes tracked
-    result files, so the state at its end would always read as changed)."""
+def code_state():
+    """The commit and whether the tracked tree differs from it, read when a step starts."""
+    from ways import provenance as prov
+
+    return prov.git_commit(), prov.git_dirty()
+
+
+def provenance(path, state, **kw):
+    """A provenance record with the state of the code when the step started (state from code_state(), or
+    a bare dirty flag from older steps). The step writes tracked result files and may outlive a commit, so
+    the state at its end would not describe the code that ran."""
     from ways import provenance as prov
 
     m = prov.manifest(**kw)
-    m["code_dirty"] = dirty_at_start
+    if isinstance(state, tuple):
+        m["code_commit"], m["code_dirty"] = state
+    else:
+        m["code_dirty"] = state
     write_json(path, m)
     return m

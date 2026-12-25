@@ -16,7 +16,7 @@ import sys
 import numpy as np
 import soundfile as sf
 
-from paper.study.common import CACHE, LIBRISPEECH, RESULTS, SEEDS, SR, provenance, write_json
+from paper.study.common import CACHE, LIBRISPEECH, RESULTS, SEEDS, SR, code_state, provenance, write_json
 
 BLOCK_S = 45.0
 MIN_BLOCK_S = 25.0
@@ -115,11 +115,11 @@ def plan():
 
 
 def build():
-    from ways.provenance import git_dirty, sha256
+    from ways.provenance import sha256
     from ways.testclip import pink
 
     assert (LIBRISPEECH / "test-clean").exists(), f"LibriSpeech test-clean not found at {LIBRISPEECH} (see docs/reproducibility.md)"
-    dirty = git_dirty()
+    dirty = code_state()
     rows, inputs, written = plan(), {}, {}
     manifest = []
     for r in rows:

@@ -17,7 +17,7 @@ import numpy as np
 import soundfile as sf
 
 from paper.study import bench
-from paper.study.common import REPO, RESULTS, REVISIONS, SEEDS, SR, provenance, write_json
+from paper.study.common import REPO, RESULTS, REVISIONS, SEEDS, SR, code_state, provenance, write_json
 
 sys.path.insert(0, str(REPO / "experiments"))
 
@@ -38,10 +38,9 @@ def label(segments, reference):
 
 def decode(split, model_id):
     from ways import load_backend
-    from ways.provenance import git_dirty
 
     _, _, replay = _rules()
-    dirty = git_dirty()
+    dirty = code_state()
     name = model_id.split("/")[-1]
     be = load_backend("hf-whisper", model_id, revision=REVISIONS[model_id])
     sot = int(be.model.generation_config.decoder_start_token_id)

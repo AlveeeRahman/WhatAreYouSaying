@@ -35,7 +35,7 @@ v(T) = S_w(∅) − S_w(T), so v(∅) = 0. Three numbers come from the 8 coaliti
 * **Exact Shapley values** (method fix 1): φ_i = Σ_{T ⊆ N∖{i}} |T|!(2−|T|)!/3! · [v(T∪{i}) − v(T)].
   They sum to v(N) = S_w(∅) − S_w(N), so the three sources share one total and no source wins by being the
   only one whose removal also removes the others' help.
-* **Pairwise interaction indices** (Grabisch and Roubens): I_ij = ½ [Δ_ij(∅) + Δ_ij({k})], with
+* **Pairwise Shapley interaction indices** (Murofushi and Soneda 1993, axiomatised by Grabisch and Roubens 1999): I_ij = ½ [Δ_ij(∅) + Δ_ij({k})], with
   Δ_ij(T) = v(T∪{i,j}) − v(T∪{i}) − v(T∪{j}) + v(T), k the third source. A large I_AC says that the audio
   and the earlier words help a word only together.
 
@@ -171,7 +171,8 @@ test part. HaluEval QA: a seeded split by question.
 * **Model randomisation** (Adebayo et al., NeurIPS 2018): the decoder's layers are re-initialised from
   the top down, one more at each step, and the three-source scores and the earlier-text map are
   recomputed. A score that keeps its rank correlation with the trained model's under randomisation
-  reflects the input, not the model. The paper is read in full before it is cited.
+  reflects the input, not the model. Adebayo et al. set no numeric threshold, so the pre-registration
+  fixes one. The paper was read in full (`paper/refs/adebayo-protocol.md`).
 
 ## 8. Statistics
 
