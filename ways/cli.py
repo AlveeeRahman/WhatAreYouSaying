@@ -3,6 +3,9 @@
   ways explain clip.wav --backend hf-whisper --model openai/whisper-base --out out/
   ways explain clip.wav --backend hf-moonshine --model UsefulSensors/moonshine-base --out out/
   ways explain clip.wav --backend openai-compat --base-url http://localhost:8000/v1 --model openai/whisper-large-v3 --out out/
+  ways explain clip.wav --transcript "the words you want scored" --prev-text "what was said before" --out out/
+  ways explain long.wav --start 120 --end 150 --prev-text-auto --out out/     # a stretch of a long file, with Whisper's earlier text
+  ways explain clip.wav --light --out out/   # whisper-tiny on the CPU with a coarse grid, for small laptops
   ways tools                                 # the registered tools; --schema prints their JSON schemas
   ways sound-token clip.wav --backend hf-whisper=openai/whisper-base --backend hf-moonshine=UsefulSensors/moonshine-base --aadd --out out/clip
   ways aud-cam clip.wav --backend hf-whisper=openai/whisper-base --aadd --granular --out out/clip
@@ -29,27 +32,74 @@ def _load(path):
     return wav.astype(np.float32)
 
 
+LIGHT = dict(model="openai/whisper-tiny", patch=0.2, bands=4, batch=8)
+"""The --light preset: whisper-tiny on the CPU, 200 ms patches, 4 bands, 8 erased clips per batch."""
+DEFAULTS = dict(patch=0.1, bands=8, batch=64)
+
+
+def _text_arg(text, path, what):
+    """One of --X or --X-file, read as UTF-8."""
+    if text is not None and path is not None:
+        raise SystemExit(f"ways explain: give --{what} or --{what}-file, not both")
+    if path is not None:
+        return Path(path).read_text(encoding="utf-8").strip()
+    return text
+
+
+def _settings(a):
+    """Resolve --light against the flags given on the command line (a given flag always wins)."""
+    light = a.light
+    for key, value in DEFAULTS.items():
+        if getattr(a, key) is None:
+            setattr(a, key, LIGHT[key] if light else value)
+    if a.model is None and light and a.backend == "hf-whisper":
+        a.model = LIGHT["model"]
+    return a
+
+
 def cmd_explain(a):
     from . import explain, load_backend
+    from .attribution import cut, prev_text_before
     from .metrics import clip_summary, token_summary
 
+    a = _settings(a)
+    transcript = _text_arg(a.transcript, a.transcript_file, "transcript")
+    prev = _text_arg(a.prev_text, a.prev_text_file, "prev-text")
+    if prev is not None and a.prev_text_auto:
+        raise SystemExit("ways explain: give --prev-text, --prev-text-file or --prev-text-auto, not two of them")
     wav = _load(a.audio)
     kw = {}
     if a.backend == "openai-compat":
         kw = dict(base_url=a.base_url, route=a.route)
-    elif a.revision:
-        kw = dict(revision=a.revision)
-    be = load_backend(a.backend, a.model, **kw)
-    att = explain(be, wav, patch_s=a.patch, n_bands=a.bands, batch=a.batch, log=print if a.verbose else None)
+    else:
+        if a.revision:
+            kw["revision"] = a.revision
+        if a.light:
+            kw["device"] = "cpu"
+    try:
+        be = load_backend(a.backend, a.model, **kw)
+        start, end = a.start, a.end
+        limit = getattr(be, "max_seconds", None)
+        if start is not None and end is None and limit is not None:
+            end = min(len(wav) / 16000, start + limit)
+        if a.prev_text_auto:
+            prev = prev_text_before(be, wav, start or 0.0, log=print)
+        piece, _ = cut(wav, start, end)
+        att = explain(be, wav, patch_s=a.patch, n_bands=a.bands, batch=a.batch, log=print if a.verbose else None,
+                      transcript=transcript, prev_text=prev, start=start, end=end)
+    except ValueError as e:
+        raise SystemExit(f"ways explain: {e}") from None
     probs = None
     if a.aadd:
         from .quality import Quality
 
-        probs = Quality(a.aadd_model).frames(wav)
+        probs = Quality(a.aadd_model).frames(piece)
     rows = token_summary(att, probs)
     summ = clip_summary(att, rows, probs)
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     stem = Path(a.audio).stem
+    if start is not None or end is not None:
+        stem = f"{stem}_{att.offset_s:g}-{att.offset_s + att.duration:g}s"
     att.save(out / f"{stem}.npz")
     (out / f"{stem}.json").write_text(json.dumps(dict(summary=summ, tokens=rows), indent=1, default=float))
     if probs is not None:
@@ -57,9 +107,11 @@ def cmd_explain(a):
     if a.figure:
         from .plots import clip_figure
 
-        clip_figure(att, probs, wav, out / f"{stem}.png", title=f"{stem}  ·  {att.model}")
+        clip_figure(att, probs, piece, out / f"{stem}.png", title=f"{stem}  ·  {att.model}")
     print(json.dumps(summ, indent=1, default=float))
-    print("transcript:", att.text)
+    if att.prev_text:
+        print("earlier text:", att.prev_text)
+    print("transcript:" if att.transcript_source == "model" else "given transcript:", att.text)
     for r in rows:
         print(f"  {r['k']:3d} {r['piece']!r:16} top {r.get('top_centre_s', float('nan')):5.2f}s band {r.get('top_band', -1)} "
               f"share {r.get('top_share', float('nan')):.2f} focus {r.get('focus_ratio', float('nan')):.2f}")
@@ -162,9 +214,19 @@ def main(argv=None):
     e.add_argument("--revision", default=None, help="Hugging Face commit of the model (hf-* backends); default: latest")
     e.add_argument("--base-url", default="http://localhost:8000/v1")
     e.add_argument("--route", default="transcriptions", choices=["transcriptions", "chat"])
-    e.add_argument("--patch", type=float, default=0.1, help="patch length in seconds (multiple of 0.01)")
-    e.add_argument("--bands", type=int, default=8)
-    e.add_argument("--batch", type=int, default=64)
+    e.add_argument("--patch", type=float, default=None, help="patch length in seconds (multiple of 0.01); default 0.1")
+    e.add_argument("--bands", type=int, default=None, help="frequency bands; default 8")
+    e.add_argument("--batch", type=int, default=None, help="erased clips scored at once; default 64")
+    e.add_argument("--light", action="store_true",
+                   help="small-laptop preset: whisper-tiny on the CPU, --patch 0.2 --bands 4 --batch 8 (a flag you give wins)")
+    e.add_argument("--transcript", default=None, help="score this text instead of the model's own transcript (white-box backends)")
+    e.add_argument("--transcript-file", default=None, help="the same, read from a UTF-8 text file")
+    e.add_argument("--prev-text", default=None, help="earlier text the decoder reads before the transcript, as Whisper's prompt (hf-whisper)")
+    e.add_argument("--prev-text-file", default=None, help="the same, read from a UTF-8 text file")
+    e.add_argument("--prev-text-auto", action="store_true",
+                   help="take the earlier text from the audio before --start, transcribed the way Whisper's long-form mode does (hf-whisper)")
+    e.add_argument("--start", type=float, default=None, help="score the stretch from this second of the file")
+    e.add_argument("--end", type=float, default=None, help="to this second (default: --start plus the model's window, 30 s for Whisper)")
     e.add_argument("--aadd", action="store_true", help="also run AADD and report the noise-focus ratio")
     e.add_argument("--aadd-model", default="v3")
     e.add_argument("--figure", action="store_true")

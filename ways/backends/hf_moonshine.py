@@ -1,5 +1,9 @@
 """Moonshine (Useful Sensors, Hugging Face transformers) white-box backend. Moonshine reads the raw
-16 kHz waveform, so the STFT-domain erasure is applied to the waveform and nothing else changes."""
+16 kHz waveform, so the STFT-domain erasure is applied to the waveform and nothing else changes.
+
+Moonshine has no earlier-text input: its decoder starts every transcript from the same start token
+and was not trained with a prompt, so `prev_text` is refused rather than imitated. A given transcript
+is tokenized with Moonshine's own tokenizer and scored like the model's own."""
 from __future__ import annotations
 
 import numpy as np
@@ -31,19 +35,32 @@ class MoonshineBackend(Backend):
         x = self.proc(list(np.asarray(wavs, np.float32)), sampling_rate=SR, return_tensors="pt", padding=True)
         return x.input_values.to(self.device), x.attention_mask.to(self.device)
 
-    def transcribe(self, wav: np.ndarray) -> Transcript:
-        iv, am = self.inputs(np.asarray(wav, np.float32)[None])
-        with torch.no_grad():
-            seq = self.model.generate(iv, attention_mask=am)[0].cpu().numpy()
+    def _sequence(self, seq: np.ndarray, source: str) -> Transcript:
         tgt = seq[1:]
         keep = np.array([i for i, t in enumerate(tgt) if int(t) not in self.specials], dtype=np.int64)
         tok = self.proc.tokenizer
         raw = tok.convert_ids_to_tokens([int(seq[p + 1]) for p in keep])
         pieces = [r.replace("▁", " ") for r in raw]
         text = tok.decode(seq, skip_special_tokens=True).strip()
-        tr = Transcript(ids=seq, keep=keep, pieces=pieces, text=text, times=None)
+        tr = Transcript(ids=seq, keep=keep, pieces=pieces, text=text, times=None, source=source)
         tr.group_words()
         return tr
+
+    def transcript_from_text(self, text: str, prev_text: str | None = None, wav: np.ndarray | None = None) -> Transcript:
+        self.check_prev_text(prev_text)
+        if not text or not text.strip():
+            raise ValueError("the given transcript is empty")
+        body = [int(i) for i in self.proc.tokenizer.encode(text.strip(), add_special_tokens=False)]
+        if any(i in self.specials for i in body):
+            raise ValueError("the given transcript contains a start or end token, which a transcript cannot hold")
+        return self._sequence(np.asarray([self.bos, *body, self.eos], np.int64), "given")
+
+    def transcribe(self, wav: np.ndarray, prev_text: str | None = None) -> Transcript:
+        self.check_prev_text(prev_text)
+        iv, am = self.inputs(np.asarray(wav, np.float32)[None])
+        with torch.no_grad():
+            seq = self.model.generate(iv, attention_mask=am)[0].cpu().numpy()
+        return self._sequence(seq, "model")
 
     def surprisal(self, wavs: np.ndarray, tr: Transcript):
         iv, am = self.inputs(np.asarray(wavs, np.float32))

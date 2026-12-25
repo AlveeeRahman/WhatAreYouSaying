@@ -249,7 +249,8 @@ def clip_figure(att: Attribution, probs, wav, path, title="", window=None):
     from .figure import from_attribution, ways_figure
 
     fig = ways_figure(wav, 16000, quality=probs, quality_hop=SEG_S, quality_classes=CLASSES,
-                      models=[from_attribution(att, att.model)], window=window, title=title, out=path, style=dict(width_in=10.0))
+                      models=[from_attribution(att, att.model)], window=window, title=title, out=path, style=dict(width_in=10.0),
+                      time_offset=getattr(att, "offset_s", 0.0))
     plt.close(fig)
 
 
