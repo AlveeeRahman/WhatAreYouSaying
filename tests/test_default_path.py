@@ -28,8 +28,8 @@ pytestmark = [pytest.mark.regression, pytest.mark.slow]
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 MAIN = os.environ.get("WAYS_MAIN_REF", "a467fc8")
-DATA = Path(os.environ.get("WAYS_DATA", HERE.parents[1] / "ways-data"))
-CLIP = Path(os.environ.get("WAYS_TEST_CLIP", str(DATA / "audio/id10288_FIxC_PNJNkc_00003.wav")))
+DATA = Path(os.environ.get("WAYS_DATA") or HERE.parents[1] / "ways-data")
+CLIP = Path(os.environ.get("WAYS_TEST_CLIP") or DATA / "audio/id10288_FIxC_PNJNkc_00003.wav")
 CASES = {"white-box": ["--aadd", "--figure"], "black-box": ["--backend", "openai-compat", "--model", "openai/whisper-tiny", "--figure"]}
 
 
