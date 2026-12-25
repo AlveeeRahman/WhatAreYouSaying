@@ -6,6 +6,7 @@
   ways explain clip.wav --transcript "the words you want scored" --prev-text "what was said before" --out out/
   ways explain long.wav --start 120 --end 150 --prev-text-auto --out out/     # a stretch of a long file, with Whisper's earlier text
   ways explain clip.wav --light --out out/   # whisper-tiny on the CPU with a coarse grid, for small laptops
+  ways explain clip.wav --prev-text "what was said before" --word-sources --out out/   # per word: audio, earlier text, earlier words
   ways tools                                 # the registered tools; --schema prints their JSON schemas
   ways sound-token clip.wav --backend hf-whisper=openai/whisper-base --backend hf-moonshine=UsefulSensors/moonshine-base --aadd --out out/clip
   ways aud-cam clip.wav --backend hf-whisper=openai/whisper-base --aadd --granular --out out/clip
@@ -76,7 +77,8 @@ def cmd_explain(a):
             kw["revision"] = a.revision
         if a.light:
             kw["device"] = "cpu"
-    added = a.light or transcript is not None or prev is not None or a.prev_text_auto or a.start is not None or a.end is not None
+    added = (a.light or transcript is not None or prev is not None or a.prev_text_auto or a.start is not None or a.end is not None
+             or a.word_sources or a.prev_text_map)
     try:
         be = load_backend(a.backend, a.model, **kw)
         start, end = a.start, a.end
@@ -87,7 +89,8 @@ def cmd_explain(a):
             prev = prev_text_before(be, wav, start or 0.0, log=print)
         piece, _ = cut(wav, start, end)
         att = explain(be, wav, patch_s=a.patch, n_bands=a.bands, batch=a.batch, log=print if a.verbose else None,
-                      transcript=transcript, prev_text=prev, start=start, end=end)
+                      transcript=transcript, prev_text=prev, start=start, end=end, word_sources=a.word_sources,
+                      prev_text_map=a.prev_text_map)
     except ValueError as e:
         if not added:
             raise
@@ -104,7 +107,10 @@ def cmd_explain(a):
     if start is not None or end is not None:
         stem = f"{stem}_{att.offset_s:g}-{att.offset_s + att.duration:g}s"
     att.save(out / f"{stem}.npz")
-    (out / f"{stem}.json").write_text(json.dumps(dict(summary=summ, tokens=rows), indent=1, default=float))
+    doc = dict(summary=summ, tokens=rows)
+    if att.word_sources is not None:
+        doc["word_sources"] = _word_rows(att)
+    (out / f"{stem}.json").write_text(json.dumps(doc, indent=1, default=float))
     if probs is not None:
         np.save(out / f"{stem}_aadd.npy", probs)
     if a.figure:
@@ -118,6 +124,23 @@ def cmd_explain(a):
     for r in rows:
         print(f"  {r['k']:3d} {r['piece']!r:16} top {r.get('top_centre_s', float('nan')):5.2f}s band {r.get('top_band', -1)} "
               f"share {r.get('top_share', float('nan')):.2f} focus {r.get('focus_ratio', float('nan')):.2f}")
+    if att.word_sources is not None:
+        print("word sources, the rise in surprisal (nats) when one source is taken away:")
+        print(f"  {'word':16} {'surprisal':>9} {'audio':>8} {'earlier text':>12} {'earlier words':>13}")
+        for w in att.word_sources:
+            prev = "-" if w["d_prev_text"] is None else f"{w['d_prev_text']:.2f}"
+            print(f"  {w['word'][:16]:16} {w['surprisal']:9.2f} {w['d_audio']:8.2f} {prev:>12} {w['d_own_text']:13.2f}")
+
+
+def _word_rows(att, top=3):
+    """The word sources for the JSON file. With the earlier-text map, each word also lists the earlier-text
+    tokens whose removal raises its surprisal most (the full map is in the npz file)."""
+    rows = [dict(w) for w in att.word_sources]
+    if att.prev_text_map is not None:
+        for w, m in zip(rows, np.asarray(att.prev_text_map), strict=True):
+            best = np.argsort(-m, kind="stable")[:top]
+            w["prev_text_top"] = [dict(j=int(j), piece=att.prev_text_pieces[j], d=float(m[j])) for j in best]
+    return rows
 
 
 def cmd_latent(a):
@@ -230,6 +253,10 @@ def main(argv=None):
                    help="take the earlier text from the audio before --start, transcribed the way Whisper's long-form mode does (hf-whisper)")
     e.add_argument("--start", type=float, default=None, help="score the stretch from this second of the file")
     e.add_argument("--end", type=float, default=None, help="to this second (default: --start plus the model's window, 30 s for Whisper)")
+    e.add_argument("--word-sources", action="store_true",
+                   help="per word, the rise in surprisal when the audio, the earlier text or the words before it are taken away (white-box backends)")
+    e.add_argument("--prev-text-map", action="store_true",
+                   help="with --word-sources and earlier text: per word, the rise when each earlier-text token is taken away")
     e.add_argument("--aadd", action="store_true", help="also run AADD and report the noise-focus ratio")
     e.add_argument("--aadd-model", default="v3")
     e.add_argument("--figure", action="store_true")

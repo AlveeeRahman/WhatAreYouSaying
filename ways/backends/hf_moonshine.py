@@ -75,3 +75,29 @@ class MoonshineBackend(Backend):
         s = -lp[:, pos, tgt][:, keep]
         arg = logits[:, keep].argmax(-1)
         return s.cpu().numpy(), arg.cpu().numpy()
+
+    def encode(self, wav: np.ndarray):
+        """Encoder output of one clip (states and the downsampled mask the decoder's cross-attention reads)."""
+        iv, am = self.inputs(np.asarray(wav, np.float32)[None])
+        with torch.no_grad():
+            return self.model.get_encoder()(iv, attention_mask=am)
+
+    def score_sequences(self, enc, seqs: list[np.ndarray], positions: list[np.ndarray], batch: int = 8) -> list[np.ndarray]:
+        """Teacher-forced surprisal at chosen positions of several decoder sequences over one clip's
+        encoder output (see WhisperBackend.score_sequences)."""
+        from .hf_whisper import _gather
+
+        out: list[np.ndarray | None] = [None] * len(seqs)
+        order = sorted(range(len(seqs)), key=lambda i: len(seqs[i]))
+        for c in range(0, len(order), batch):
+            idx = order[c:c + batch]
+            ids = torch.full((len(idx), max(len(seqs[i]) for i in idx) - 1), self.eos, dtype=torch.long, device=self.device)
+            for r, i in enumerate(idx):
+                ids[r, :len(seqs[i]) - 1] = torch.as_tensor(np.asarray(seqs[i][:-1], np.int64), device=self.device)
+            mask = None if enc.attention_mask is None else enc.attention_mask.expand(len(idx), -1)
+            big = type(enc)(last_hidden_state=enc.last_hidden_state.expand(len(idx), -1, -1), attention_mask=mask)
+            with torch.no_grad():
+                logits = self.model(encoder_outputs=big, decoder_input_ids=ids, use_cache=False).logits
+            for r, i in enumerate(idx):
+                out[i] = _gather(logits[r], seqs[i], positions[i])
+        return out

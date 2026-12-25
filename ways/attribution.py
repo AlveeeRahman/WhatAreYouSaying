@@ -46,6 +46,11 @@ class Attribution:
     the decoder saw (after shortening), n_prompt_tokens its length in decoder tokens including
     <|startofprev|>, transcript_source "model" or "given", and stretch True when start or end was given.
 
+    word_sources is None unless explain ran with word_sources=True (see ways.sources): one dict per word
+    with its surprisal and the rise in nats when the audio, the earlier text or the window's earlier
+    words are taken away. prev_text_map is then optionally [words, earlier-text tokens], laid out over
+    prev_text_pieces.
+
     The fields after n_forward were added in 1.0.0. save() leaves out any of them that still holds its
     default, so a run without the 1.0.0 options writes the same file as 0.4.1.
     """
@@ -72,37 +77,44 @@ class Attribution:
     n_prompt_tokens: int = 0
     transcript_source: str = "model"
     stretch: bool = False
+    word_sources: list[dict] | None = None
+    prev_text_map: np.ndarray | None = None
+    prev_text_pieces: list[str] | None = None
 
     @property
     def n_t(self) -> int:
         return self.delta.shape[2]
 
     def save(self, path):
-        arrays = ("surprisal0", "delta", "rel", "flip")
+        arrays = ("surprisal0", "delta", "rel", "flip", "prev_text_map")
         meta = {k: v for k, v in asdict(self).items() if k not in arrays and not (k in _ADDED and v == _ADDED[k])}
+        extra = {} if self.prev_text_map is None else dict(prev_text_map=np.asarray(self.prev_text_map, np.float32))
         np.savez_compressed(path, surprisal0=self.surprisal0.astype(np.float32), delta=self.delta.astype(np.float32),
-                            rel=self.rel.astype(np.float32), flip=self.flip.astype(bool), meta=json.dumps(meta))
+                            rel=self.rel.astype(np.float32), flip=self.flip.astype(bool), meta=json.dumps(meta), **extra)
 
     @classmethod
     def load(cls, path) -> Attribution:
         z = np.load(path, allow_pickle=False)
         meta = json.loads(str(z["meta"]))
-        return cls(surprisal0=z["surprisal0"], delta=z["delta"], rel=z["rel"], flip=z["flip"], **meta)
+        extra = dict(prev_text_map=z["prev_text_map"]) if "prev_text_map" in z.files else {}
+        return cls(surprisal0=z["surprisal0"], delta=z["delta"], rel=z["rel"], flip=z["flip"], **meta, **extra)
 
 
-_ADDED = dict(offset_s=0.0, prev_text=None, n_prompt_tokens=0, transcript_source="model", stretch=False)
+_ADDED = dict(offset_s=0.0, prev_text=None, n_prompt_tokens=0, transcript_source="model", stretch=False, word_sources=None,
+              prev_text_pieces=None)
 """The Attribution fields added in 1.0.0 and their defaults. save() drops a field that holds its default."""
 
 
 def uses_added_options(att: Attribution) -> bool:
-    """True when a run used an option added in 1.0.0: a stretch, earlier text or a given transcript.
-    Only such a run gets the 1.0.0 keys in its summary."""
-    return bool(att.stretch or att.prev_text is not None or att.transcript_source != "model")
+    """True when a run used an option added in 1.0.0: a stretch, earlier text, a given transcript or
+    word sources. Only such a run gets the 1.0.0 keys in its summary."""
+    return bool(att.stretch or att.prev_text is not None or att.transcript_source != "model" or att.word_sources is not None)
 
 
 def explain(backend: Backend, wav: np.ndarray, patch_s: float = 0.1, n_bands: int = 8, batch: int = 64,
             transcript: Transcript | str | None = None, device: str | None = None, log=None,
-            prev_text: str | None = None, start: float | None = None, end: float | None = None) -> Attribution:
+            prev_text: str | None = None, start: float | None = None, end: float | None = None,
+            word_sources: bool = False, prev_text_map: bool = False) -> Attribution:
     """Run the erasure test over every patch of the grid for one clip.
 
     transcript: None to score the model's own transcript, a string to score that text (tokenized with
@@ -112,13 +124,23 @@ def explain(backend: Backend, wav: np.ndarray, patch_s: float = 0.1, n_bands: in
     decode the transcript and in every scoring pass, and is never scored itself.
     start, end: seconds of `wav` to score instead of the whole clip. Every time in the result is then
     a time in `wav`.
+    word_sources: also measure, per word, the rise in surprisal when the audio, the earlier text or the
+    window's earlier words are taken away (ways.sources, white-box backends). prev_text_map: with
+    word_sources and earlier text, also the rise when each earlier-text token is taken away.
     """
+    if prev_text_map and not word_sources:
+        raise ValueError("the earlier-text map belongs to the word-sources mode. Ask for word sources as well.")
+    if word_sources and not backend.supports_surprisal:
+        raise ValueError(f"the {backend.name} backend only returns text, so it cannot measure where a word's support comes from. "
+                         "Word sources need a white-box backend (hf-whisper or hf-moonshine).")
     t_start = time.time()
     wav, offset = cut(np.asarray(wav, np.float32), start, end)
     dev = device or getattr(backend, "device", None) or ("cuda" if torch.cuda.is_available() else "cpu")
     _check_length(backend, wav, stretch=start is not None or end is not None)
     grid = erasure.PatchGrid(len(wav), patch_s, n_bands)
     tr = _transcript(backend, wav, transcript, prev_text)
+    if prev_text_map and int(tr.n_prompt) < 2:
+        raise ValueError("the earlier-text map needs earlier text")
     x = torch.as_tensor(wav, device=dev)
     patches = grid.patches()
     K = tr.n_tokens
@@ -174,12 +196,22 @@ def explain(backend: Backend, wav: np.ndarray, patch_s: float = 0.1, n_bands: in
         flip = delta.astype(bool)
         rel = np.full_like(delta, np.nan)
         pieces, ids, times = [" " + w for w in words], list(range(K)), None
+    ws = None
+    if word_sources:
+        from .sources import word_sources as measure
+
+        ws = measure(backend, tr, wav=wav, prev_text_map=prev_text_map, batch=min(batch, 8))
+        _shift_words(ws.words, offset)
+        if log:
+            log(f"  {backend.model_id}: word sources from {ws.n_encoder} encoder and {ws.n_decoder} decoder passes")
     att = Attribution(model=backend.model_id, backend=backend.name, mode=mode, duration=grid.duration,
                       patch_s=patch_s, n_bands=n_bands, band_edges_hz=grid.edges_hz.tolist(), pieces=pieces,
                       token_ids=ids, times=times, surprisal0=np.asarray(S0, np.float32), delta=delta, rel=rel,
                       flip=flip, text=tr.text, words=_shift_words(tr.group_words(), offset), seconds=time.time() - t_start,
                       n_forward=n_fwd, offset_s=offset, prev_text=tr.prev_text, n_prompt_tokens=int(tr.n_prompt),
-                      transcript_source=tr.source, stretch=start is not None or end is not None)
+                      transcript_source=tr.source, stretch=start is not None or end is not None,
+                      word_sources=None if ws is None else ws.words, prev_text_map=None if ws is None else ws.prev_text_map,
+                      prev_text_pieces=None if ws is None else ws.prev_text_pieces)
     return att
 
 

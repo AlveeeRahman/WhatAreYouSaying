@@ -7,7 +7,8 @@ run in subprocesses under the same interpreter, one after the other, with the sa
 black-box runs talk to one mock server started from main's code (tests/mock_server.py, unchanged since
 0.4.1), so the server is the same for both. Every file each run writes and everything it prints to
 stdout are compared byte for byte. stderr holds only library messages (transformers warnings and a
-weight-loading progress bar that prints its speed) and is not compared.
+weight-loading progress bar that prints its speed) and is not compared. The black-box run draws no figure,
+because main's figure code refuses that clip's word labels as overlapping (LayoutError).
 
 Needs the git history, the cached weights of whisper-base and whisper-tiny, AADD and the test clip from
 the data folder (WAYS_DATA, or WAYS_TEST_CLIP). Run with `make test-default-path`."""
@@ -30,7 +31,7 @@ REPO = HERE.parent
 MAIN = os.environ.get("WAYS_MAIN_REF", "a467fc8")
 DATA = Path(os.environ.get("WAYS_DATA") or HERE.parents[1] / "ways-data")
 CLIP = Path(os.environ.get("WAYS_TEST_CLIP") or DATA / "audio/id10288_FIxC_PNJNkc_00003.wav")
-CASES = {"white-box": ["--aadd", "--figure"], "black-box": ["--backend", "openai-compat", "--model", "openai/whisper-tiny", "--figure"]}
+CASES = {"white-box": ["--aadd", "--figure"], "black-box": ["--backend", "openai-compat", "--model", "openai/whisper-tiny"]}
 
 
 def _main_tree(tmp):
@@ -39,7 +40,7 @@ def _main_tree(tmp):
         blob = subprocess.run(["git", "-C", str(REPO), "archive", MAIN, "ways"], check=True, capture_output=True).stdout
     except (OSError, subprocess.CalledProcessError):
         pytest.skip(f"the git history with {MAIN} is not available")
-    out = tmp / "main"
+    out = tmp / "code-main"
     with tarfile.open(fileobj=BytesIO(blob)) as t:
         t.extractall(out, filter="data")
     return out
@@ -128,15 +129,15 @@ def test_default_path_is_byte_identical_to_main(tmp_path, case, device):
         server, url = _server(main, device)
         args += ["--base-url", url]
     try:
-        stdout = {side: _run(code, tmp_path / side, args, device) for side, code in (("main", main), ("branch", REPO))}
+        stdout = {side: _run(code, tmp_path / f"out-{side}", args, device) for side, code in (("main", main), ("branch", REPO))}
     finally:
         if server is not None:
             server.terminate()
-    files = {side: sorted(p.name for p in (tmp_path / side).iterdir()) for side in stdout}
+    files = {side: sorted(p.name for p in (tmp_path / f"out-{side}").iterdir()) for side in stdout}
     assert files["main"] == files["branch"], files
     problems = [] if stdout["main"] == stdout["branch"] else ["stdout: the printed output differs"]
     for name in files["main"]:
-        pa, pb = tmp_path / "main" / name, tmp_path / "branch" / name
+        pa, pb = tmp_path / "out-main" / name, tmp_path / "out-branch" / name
         if pa.read_bytes() != pb.read_bytes():
             problems += [f"{name}: {x}" for x in _explain_difference(name, pa, pb)]
     assert not problems, "the default path differs from main:\n  " + "\n  ".join(problems)

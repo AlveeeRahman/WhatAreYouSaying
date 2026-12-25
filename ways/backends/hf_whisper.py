@@ -186,3 +186,40 @@ class WhisperBackend(Backend):
         s = -lp[:, pos, tgt][:, keep]
         arg = logits[:, keep].argmax(-1)
         return s.cpu().numpy(), arg.cpu().numpy()
+
+    def encode(self, wav: np.ndarray | None = None, features: torch.Tensor | None = None):
+        """Encoder states of one clip, from its waveform or from ready log-mel features [1, n_mels, 3000]
+        (for instance a window of Whisper's long-form mode, as the model received it)."""
+        if features is None:
+            features, _ = self.features(np.asarray(wav, np.float32)[None])
+        with torch.no_grad(), self._attention("sdpa" if self.fast_attention else "eager"):
+            return self.model.get_encoder()(input_features=features.to(self.device)).last_hidden_state
+
+    def score_sequences(self, enc, seqs: list[np.ndarray], positions: list[np.ndarray], batch: int = 8) -> list[np.ndarray]:
+        """Teacher-forced surprisal at chosen positions of several decoder sequences over one clip's
+        encoder states (from encode). positions[i] holds indices p into seqs[i][1:], and the value is
+        -log p(seqs[i][p + 1] | seqs[i][:p + 1], audio) over the full vocabulary, as surprisal() computes it.
+        Sequences of similar length run together, `batch` at a time, padded on the right (a causal decoder
+        never reads the padding)."""
+        out: list[np.ndarray | None] = [None] * len(seqs)
+        order = sorted(range(len(seqs)), key=lambda i: len(seqs[i]))
+        for c in range(0, len(order), batch):
+            idx = order[c:c + batch]
+            ids = torch.full((len(idx), max(len(seqs[i]) for i in idx) - 1), self.eot, dtype=torch.long, device=self.device)
+            for r, i in enumerate(idx):
+                ids[r, :len(seqs[i]) - 1] = torch.as_tensor(np.asarray(seqs[i][:-1], np.int64), device=self.device)
+            with torch.no_grad(), self._attention("sdpa" if self.fast_attention else "eager"):
+                logits = self.model(encoder_outputs=(enc.expand(len(idx), -1, -1),), decoder_input_ids=ids, use_cache=False).logits
+            for r, i in enumerate(idx):
+                out[i] = _gather(logits[r], seqs[i], positions[i])
+        return out
+
+
+def _gather(logits, seq, positions) -> np.ndarray:
+    """-log softmax(logits[p])[seq[p + 1]] for each p in positions, in float32."""
+    p = np.asarray(positions, np.int64)
+    if not len(p):
+        return np.zeros(0, np.float32)
+    lp = torch.log_softmax(logits[torch.as_tensor(p, device=logits.device)].float(), -1)
+    tgt = torch.as_tensor(np.asarray(seq, np.int64)[p + 1], device=logits.device)
+    return (-lp[torch.arange(len(p), device=logits.device), tgt]).cpu().numpy()
