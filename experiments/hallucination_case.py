@@ -72,7 +72,13 @@ def _fill(kind, n, level, rng):
 
 
 def build():
+    """The 60 recordings. provenance__build.json records the SHA-256 of every LibriSpeech file read and
+    of every recording written."""
+    from ways.provenance import git_dirty, sha256
+
     assert LS.exists(), f"LibriSpeech test-clean not found at {LS} (see docs/reproducibility.md)"
+    dirty = git_dirty()
+    sources = {}
     rng = np.random.default_rng(SEED)
     chapters = _chapters()
     picks = sorted(rng.choice(len(chapters), N_CHAPTERS, replace=False).tolist())
@@ -84,6 +90,7 @@ def build():
         for uid, text in lines:
             w, sr = sf.read(folder / f"{uid}.flac", dtype="float32")
             assert sr == SR
+            sources[uid] = str(folder / f"{uid}.flac")
             utts.append((uid, text, w)); total += len(w) / SR
             if total >= 40 or len(utts) == 8:
                 break
@@ -107,6 +114,8 @@ def build():
                 rows.append(dict(clip=cid, chapter=utts[0][0].rsplit("-", 1)[0], fill=kind, pause_s=pause, pause_start=pause_at[0],
                                  pause_end=pause_at[1], duration=len(wav) / SR, utterances=segs, n_before=mid))
     (OUT / "manifest.json").write_text(json.dumps(rows, indent=1) + "\n")
+    _provenance(OUT / "provenance__build.json", dirty, inputs=sources, seeds={"build": SEED},
+                extra=dict(step="build", recordings={r["clip"]: sha256(CACHE / f"{r['clip']}.wav") for r in rows}))
     print(f"{len(rows)} recordings, {sum(r['duration'] for r in rows) / 60:.1f} min, in {CACHE.relative_to(HERE.parent)}")
 
 
