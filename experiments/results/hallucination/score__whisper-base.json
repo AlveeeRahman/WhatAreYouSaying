@@ -21,7 +21,7 @@
      "n_prompt_tokens": 28,
      "auto_earlier_text": "The analysis of knowledge will occupy us until the end of the 13th lecture, and is the most difficult part of our whole enterprise.",
      "redecoded_with_auto": "What is called perception differs from sensation by the fact that the sensational ingredients bring up habitual associates, images and expectations.",
-     "seconds": 69.72158193588257,
+     "seconds": 69.64765810966492,
      "n_forward": 4802,
      "tokens": [
       {
@@ -473,7 +473,7 @@
      "n_prompt_tokens": 51,
      "auto_earlier_text": "The analysis of knowledge will occupy us until the end of the 13th lecture, and is the most difficult part of our whole enterprise.",
      "redecoded_with_auto": "What is called perception differs from sensation by the fact that the sensational ingredients bring up habitual associates, images and expectations of their usual correlates, all of which are subjectively indistinguishable from the sensation. Whether or not this principle is liable to exceptions, everyone would agree that it has a",
-     "seconds": 70.24116110801697,
+     "seconds": 70.46116924285889,
      "n_forward": 4802,
      "tokens": [
       {
