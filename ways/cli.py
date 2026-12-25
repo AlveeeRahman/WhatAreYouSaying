@@ -76,6 +76,7 @@ def cmd_explain(a):
             kw["revision"] = a.revision
         if a.light:
             kw["device"] = "cpu"
+    added = a.light or transcript is not None or prev is not None or a.prev_text_auto or a.start is not None or a.end is not None
     try:
         be = load_backend(a.backend, a.model, **kw)
         start, end = a.start, a.end
@@ -88,6 +89,8 @@ def cmd_explain(a):
         att = explain(be, wav, patch_s=a.patch, n_bands=a.bands, batch=a.batch, log=print if a.verbose else None,
                       transcript=transcript, prev_text=prev, start=start, end=end)
     except ValueError as e:
+        if not added:
+            raise
         raise SystemExit(f"ways explain: {e}") from None
     probs = None
     if a.aadd:

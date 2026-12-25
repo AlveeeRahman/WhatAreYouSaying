@@ -12,6 +12,7 @@ import torch
 from ways import explain
 from ways.attribution import Attribution, cut
 from ways.backends.base import Backend, Transcript
+from ways.metrics import clip_summary, token_summary
 
 EOT, SOT_PREV = 50257, 50361
 START = [50258, 50259, 50359, 50363]
@@ -172,17 +173,20 @@ def test_black_box_backend_refuses_given_transcripts_and_earlier_text():
         explain(be, _wav(1.0), prev_text="before")
 
 
-def test_files_saved_before_these_fields_still_load(tmp_path):
+def test_the_original_path_saves_no_new_field_and_a_stretch_keeps_them(tmp_path):
+    added = ("offset_s", "prev_text", "n_prompt_tokens", "transcript_source", "stretch")
     att = explain(FakeBackend(), _wav(1.0), patch_s=0.5, n_bands=2)
     att.save(tmp_path / "a.npz")
-    z = dict(np.load(tmp_path / "a.npz", allow_pickle=False))
-    meta = json.loads(str(z["meta"]))
-    for key in ("offset_s", "prev_text", "n_prompt_tokens", "transcript_source"):
-        meta.pop(key)
-    z["meta"] = json.dumps(meta)
-    np.savez_compressed(tmp_path / "old.npz", **z)
-    old = Attribution.load(tmp_path / "old.npz")
-    assert old.offset_s == 0.0 and old.transcript_source == "model" and old.prev_text is None
+    meta = json.loads(str(np.load(tmp_path / "a.npz", allow_pickle=False)["meta"]))
+    assert not set(added) & set(meta)
+    old = Attribution.load(tmp_path / "a.npz")
+    assert old.offset_s == 0.0 and old.transcript_source == "model" and old.prev_text is None and old.stretch is False
+    assert not set(added) & set(clip_summary(att, token_summary(att)))
+    part = explain(FakeBackend(), _wav(2.0), patch_s=0.5, n_bands=2, start=0.5, end=1.5)
+    part.save(tmp_path / "b.npz")
+    meta = json.loads(str(np.load(tmp_path / "b.npz", allow_pickle=False)["meta"]))
+    assert meta["offset_s"] == 0.5 and meta["stretch"] is True and Attribution.load(tmp_path / "b.npz").offset_s == 0.5
+    assert clip_summary(part, token_summary(part))["start_s"] == 0.5
 
 
 def _run_cli(monkeypatch, tmp_path, *args, seconds=4.0):
@@ -236,9 +240,11 @@ def test_cli_refuses_two_sources_for_the_same_text(monkeypatch, tmp_path):
         _run_cli(monkeypatch, tmp_path, "--prev-text", "a", "--prev-text-auto", "--start", "1")
 
 
-def test_cli_reports_a_clip_over_the_window_and_a_stretch_outside_the_file(monkeypatch, tmp_path):
-    with pytest.raises(SystemExit, match="--start and --end"):
+def test_cli_reports_a_clip_over_the_window_as_before_and_a_bad_stretch_with_a_message(monkeypatch, tmp_path):
+    with pytest.raises(ValueError, match=r"this clip is 31.0 s. Cut it into shorter clips first.$"):
         _run_cli(monkeypatch, tmp_path, seconds=31.0)
+    with pytest.raises(SystemExit, match="Give a shorter stretch"):
+        _run_cli(monkeypatch, tmp_path, "--start", "0", "--end", "31", seconds=31.0)
     with pytest.raises(SystemExit, match="does not lie inside"):
         _run_cli(monkeypatch, tmp_path, "--start", "2", "--end", "9")
 

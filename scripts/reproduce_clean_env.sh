@@ -25,7 +25,7 @@ if [ "$TORCH_INDEX" = cpu ]; then
   "$VENV/bin/python" -m pytest tests -q -m "not gpu and not slow"
 else
   "$VENV/bin/python" -c "import torch; assert torch.cuda.is_available(), 'no CUDA device'; print('torch', torch.__version__, 'on', torch.cuda.get_device_name(0))"
-  "$VENV/bin/python" -m pytest tests -q -rs
+  "$VENV/bin/python" -m pytest tests -q -rs -m "not regression"   # the comparison with main has its own target: make test-default-path
 fi
 "$VENV/bin/ways" explain --help > /dev/null
 "$VENV/bin/python" - <<'PY'

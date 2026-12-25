@@ -44,7 +44,10 @@ class Attribution:
     the words' t0 and t1 are seconds in the original file. The patch axis of delta counts from
     offset_s, so patch t is centred at offset_s + (t + 0.5) * patch_s. prev_text is the earlier text
     the decoder saw (after shortening), n_prompt_tokens its length in decoder tokens including
-    <|startofprev|>, and transcript_source "model" or "given".
+    <|startofprev|>, transcript_source "model" or "given", and stretch True when start or end was given.
+
+    The fields after n_forward were added in 1.0.0. save() leaves out any of them that still holds its
+    default, so a run without the 1.0.0 options writes the same file as 0.4.1.
     """
     model: str
     backend: str
@@ -68,13 +71,15 @@ class Attribution:
     prev_text: str | None = None
     n_prompt_tokens: int = 0
     transcript_source: str = "model"
+    stretch: bool = False
 
     @property
     def n_t(self) -> int:
         return self.delta.shape[2]
 
     def save(self, path):
-        meta = {k: v for k, v in asdict(self).items() if k not in ("surprisal0", "delta", "rel", "flip")}
+        arrays = ("surprisal0", "delta", "rel", "flip")
+        meta = {k: v for k, v in asdict(self).items() if k not in arrays and not (k in _ADDED and v == _ADDED[k])}
         np.savez_compressed(path, surprisal0=self.surprisal0.astype(np.float32), delta=self.delta.astype(np.float32),
                             rel=self.rel.astype(np.float32), flip=self.flip.astype(bool), meta=json.dumps(meta))
 
@@ -83,6 +88,16 @@ class Attribution:
         z = np.load(path, allow_pickle=False)
         meta = json.loads(str(z["meta"]))
         return cls(surprisal0=z["surprisal0"], delta=z["delta"], rel=z["rel"], flip=z["flip"], **meta)
+
+
+_ADDED = dict(offset_s=0.0, prev_text=None, n_prompt_tokens=0, transcript_source="model", stretch=False)
+"""The Attribution fields added in 1.0.0 and their defaults. save() drops a field that holds its default."""
+
+
+def uses_added_options(att: Attribution) -> bool:
+    """True when a run used an option added in 1.0.0: a stretch, earlier text or a given transcript.
+    Only such a run gets the 1.0.0 keys in its summary."""
+    return bool(att.stretch or att.prev_text is not None or att.transcript_source != "model")
 
 
 def explain(backend: Backend, wav: np.ndarray, patch_s: float = 0.1, n_bands: int = 8, batch: int = 64,
@@ -101,7 +116,7 @@ def explain(backend: Backend, wav: np.ndarray, patch_s: float = 0.1, n_bands: in
     t_start = time.time()
     wav, offset = cut(np.asarray(wav, np.float32), start, end)
     dev = device or getattr(backend, "device", None) or ("cuda" if torch.cuda.is_available() else "cpu")
-    _check_length(backend, wav)
+    _check_length(backend, wav, stretch=start is not None or end is not None)
     grid = erasure.PatchGrid(len(wav), patch_s, n_bands)
     tr = _transcript(backend, wav, transcript, prev_text)
     x = torch.as_tensor(wav, device=dev)
@@ -127,7 +142,7 @@ def explain(backend: Backend, wav: np.ndarray, patch_s: float = 0.1, n_bands: in
                 log(f"  {backend.model_id}: {min(i + batch, len(patches))}/{len(patches)} patches")
         with np.errstate(divide="ignore", invalid="ignore"):
             rel = np.where(S0[:, None, None] > 0, delta / S0[:, None, None], np.nan).astype(np.float32)
-        pieces, ids, times = tr.pieces, [int(v) for v in yk], ((tr.times + offset).tolist() if tr.times is not None else None)
+        pieces, ids, times = tr.pieces, [int(v) for v in yk], ((tr.times + offset if offset else tr.times).tolist() if tr.times is not None else None)
     else:
         import jiwer
         mode = "selection"
@@ -164,7 +179,7 @@ def explain(backend: Backend, wav: np.ndarray, patch_s: float = 0.1, n_bands: in
                       token_ids=ids, times=times, surprisal0=np.asarray(S0, np.float32), delta=delta, rel=rel,
                       flip=flip, text=tr.text, words=_shift_words(tr.group_words(), offset), seconds=time.time() - t_start,
                       n_forward=n_fwd, offset_s=offset, prev_text=tr.prev_text, n_prompt_tokens=int(tr.n_prompt),
-                      transcript_source=tr.source)
+                      transcript_source=tr.source, stretch=start is not None or end is not None)
     return att
 
 
@@ -220,13 +235,16 @@ def cut(wav: np.ndarray, start: float | None = None, end: float | None = None) -
     return wav[i0:i1], i0 / erasure.SR
 
 
-def _check_length(backend, wav) -> None:
-    """Refuse a clip longer than the model's input window, which the model would silently truncate."""
+def _check_length(backend, wav, stretch=False) -> None:
+    """Refuse a clip longer than the model's input window, which the model would silently truncate. The
+    message for a whole clip is the one 0.4.1 gave, so the original path's output is unchanged."""
     limit = getattr(backend, "max_seconds", None)
     if limit is not None and len(wav) > limit * erasure.SR:
-        raise ValueError(f"{backend.model_id} reads at most {limit:g} s of audio and this clip is "
-                         f"{len(wav) / erasure.SR:.1f} s. Score a stretch of it with start and end "
-                         f"(ways explain --start and --end), or cut it into shorter clips first.")
+        if not stretch:
+            raise ValueError(f"{backend.model_id} reads at most {limit:g} s of audio and this clip is "
+                             f"{len(wav) / erasure.SR:.1f} s. Cut it into shorter clips first.")
+        raise ValueError(f"{backend.model_id} reads at most {limit:g} s of audio and this stretch is "
+                         f"{len(wav) / erasure.SR:.1f} s. Give a shorter stretch with start and end.")
 
 
 def _norm(s: str) -> str:
