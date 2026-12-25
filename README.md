@@ -781,7 +781,7 @@ commands a workflow would run are `make test` and `make lint`.
 | `ways/erasure.py` | the STFT patch grid and the erasure operator |
 | `ways/attribution.py` | `explain()`: Δ, r and flip per token and patch; the black-box word-change map |
 | `ways/backends/` | `hf_whisper.py`, `hf_moonshine.py`, `openai_compat.py` (vLLM, llama.cpp) |
-| `ways/quality.py` | AADD wrapper, flagged mask, degraded intervals; AADD is imported only here, with an install message when it is missing |
+| `ways/quality.py` | AADD wrapper, flagged mask, degraded intervals. AADD is imported only here, with an install message when it is missing |
 | `ways/testclip.py` | `python -m ways.testclip`: a noisy test clip with a gap and a burst, from a clean speech clip and a seed |
 | `ways/metrics.py` | token and clip summaries, noise-focus ratio, WER, bootstrap |
 | `ways/figure.py` | the clip figure, the latent figure, the granular aud-cam lanes, the per-token figure and the cross-check figure, self-contained: text and style as data, overlap and page-edge check, repeatable bytes |
@@ -794,7 +794,7 @@ commands a workflow would run are `make test` and `make lint`.
 | `experiments/` | sample selection, the three-model runs, the detector runs, the controlled LibriSpeech set (`controlled.py`), the VoiceBank-DEMAND set (`demand.py`), the latent runs, made-up words in long pauses (`hallucination_case.py`); `common.py` holds the data-folder layout and the pinned model revisions |
 | `experiments/results/` | per-clip rows, per-token tables, summaries, provenance (npz maps are not committed) |
 | `figures/` | every figure in this README and its SVG twin |
-| `docs/` | backends, reproducibility checklist and audit, the light-mode guide, the PyPI page (`pypi.md`); `docs/images/`: the icon, the workflow figures and the two charts (sources in `src/`, rendered by `render.py`), the GIFs; `docs/dev/`: the 1.0.0 build report |
+| `docs/` | backends, reproducibility checklist and audit, the light-mode guide, the PyPI page (`pypi.md`); `docs/images/`: the icon, the workflow figures and the two charts (sources in `src/`, rendered by `render.py`), the GIFs. `docs/dev/` holds the 1.0.0 build report |
 | `provenance/` | clean-environment run logs, runtime dependency sets and lock files, for the CPU and the CUDA 12.8 torch builds |
 | `scripts/reproduce_clean_env.sh` | the clean-environment execution test |
 | `Makefile`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CITATION.cff` | day-to-day targets, release notes, how to add a tool, what the code does with the network, how to cite |
