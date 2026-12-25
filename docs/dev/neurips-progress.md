@@ -51,11 +51,21 @@ check passed. Each ticked line gives the commit and the evidence file.
 The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked when its code runs on the dev split with a test.
 
 - [ ] M1. Exact Shapley values over the three sources (8 coalitions per word) with pairwise interactions, next to the raw per-source changes.
+  Code `paper/study/game.py` (`8547c0a`, tests pass). Run on dev for whisper-tiny, base and small (`1cf4d6e`, `37eb248`), large-v3 running.
+  Dev, exploratory: the Shapley audio share separates made-up from spoken words less well than the leave-one-out d_A, because the
+  audio and the earlier words interact strongly (I_AC around 9 nats on spoken words).
 - [ ] M2. Position sensitivity: delete, same-length neutral filler, attention mask. Report whether any conclusion changes.
+  delete, filler and mask in `game.py`, run with M1. Dev AUROCs under each operator are in `paper/results/rq1/dev/tables.md`.
 - [ ] M3. Audio baseline: silence, noise at a matched level, audio from another utterance.
-- [ ] M4. Generated benchmark from CC BY LibriSpeech with synthetic noise, long pauses and bursts across fixed seeds, words labelled by alignment, dev and test split by speaker, test scored once.
+  silence, matched pink noise and another speaker's recording in `rq1.py`, run with M1.
+- [x] M4. Generated benchmark from CC BY LibriSpeech with synthetic noise, long pauses and bursts across fixed seeds, words labelled by alignment, dev and test split by speaker, test scored once.
+  Done: `paper/study/bench.py`, built at `981c851`, manifest `69cd82a` (184 dev and 192 test recordings, same bytes on a
+  rebuild). Dev decoded by all four models (`8547c0a`, `1cf4d6e`). Dev yields of invented words: tiny 175 in 7 recordings, base 174
+  in 7, small 120 in 12, large-v3 283 in 27. The test split is untouched.
 - [ ] M5. ayl length confound: length-matched results and a logistic model with length and position as covariates.
+  Code `paper/study/tables_rq2.py` (`cfe2e6d`): length and position strata and covariate models fitted on dev. Not run yet.
 - [ ] M6. ayl source (c), the same three-source design as speech.
+  Code `paper/study/text.py` (`2b95c58`): A passages, B question, C earlier answer tokens, the same operators. Tests pass. Not run yet.
 
 ## Study, pre-registered
 
@@ -92,3 +102,7 @@ Choices and their reasons, in order.
    its history.
 7. The draft release pointed at `release/v1.0.0`. With the branch gone GitHub refused to edit it, so it now targets the merge commit `d6c9171`, where
    the tag will be made on publish.
+8. The dev split was paused for 47 minutes (15:23 to 16:10) to analyse two windows a tester sent. That analysis stays outside the
+   repository because the cases contain non-commercial audio.
+9. The pre-registered primary score for RQ1 is the audio's leave-one-out rise, WAYS 1.0.0's `d_audio`, because on dev it separated
+   every class better than the Shapley audio share. The Shapley values are reported with every result, not tested.
