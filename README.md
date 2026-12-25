@@ -191,6 +191,31 @@ In Python the same options are arguments of `explain`: `transcript="..."`, `prev
 `start=` and `end=`. `ways.attribution.prev_text_before(backend, wav, start)` gives the earlier text
 for a stretch.
 
+### Where a word's support comes from
+
+`--word-sources` measures, for every word of the transcript, how much its probability depends on the
+audio, on the earlier text and on the words the transcript wrote before it in the same window. WAYS
+takes each of the three away on its own, keeps the other two as the decoder saw them, and reports how
+much more surprising the word becomes, in nats. The audio is replaced by silence, and the earlier
+text is deleted. Removing the earlier words scores the word as if it were the first thing Whisper
+wrote. A word whose surprisal rises most without the audio depended mostly on the sound. A word that
+rises most without the earlier text or the earlier words depended on text the model had already read
+or written. Spoken, made-up and copied words are all scored this way, so their numbers can be
+compared. The numbers describe what the model relied on, not whether a word was said. Earlier words
+also give the decoder its place in the audio, so a spoken word can depend on them as well.
+
+With earlier text, `--prev-text-map` adds how much each earlier-text token supports each word. The
+mode is off unless you ask for it, and it changes nothing else in the output. It needs local weights.
+Moonshine has no input for earlier text, so it reports only the audio and the earlier words, and the
+`openai-compat` backend refuses the mode with a message.
+
+```bash
+ways explain dictation.wav --start 95 --end 125 --prev-text-auto --word-sources --out out/
+```
+
+In Python the options are `explain(..., word_sources=True, prev_text_map=True)`, and the JSON file
+gets a `word_sources` list with one entry per word.
+
 ### On a small laptop
 
 `ways explain clip.wav --light` runs whisper-tiny on the CPU with 200 ms patches, 4 bands and 8
@@ -780,6 +805,7 @@ commands a workflow would run are `make test` and `make lint`.
 |---|---|
 | `ways/erasure.py` | the STFT patch grid and the erasure operator |
 | `ways/attribution.py` | `explain()`: Δ, r and flip per token and patch; the black-box word-change map |
+| `ways/sources.py` | word sources: per word, the rise in surprisal when the audio, the earlier text or the words before it are taken away |
 | `ways/backends/` | `hf_whisper.py`, `hf_moonshine.py`, `openai_compat.py` (vLLM, llama.cpp) |
 | `ways/quality.py` | AADD wrapper, flagged mask, degraded intervals. AADD is imported only here, with an install message when it is missing |
 | `ways/testclip.py` | `python -m ways.testclip`: a noisy test clip with a gap and a burst, from a clean speech clip and a seed |
@@ -789,8 +815,8 @@ commands a workflow would run are `make test` and `make lint`.
 | `ways/plots.py` | the method, comparison and controlled-summary figures |
 | `ways/provenance.py` | the provenance manifest (claimed and runtime dependencies, hashes, model commits, public paths) |
 | `ways/tools/` | the tool framework: `base.py` (Tool, ToolResult), `registry.py` (register, get, schemas, entry-point discovery), `sound_token.py`, `aud_cam.py`, `cross_check.py` |
-| `ways/cli.py` | `ways sound-token`, `ways aud-cam`, `ways cross-check`, `ways explain` (with `--transcript`, `--prev-text`, `--start`, `--end`, `--light`), `ways latent`, `ways quality` |
-| `tests/` | operator, formula, figure and tool checks; mock OpenAI-compatible server and the HTTP test |
+| `ways/cli.py` | `ways sound-token`, `ways aud-cam`, `ways cross-check`, `ways explain` (with `--transcript`, `--prev-text`, `--start`, `--end`, `--light`, `--word-sources`), `ways latent`, `ways quality` |
+| `tests/` | operator, formula, figure and tool checks; mock OpenAI-compatible server and the HTTP test, and the comparison of the original path with 0.4.1 (`make test-default-path`) |
 | `experiments/` | sample selection, the three-model runs, the detector runs, the controlled LibriSpeech set (`controlled.py`), the VoiceBank-DEMAND set (`demand.py`), the latent runs, made-up words in long pauses (`hallucination_case.py`); `common.py` holds the data-folder layout and the pinned model revisions |
 | `experiments/results/` | per-clip rows, per-token tables, summaries, provenance (npz maps are not committed) |
 | `figures/` | every figure in this README and its SVG twin |

@@ -28,6 +28,7 @@ ways explain clip.wav --model openai/whisper-base --figure --out out/
 ways explain clip.wav --transcript "the words you want scored" --prev-text "what was said before" --out out/
 ways explain long.wav --start 120 --end 150 --prev-text-auto --out out/
 ways explain clip.wav --light --out out/          # whisper-tiny on the CPU, for a laptop without a GPU
+ways explain clip.wav --prev-text "what was said before" --word-sources --out out/   # per word: audio, earlier text, earlier words
 python -m ways.testclip speech.flac test.wav      # a noisy test clip with a gap and a burst, made the same way every time
 ```
 

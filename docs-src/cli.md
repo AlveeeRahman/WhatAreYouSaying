@@ -13,6 +13,7 @@ ways explain clip.wav --backend openai-compat --base-url http://localhost:8000/v
 ways explain clip.wav --transcript "the words you want scored" --prev-text "what was said before" --out out/
 ways explain long.wav --start 120 --end 150 --prev-text-auto --out out/
 ways explain clip.wav --light --out out/
+ways explain clip.wav --prev-text "what was said before" --word-sources --out out/
 ```
 
 | option | default | meaning |
@@ -34,6 +35,8 @@ ways explain clip.wav --light --out out/
 | `--prev-text-auto` | off | take the earlier text from the audio before `--start`, transcribed the way Whisper's long-form mode does (`hf-whisper`) |
 | `--start` | | score the stretch of the file from this second |
 | `--end` | `--start` plus the model's window | score the stretch to this second. Every time in the output is a time in the file |
+| `--word-sources` | off | per word, how much more surprising it becomes (nats) when the audio, the earlier text or the words before it in the window are taken away, one at a time (`hf-whisper`, `hf-moonshine`) |
+| `--prev-text-map` | off | with `--word-sources` and earlier text: per word, the same for each earlier-text token. The full map is in the npz file |
 | `--aadd` | off | also run AADD and report the noise-focus ratio |
 | `--aadd-model` | `v3` | the AADD checkpoint |
 | `--figure` | off | also draw the clip figure |
@@ -45,7 +48,7 @@ It prints the clip summary as JSON, the transcript, and one line per token: its 
 | file | contents |
 |---|---|
 | `<clip>.npz` | the attribution arrays, which `Attribution.load` reads back. With `--start` or `--end` the name is `<clip>_<start>-<end>s` |
-| `<clip>.json` | the clip summary and one row per token |
+| `<clip>.json` | the clip summary and one row per token. With `--word-sources`, also a `word_sources` list: each word with its surprisal and `d_audio`, `d_prev_text` and `d_own_text`, the rise in nats when that source is taken away |
 | `<clip>_aadd.npy` | the AADD frames, with `--aadd` |
 | `<clip>.png` | the figure, with `--figure` |
 
