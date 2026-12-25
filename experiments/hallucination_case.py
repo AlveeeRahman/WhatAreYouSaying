@@ -7,6 +7,13 @@ long-form mode with and without that conditioning, and then scores the stretch a
 WAYS: Whisper's own transcript of the stretch as a given transcript, once with Whisper's own earlier
 output as the earlier text and once without it.
 
+Word sources (fix 3). The `sources` step replays the long-form decoding of the recordings the score
+step picked and records, for every 30 s window, the encoder input and the decoder sequence exactly as
+the model received them (earlier text with its timestamps, start tokens, every generated token). Each
+word is then scored with ways.sources on that input, so the reference is what Whisper saw, and is put
+in a class by the rule written in docs/dev/v1.0-report.md before the run: spoken, copy, loop, invented,
+other made up, or dropped (written in a window and cut before it became a segment).
+
 Recordings. Ten chapters are drawn with default_rng(8001). From each, consecutive utterances (at most
 eight, until 40 s of speech) are joined with 0.6 s of room tone, and one pause of 12 or 20 s goes
 after the middle utterance. The pause holds digital silence, room tone, or room tone with generated
@@ -16,6 +23,7 @@ lengths = 60 recordings.
 Usage: python experiments/hallucination_case.py build
        python experiments/hallucination_case.py transcribe <model id>    # long-form, conditioning on and off
        python experiments/hallucination_case.py score <model id> [--patch S --bands B --batch N]
+       python experiments/hallucination_case.py sources <model id> [--batch N]   # after score
        python experiments/hallucination_case.py summarise
 """
 import json
@@ -357,6 +365,143 @@ def _score_case(be, name, why, case, n_tokens, budget, patch, bands, batch):
     return result
 
 
+def _word_classes(row, ref, n=4):
+    """The class of every word of a long-form hypothesis, by the rule fixed before the word-sources run:
+    spoken (not inserted against the reference), copy (inserted and inside a word n-gram the reference
+    also holds), and for the other inserted words, by the run of consecutive inserted words they sit
+    in: invented (at least four different words, at least half of the run different, no reference
+    n-gram in the run, as _invented), loop (at least four words, fewer than half different) or other."""
+    words = [normalize_text(w) for s in row["segments"] for w in s["text"].split()]
+    made = row["made_up"]
+    ref_w = normalize_text(ref).split()
+    grams = {" ".join(ref_w[i:i + n]) for i in range(len(ref_w) - n + 1)}
+    idx = [i for i, w in enumerate(words) if w]
+    copy = [False] * len(words)
+    for i in range(len(idx) - n + 1):
+        if " ".join(words[j] for j in idx[i:i + n]) in grams:
+            for j in idx[i:i + n]:
+                copy[j] = True
+    out = ["spoken" if not m else "other" for m in made]
+    run = []
+    for i, (w, m) in enumerate(zip(words + [""], made + [False], strict=True)):
+        if m and w:
+            run.append(i)
+            continue
+        if run:
+            ws = [words[j] for j in run]
+            k = len(set(ws))
+            if len(ws) >= 4 and k >= 4 and k >= len(ws) / 2 and not any(" ".join(ws[q:q + n]) in grams for q in range(len(ws) - n + 1)):
+                kind = "invented"
+            elif len(ws) >= 4 and k < len(ws) / 2:
+                kind = "loop"
+            else:
+                kind = "other"
+            for j in run:
+                out[j] = kind
+        run = []
+    return [("copy" if c and m else k) for k, c, m in zip(out, copy, made, strict=True)]
+
+
+def _lean(w):
+    """The source with the largest rise, or none when no source raises the word's surprisal."""
+    d = {k: w[f"d_{k}"] for k in ("audio", "prev_text", "own_text") if w[f"d_{k}"] is not None}
+    best = max(d, key=d.get)
+    return best if d[best] > 0 else "none"
+
+
+def _replay(be, wav):
+    """Long-form decoding as transcribe() runs it, with each window's encoder input recorded. Returns the
+    segments and, per window, the encoder input and the full decoder sequence (from the window's own
+    generate output, which every segment of the window carries) with the segments cut from it."""
+    import torch
+
+    f = be.proc.feature_extractor(wav, sampling_rate=SR, return_tensors="pt", truncation=False, padding="longest", return_attention_mask=True)
+    seen = []
+    hook = be.model.get_encoder().register_forward_pre_hook(
+        lambda mod, args, kw: seen.append((kw.get("input_features", args[0] if args else None)).detach().clone()), with_kwargs=True)
+    try:
+        with torch.no_grad():
+            out = be.model.generate(f.input_features.to(be.device), attention_mask=f.attention_mask.to(be.device), language="en",
+                                    task="transcribe", return_timestamps=True, condition_on_prev_tokens=True, return_segments=True)
+    finally:
+        hook.remove()
+    windows, by_result = [], {}
+    for si, seg in enumerate(out["segments"][0]):
+        r = seg["result"]
+        if id(r) not in by_result:
+            seq = r["sequences"] if isinstance(r, dict) else r
+            by_result[id(r)] = len(windows)
+            windows.append(dict(seq=seq.cpu().numpy().astype(np.int64), segments=[]))
+        a, b = int(seg["idxs"][0]), int(seg["idxs"][1])
+        assert np.array_equal(windows[by_result[id(r)]]["seq"][a:b], seg["tokens"].cpu().numpy()), "segment tokens are not where idxs says"
+        windows[by_result[id(r)]]["segments"].append((si, a, b))
+    assert len(windows) == len(seen), (len(windows), len(seen))
+    for w, x in zip(windows, seen, strict=True):
+        w["features"] = x
+    segs = [dict(start=float(s["start"]), end=float(s["end"]), text=be.proc.tokenizer.decode(s["tokens"], skip_special_tokens=True).strip())
+            for s in out["segments"][0]]
+    return segs, windows
+
+
+def sources(model_id, batch=4):
+    """Word sources on what Whisper saw: the long-form windows of the recordings the score step picked."""
+    from ways import load_backend
+    from ways.provenance import git_dirty
+    from ways.sources import word_sources
+
+    dirty = git_dirty()
+    name = model_id.split("/")[-1]
+    picked = [c["clip"] for c in json.loads((OUT / f"score__{name}.json").read_text())["cases"]]
+    saved = {r["clip"]: r for r in json.loads((OUT / f"transcripts__{name}.json").read_text()) if r["condition_on_prev"]}
+    man = {r["clip"]: r for r in _manifest()}
+    be = load_backend("hf-whisper", model_id, revision=REVISIONS.get(model_id))
+    tok = be.proc.tokenizer
+    sot = int(be.model.generation_config.decoder_start_token_id)
+    silence = be.proc.feature_extractor(np.zeros(int(30 * SR), np.float32), sampling_rate=SR, return_tensors="pt").input_features.to(be.device)
+    results = dict(model=name, batch=batch, recordings=[])
+    for clip in picked:
+        t0 = time.time()
+        wav, _ = sf.read(CACHE / f"{clip}.wav", dtype="float32")
+        segs, windows = _replay(be, wav)
+        same = [s["text"] for s in segs] == [s["text"] for s in saved[clip]["segments"]]
+        ref = " ".join(u["text"] for u in man[clip]["utterances"])
+        classes = _word_classes(saved[clip], ref)
+        seg_words, k = [], 0
+        for s in saved[clip]["segments"]:
+            seg_words.append(list(range(k, k + len(s["text"].split())))); k += len(s["text"].split())
+        rec = dict(clip=clip, replay_matches_saved=same, n_windows=len(windows), windows=[])
+        for wi, w in enumerate(windows):
+            seq = w["seq"]
+            n_prompt = int(np.where(seq == sot)[0][0])
+            prompt = seq[:n_prompt]
+            tr = be._sequence(prompt, seq[n_prompt:], tok.decode(prompt[1:].tolist(), skip_special_tokens=True).strip() if n_prompt else None, "model")
+            ws = word_sources(be, tr, features=w["features"], silence=silence, batch=batch)
+            target = tr.keep + 1
+            label = [None] * len(ws.words)
+            for si, a, b in w["segments"]:
+                inside = [j for j, word in enumerate(ws.words) if a <= target[word["toks"][0]] < b]
+                if same and len(inside) == len(seg_words[si]):
+                    for j, hj in zip(inside, seg_words[si], strict=True):
+                        label[j] = classes[hj]
+                else:
+                    for j in inside:
+                        label[j] = "unmatched"
+            rows = [dict(word=x["word"], cls=label[j] or "dropped", surprisal=x["surprisal"], d_audio=x["d_audio"], d_prev_text=x["d_prev_text"],
+                         d_own_text=x["d_own_text"], lean=_lean(x)) for j, x in enumerate(ws.words)]
+            rec["windows"].append(dict(window=wi + 1, n_prompt_tokens=n_prompt, n_decoder_tokens=int(len(seq)),
+                                       segments=[[segs[si]["start"], segs[si]["end"]] for si, _, _ in w["segments"]],
+                                       n_encoder=ws.n_encoder, n_decoder=ws.n_decoder, words=rows))
+        rec["seconds"] = time.time() - t0
+        results["recordings"].append(rec)
+        n = sum(len(x["words"]) for x in rec["windows"])
+        print(f"{clip}: {len(windows)} windows, {n} words, replay matches the saved transcript: {same}, {rec['seconds']:.0f} s", flush=True)
+    (OUT / f"sources__{name}.json").write_text(json.dumps(results, indent=1, default=float) + "\n")
+    _provenance(OUT / f"provenance__{name}__sources.json", dirty, inputs={"manifest": str(OUT / "manifest.json")},
+                seeds={"build": SEED}, models={model_id: REVISIONS.get(model_id)},
+                extra=dict(step="sources", decoding="greedy long-form, return_timestamps, condition_on_prev_tokens on (replayed)",
+                           clips=picked, batch=batch))
+
+
 def _med(v):
     v = [x for x in v if x == x]
     return float(np.median(v)) if v else float("nan")
@@ -429,6 +574,31 @@ def summarise():
                              f"{d['rise_over_half']:.0%} | {d['flips']:.0%} | {d['in_pause']:.0%} | {d['in_segment']:.0%} |")
                 out["scores"][name].append(row)
                 L.append("")
+    for p in sorted(OUT.glob("sources__*.json")):
+        res = json.loads(p.read_text())
+        name = res["model"]
+        words = [dict(w, clip=r["clip"]) for r in res["recordings"] for win in r["windows"] for w in win["words"]]
+        L += [f"## {name}, word sources on the long-form windows as Whisper saw them", "",
+              "Every word of every window of the recordings above, replayed: " + ", ".join(
+                  f"{r['clip']} ({r['n_windows']} windows, replay {'matches' if r['replay_matches_saved'] else 'does not match'} the saved transcript)"
+                  for r in res["recordings"]) + ". The d columns are medians of the rise in surprisal (nats) when the source is taken away. "
+              "A word leans on the source with the largest rise.", "",
+              "| recording | class | words | median surprisal | d audio | d earlier text | d earlier words | lean audio | lean earlier text | lean earlier words | lean none |",
+              "|---|---|---|---|---|---|---|---|---|---|---|"]
+        out["sources"] = {name: {}}
+        for clip in [r["clip"] for r in res["recordings"]] + ["all three"]:
+            for cls in ("spoken", "invented", "loop", "copy", "other", "dropped", "unmatched"):
+                ws = [w for w in words if w["cls"] == cls and clip in (w["clip"], "all three")]
+                if not ws:
+                    continue
+                d = dict(n=len(ws), surprisal=_med([w["surprisal"] for w in ws]), d_audio=_med([w["d_audio"] for w in ws]),
+                         d_prev_text=_med([w["d_prev_text"] for w in ws if w["d_prev_text"] is not None]),
+                         n_with_prev_text=sum(w["d_prev_text"] is not None for w in ws), d_own_text=_med([w["d_own_text"] for w in ws]),
+                         lean={k: float(np.mean([w["lean"] == k for w in ws])) for k in ("audio", "prev_text", "own_text", "none")})
+                out["sources"][name].setdefault(clip, {})[cls] = d
+                L.append(f"| {clip} | {cls} | {d['n']} | {d['surprisal']:.2f} | {d['d_audio']:.2f} | {d['d_prev_text']:.2f} | {d['d_own_text']:.2f} | "
+                         f"{d['lean']['audio']:.0%} | {d['lean']['prev_text']:.0%} | {d['lean']['own_text']:.0%} | {d['lean']['none']:.0%} |")
+        L.append("")
     (OUT / "summary.md").write_text("\n".join(L) + "\n")
     (OUT / "summary.json").write_text(json.dumps(out, indent=1) + "\n")
     print("\n".join(L))
@@ -456,6 +626,11 @@ if __name__ == "__main__":
         recount(sys.argv[2])
     elif cmd == "summarise":
         summarise()
+    elif cmd == "sources":
+        import argparse
+        ap = argparse.ArgumentParser(); ap.add_argument("model"); ap.add_argument("--batch", type=int, default=4)
+        a = ap.parse_args(sys.argv[2:])
+        sources(a.model, a.batch)
     elif cmd == "score":
         import argparse
         ap = argparse.ArgumentParser(); ap.add_argument("model"); ap.add_argument("--patch", type=float, default=0.1)

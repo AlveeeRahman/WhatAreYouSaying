@@ -93,7 +93,8 @@ def _fields(a, b, prefix=""):
         return out
     if isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
         return [x for i, (u, v) in enumerate(zip(a, b, strict=True)) for x in _fields(u, v, f"{prefix}{i}.")]
-    return [] if a == b else [f"{prefix.rstrip('.')}: {a!r} != {b!r}"]
+    both_nan = isinstance(a, float) and isinstance(b, float) and a != a and b != b
+    return [] if a == b or both_nan else [f"{prefix.rstrip('.')}: {a!r} != {b!r}"]
 
 
 def _explain_difference(name, pa, pb):
@@ -135,7 +136,10 @@ def test_default_path_is_byte_identical_to_main(tmp_path, case, device):
             server.terminate()
     files = {side: sorted(p.name for p in (tmp_path / f"out-{side}").iterdir()) for side in stdout}
     assert files["main"] == files["branch"], files
-    problems = [] if stdout["main"] == stdout["branch"] else ["stdout: the printed output differs"]
+    problems = [] if stdout["main"] == stdout["branch"] else [
+        f"stdout: {a!r} != {b!r}" for a, b in zip(stdout["main"].splitlines(), stdout["branch"].splitlines(), strict=False) if a != b][:5]
+    if stdout["main"] != stdout["branch"] and stdout["main"].count(b"\n") != stdout["branch"].count(b"\n"):
+        problems.append("stdout: the number of printed lines differs")
     for name in files["main"]:
         pa, pb = tmp_path / "out-main" / name, tmp_path / "out-branch" / name
         if pa.read_bytes() != pb.read_bytes():
