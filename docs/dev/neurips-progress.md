@@ -43,8 +43,12 @@ check passed. Each ticked line gives the commit and the evidence file.
   Done. `research/neurips` from main `d6c9171`, `research/ayl` (`93be026`) merged with a merge commit (`b56e120`). All 8 files that `research/ayl`
   added are here with the same blobs. This file came back from `ef8019c`.
 - [ ] B2. Study code under `paper/` and `experiments/`, anything in `ways` behind an opt-in, frozen-clock default-path test still passes.
+  Standing rule. Study code goes in `paper/study/`, its tests in `paper/tests/`, so the package's test counts do not move. Ticked when the first study
+  results exist with `ways/` unchanged since `d6c9171` (or the default-path test passing again after an opt-in change).
 
 ## Method fixes
+
+The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked when its code runs on the dev split with a test.
 
 - [ ] M1. Exact Shapley values over the three sources (8 coalitions per word) with pairwise interactions, next to the raw per-source changes.
 - [ ] M2. Position sensitivity: delete, same-length neutral filler, attention mask. Report whether any conclusion changes.
