@@ -1,0 +1,53 @@
+# NeurIPS brief: progress
+
+One line per step of the brief of 2026-12-25 (sections 2 to 6). A step is ticked only when its named
+check passed. Each ticked line gives the commit and the evidence file.
+
+## Phase A: close WAYS 1.0.0 (`release/v1.0.0`)
+
+- [ ] A1. Frozen clock in `tests/test_default_path.py`, `make test-default-path` on CPU and GPU, white box and black box. Check: 4 of 4 pass with every byte compared.
+- [ ] A2. README, CLI reference and PyPI long description say fix 3 measures, never that it detects a hallucination. Humanizer on every changed public paragraph.
+- [ ] A3. Full check list at one head: lint, `make test`, `make test-gpu`, `make test-default-path`, both clean-environment runs, the lowest-versions run, the wheel check, the docs build.
+- [ ] A4. README in main's style: header and badges, Contents line, a section per new feature (paragraph, centred figure with caption, commands, Python), the word sources figure from a committed script, "What I verified" part on the reproduction, PyPI claim fixed and install from GitHub, word sources in Status. Flags checked against `ways --help` and `ways explain --help`, humanizer, hall-hunter, `sh docs-src/build.sh`. Check: 0 docs problems, nothing left from hall-hunter.
+- [ ] A5. Step A3 again at the final head, PR #14 body updated point by point, merged with `gh pr merge 14 --merge`. Check: main's head is the merge commit, `make test` passes in a fresh clone of main.
+- [ ] A6. `release/v1.0.0` deleted once merged, wheel and sdist rebuilt from the merge commit and swapped into the draft release v1.0.0, merge commit and both sha256 values posted.
+
+## Phase B setup (`research/neurips`)
+
+- [ ] B1. `research/neurips` from main after the merge, `research/ayl` merged into it with a merge commit, every ayl file checked, `research/ayl` deleted.
+- [ ] B2. Study code under `paper/` and `experiments/`, anything in `ways` behind an opt-in, frozen-clock default-path test still passes.
+
+## Method fixes
+
+- [ ] M1. Exact Shapley values over the three sources (8 coalitions per word) with pairwise interactions, next to the raw per-source changes.
+- [ ] M2. Position sensitivity: delete, same-length neutral filler, attention mask. Report whether any conclusion changes.
+- [ ] M3. Audio baseline: silence, noise at a matched level, audio from another utterance.
+- [ ] M4. Generated benchmark from CC BY LibriSpeech with synthetic noise, long pauses and bursts across fixed seeds, words labelled by alignment, dev and test split by speaker, test scored once.
+- [ ] M5. ayl length confound: length-matched results and a logistic model with length and position as covariates.
+- [ ] M6. ayl source (c), the same three-source design as speech.
+
+## Study, pre-registered
+
+- [ ] S1. `paper/prereg.md` written, hall-hunter run, committed, commit and file hash recorded before any test-split run.
+- [ ] S2. RQ1 speech on the held-out split: whisper-tiny, base, small, large-v3 at pinned revisions, baselines (surprisal, entropy, average log-probability, no-speech probability, compression ratio), AUROC and AP per class with cluster-bootstrap 95% intervals over clips.
+- [ ] S3. RQ2 text: three-source design on RAG answers, RAGTruth only if its licence allows, one more dataset, two open model families, no gated access.
+- [ ] S4. Deletion and insertion curves, model-randomisation sanity check (Adebayo et al. 2018, read first).
+- [ ] S5. Holm correction across the pre-registered tests, every result reported, exploratory work labelled.
+- [ ] S6. `paper/reproduce.sh` regenerates every table and figure from committed raw results, provenance on every result file, total GPU hours recorded.
+
+## NeurIPS readiness
+
+- [ ] N1. `paper/checklist.md`: every item of the latest NeurIPS checklist answered with a pointer to its evidence.
+- [ ] N2. `paper/draft.md` with a claims ledger covering every number.
+- [ ] N3. Every reference checked at its primary source and marked read in full or in part.
+- [ ] N4. `paper/make_anon_zip.sh`, the zip scanned for names, URLs, accounts and sites, scan log committed, nothing uploaded.
+
+## Done gate
+
+- [ ] G1. `docs/dev/neurips-report.md` on `research/neurips`, compared line by line with the brief, hall-hunter on the report and the draft.
+
+## Log
+
+Choices and their reasons, in order.
+
+1. This file sits on `release/v1.0.0` during Phase A, so it reaches main with the merge of PR #14, next to `docs/dev/v1.0-report.md`. Phase A is the only work allowed on that branch, and the brief asks for the file on the first iteration.

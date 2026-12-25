@@ -5,8 +5,10 @@ the black-box one, on the CPU and on the GPU.
 Main's package is taken from the git history with `git archive` into a temporary folder. Both versions
 run in subprocesses under the same interpreter, one after the other, with the same environment. The
 black-box runs talk to one mock server started from main's code (tests/mock_server.py, unchanged since
-0.4.1), so the server is the same for both. Every file each run writes and everything it prints to
-stdout are compared byte for byte. stderr holds only library messages (transformers warnings and a
+0.4.1), so the server is the same for both. The wall time of a run (`seconds`) differs between any two
+runs, so each run's process freezes the clock that `ways.attribution` reads before it starts the CLI:
+`time.time()` there returns 0.0, the package code is unchanged, and `seconds` is 0.0 in both runs. Every
+file each run writes and everything it prints to stdout are compared byte for byte, `seconds` included. stderr holds only library messages (transformers warnings and a
 weight-loading progress bar that prints its speed) and is not compared. The black-box run draws no figure,
 because main's figure code refuses that clip's word labels as overlapping (LayoutError).
 
@@ -31,6 +33,15 @@ REPO = HERE.parent
 MAIN = os.environ.get("WAYS_MAIN_REF", "a467fc8")
 DATA = Path(os.environ.get("WAYS_DATA") or HERE.parents[1] / "ways-data")
 CLIP = Path(os.environ.get("WAYS_TEST_CLIP") or DATA / "audio/id10288_FIxC_PNJNkc_00003.wav")
+FROZEN_CLOCK = """
+import runpy, sys, time, types
+import ways.attribution
+clock = types.ModuleType("time")
+clock.__dict__.update(vars(time))
+clock.time = lambda: 0.0
+ways.attribution.time = clock
+runpy.run_module("ways.cli", run_name="__main__", alter_sys=True)
+"""
 CASES = {"white-box": ["--aadd", "--figure"], "black-box": ["--backend", "openai-compat", "--model", "openai/whisper-tiny"]}
 
 
@@ -73,11 +84,11 @@ def _server(main, device):
 
 
 def _run(code, out, args, device):
-    """One `ways explain` run with the package in `code`. Returns its stdout bytes."""
+    """One `ways explain` run with the package in `code` and the frozen clock. Returns its stdout bytes."""
     probe = subprocess.run([sys.executable, "-c", "import ways; print(ways.__file__)"], env=_env(code, device), cwd=str(code),
                            capture_output=True, text=True, check=True)
     assert Path(probe.stdout.strip()).resolve().is_relative_to(Path(code).resolve()), probe.stdout
-    r = subprocess.run([sys.executable, "-m", "ways.cli", "explain", str(CLIP), "--out", str(out), *args], env=_env(code, device),
+    r = subprocess.run([sys.executable, "-c", FROZEN_CLOCK, "explain", str(CLIP), "--out", str(out), *args], env=_env(code, device),
                        cwd=str(code), capture_output=True)
     assert r.returncode == 0, r.stderr.decode()[-2000:]
     return r.stdout
