@@ -13,8 +13,9 @@ test-clean file (experiments/cache/librispeech, see docs/reproducibility.md) and
 Usage: python experiments/readme_figures.py sources|light
 Writes figures/word_sources__8230-279154_silence_20s__whisper-large-v3.png and
 figures/light__1089-134686-0000.png (each with an svg twin), and for the light figure the test clip's
-manifest and the run's JSON as experiments/results/light__1089-134686-0000__testclip.json and
-__explain.json.
+manifest, the run's JSON and its provenance record as experiments/results/light__1089-134686-0000__testclip.json,
+__explain.json and provenance__light__1089-134686-0000.json. The light run loads whisper-tiny at the
+revision pinned in experiments/common.py.
 """
 import json
 import shutil
@@ -90,19 +91,32 @@ def sources():
 
 
 def light():
+    import time
+
+    from ways import provenance
+
+    sys.path.insert(0, str(HERE))
+    from common import REVISIONS
+
     if not SPEECH.exists():
         raise SystemExit(f"{SPEECH} is missing: download LibriSpeech test-clean as docs/reproducibility.md describes")
+    dirty, t_start = provenance.git_dirty(), time.time()
+    model = "openai/whisper-tiny"
     with tempfile.TemporaryDirectory() as tmp:
         t = Path(tmp)
         subprocess.run([sys.executable, "-m", "ways.testclip", str(SPEECH), str(t / "test.wav"), *TESTCLIP], check=True)
-        subprocess.run([sys.executable, "-m", "ways.cli", "explain", str(t / "test.wav"), "--light", "--figure", "--out", str(t / "out")],
-                       check=True)
+        subprocess.run([sys.executable, "-m", "ways.cli", "explain", str(t / "test.wav"), "--light", "--revision", REVISIONS[model],
+                        "--figure", "--out", str(t / "out")], check=True)
         name = f"light__{SPEECH.stem}"
         for suffix in (".png", ".svg"):
             shutil.copyfile(t / "out" / f"test{suffix}", FIG / f"{name}{suffix}")
         shutil.copyfile(t / "test.json", HERE / "results" / f"{name}__testclip.json")
         shutil.copyfile(t / "out" / "test.json", HERE / "results" / f"{name}__explain.json")
-        print(FIG / f"{name}.png")
+    m = provenance.manifest(inputs={"speech": str(SPEECH)}, seeds={"testclip": 8001}, models={model: REVISIONS[model]},
+                            extra=dict(step="readme_figures.py light", device="cpu", testclip_args=TESTCLIP, wall_seconds=time.time() - t_start))
+    m["code_dirty"] = dirty
+    (HERE / "results" / f"provenance__{name}.json").write_text(json.dumps(m, indent=1, default=str))
+    print(FIG / f"{name}.png")
 
 
 if __name__ == "__main__":

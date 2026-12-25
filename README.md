@@ -9,7 +9,7 @@
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.12%2B-blue.svg" alt="Python 3.12+"></a>
   <a href="requirements.txt"><img src="https://img.shields.io/badge/PyTorch-2.11-EE4C2C.svg" alt="PyTorch 2.11"></a>
   <a href="https://github.com/gertelrina/aadd"><img src="https://img.shields.io/badge/AADD-v3.1-191919.svg" alt="AADD v3.1"></a>
-  <a href="tests/"><img src="https://img.shields.io/badge/tests-95%20passed-brightgreen.svg" alt="tests: 95 passed"></a>
+  <a href="tests/"><img src="https://img.shields.io/badge/tests-96%20passed-brightgreen.svg" alt="tests: 96 passed"></a>
   <a href="provenance/clean_env_run.log"><img src="https://img.shields.io/badge/clean--env%20run-passed-brightgreen.svg" alt="clean-environment run: passed"></a>
   <a href="#reproducibility"><img src="https://img.shields.io/badge/CI-not%20set%20up%20yet-lightgrey.svg" alt="CI: not set up yet"></a>
 </p>
@@ -189,9 +189,10 @@ long earlier text is shortened from the front, as Whisper shortens it. Moonshine
 earlier text, so WAYS refuses the option there.
 
 `--start` and `--end` score a stretch of a longer file, up to the model's window. Every time in the
-output is a time in the original file. `--prev-text-auto` transcribes the audio before `--start` the
-way Whisper's long-form mode does and uses that text as the earlier text, which shows what Whisper
-had read just before the stretch.
+output is a time in the original file. `--prev-text-auto` transcribes the audio before `--start` on
+its own with Whisper's long-form decoding and uses that text as the earlier text. It approximates
+what Whisper had read at that point. A long-form run of the whole file can hold different text there,
+because its windows do not start where the stretch starts.
 
 ```bash
 ways explain clip.wav --transcript "resume the order as before" --out out/
@@ -208,7 +209,7 @@ for a stretch.
 audio, on the earlier text and on the words the transcript wrote before it in the same window.
 
 <p align="center">
-  <img src="figures/word_sources__8230-279154_silence_20s__whisper-large-v3.png" width="860" alt="Bar chart, three bars per word for one window of whisper-large-v3's long-form transcript: the rise in surprisal when the audio, the earlier text or the earlier words are taken away. The spoken words on the left lose up to 13.7 nats without the audio. The two sentences nobody said, on the right, lose at most 3.5 nats without the audio, their opening words In lose 10.7 and 5.3 nats without the earlier text, and every word loses several nats without the words before it">
+  <img src="figures/word_sources__8230-279154_silence_20s__whisper-large-v3.png" width="860" alt="Bar chart, three bars per word for one window of whisper-large-v3's long-form transcript: the rise in surprisal when the audio, the earlier text or the earlier words are taken away. The spoken words on the left lose up to 13.7 nats without the audio. The two sentences nobody said, on the right, lose at most 3.5 nats without the audio, their opening words In lose 10.7 and 5.3 nats without the earlier text, and almost every word loses several nats without the words before it">
   <br><sub>whisper-large-v3 on a recording made from LibriSpeech sentences with a 20 s silence, the second window of its long-form transcript. The words of the recording lose up to 13.7 nats without the audio. The two sentences on the right, which nobody said, lose at most 3.5 nats without it, and their opening words "In" lose 10.7 and 5.3 nats without the earlier text. Almost every word loses most without the words before it, so the largest bar alone does not tell the two parts apart. Made by <code>experiments/readme_figures.py sources</code> from <code>experiments/results/hallucination/sources__whisper-large-v3.json</code>.</sub>
 </p>
 
@@ -223,7 +224,8 @@ said. Earlier words also give the decoder its place in the audio, so a spoken wo
 them as well.
 
 With earlier text, `--prev-text-map` adds how much each earlier-text token supports each word. The
-mode is off unless you ask for it, and it changes nothing else in the output. It needs local weights.
+mode is off unless you ask for it. Apart from the word sources, it adds only the run's settings to the
+summary. It needs local weights.
 Moonshine has no input for earlier text, so it reports only the audio and the earlier words, and the
 `openai-compat` backend refuses the mode with a message.
 
@@ -400,7 +402,7 @@ were measured on 12 LibriSpeech clips with known damage and not adopted, because
 
 Every formula above has a test in `tests/`. The numbers in the table are the values those tests and
 the smoke runs measured on the hardware listed under [Reproducibility](#reproducibility).
-`pytest tests -q` runs the CPU checks in about half a minute.
+`make test` runs the CPU checks in under a minute.
 
 I also ran word sources on the three long recordings of the made-up-words experiment
 (`experiments/hallucination_case.py`). In its long-form mode, whisper-large-v3 wrote two sentences
@@ -784,7 +786,7 @@ commands a workflow would run are `make test` and `make lint`.
 
 <p align="center">
   <img src="docs/images/workflow_experiments.png" width="900" alt="Workflow diagram of the experiments, six numbered cards: 100 VoxCeleb clips from a hashed test slice; 60 LibriSpeech clips with known damage; three models over every patch; every run writes provenance.json; statistics; the clean-room test, with the dependency gap it caught in red">
-  <br><sub>The diagram covers the first two datasets. Since then the VoiceBank-DEMAND set, the CPU test suite (now 85 checks) and two more detectors (five in all) were added. The bullets below give the current state. "Dr Malik's group" on the diagram is the group behind references [5] and [6].</sub>
+  <br><sub>The diagram covers the first two datasets. Since then the VoiceBank-DEMAND set, the CPU test suite (now 86 checks) and two more detectors (five in all) were added. The bullets below give the current state. "Dr Malik's group" on the diagram is the group behind references [5] and [6].</sub>
 </p>
 
 * The 100 clips are `default_rng(8001).choice(1500, 100, replace=False)` on a test slice with a
@@ -800,8 +802,8 @@ commands a workflow would run are `make test` and `make lint`.
   those runs. The next run of each script writes a new one.
 * `scripts/reproduce_clean_env.sh` builds a fresh venv, installs only `requirements.txt`, runs the
   tests, imports every third-party module the code uses, and records what loaded. It passed for
-  both torch builds. CPU: 85 tests, 16 claimed packages, 61 distributions loaded, 84 versions in
-  `provenance/requirements-lock.txt`. CUDA 12.8 on the GPU above: 95 tests, 64 loaded, 103 versions
+  both torch builds. CPU: 86 tests, 16 claimed packages, 61 distributions loaded, 84 versions in
+  `provenance/requirements-lock.txt`. CUDA 12.8 on the GPU above: 96 tests, 64 loaded, 103 versions
   in `provenance/requirements-lock-cu128.txt`. The comparison of the original path with 0.4.1 runs
   on its own (`make test-default-path`).
 
@@ -869,7 +871,7 @@ commands a workflow would run are `make test` and `make lint`.
 | `tests/` | operator, formula, figure and tool checks; mock OpenAI-compatible server and the HTTP test, and the comparison of the original path with 0.4.1 (`make test-default-path`) |
 | `experiments/` | sample selection, the three-model runs, the detector runs, the controlled LibriSpeech set (`controlled.py`), the VoiceBank-DEMAND set (`demand.py`), the latent runs, made-up words in long pauses (`hallucination_case.py`), the README's word sources and light-mode figures (`readme_figures.py`); `common.py` holds the data-folder layout and the pinned model revisions |
 | `experiments/results/` | per-clip rows, per-token tables, summaries, provenance (npz maps are not committed) |
-| `figures/` | every figure in this README and its SVG twin |
+| `figures/` | most figures in this README, with an SVG twin where WAYS draws them |
 | `docs/` | backends, reproducibility checklist and audit, the light-mode guide, the PyPI page (`pypi.md`); `docs/images/`: the icon, the workflow figures and the two charts (sources in `src/`, rendered by `render.py`), the GIFs. `docs/dev/` holds the 1.0.0 build report |
 | `provenance/` | clean-environment run logs, runtime dependency sets and lock files, for the CPU and the CUDA 12.8 torch builds |
 | `scripts/reproduce_clean_env.sh` | the clean-environment execution test |

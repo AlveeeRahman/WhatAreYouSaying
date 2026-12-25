@@ -32,7 +32,7 @@ ways explain clip.wav --prev-text "what was said before" --word-sources --out ou
 | `--transcript-file` | | the same, read from a UTF-8 text file |
 | `--prev-text` | none | earlier text the decoder reads before the transcript, as the prompt Whisper's decoder reads before a window (`hf-whisper`). Only the transcript is scored |
 | `--prev-text-file` | | the same, read from a UTF-8 text file |
-| `--prev-text-auto` | off | take the earlier text from the audio before `--start`, transcribed the way Whisper's long-form mode does (`hf-whisper`) |
+| `--prev-text-auto` | off | take the earlier text from the audio before `--start`, transcribed on its own with Whisper's long-form decoding (`hf-whisper`) |
 | `--start` | | score the stretch of the file from this second |
 | `--end` | `--start` plus the model's window | score the stretch to this second. Every time in the output is a time in the file |
 | `--word-sources` | off | per word, how much more surprising it becomes (nats) when the audio, the earlier text or the words before it in the window are taken away, one at a time (`hf-whisper`, `hf-moonshine`) |

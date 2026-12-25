@@ -216,9 +216,10 @@ def explain(backend: Backend, wav: np.ndarray, patch_s: float = 0.1, n_bands: in
 
 
 def prev_text_before(backend: Backend, wav: np.ndarray, start: float, log=None) -> str:
-    """The earlier text Whisper would hold at `start` seconds into `wav`: the audio before `start`
-    transcribed the way Whisper's long-form mode does (see WhisperBackend.transcribe_long). The decoder
-    keeps the last part of it (WhisperBackend.prompt_limit tokens) when it is used as earlier text."""
+    """An earlier text for the stretch that starts `start` seconds into `wav`: the audio before `start`,
+    transcribed on its own with Whisper's long-form decoding (see WhisperBackend.transcribe_long). A
+    long-form run of the whole file can hold different text at `start`, because its windows need not
+    begin there. The decoder keeps the last part of it (WhisperBackend.prompt_limit tokens)."""
     if not getattr(backend, "supports_prev_text", False) or not hasattr(backend, "transcribe_long"):
         backend.check_prev_text("x")
         raise ValueError(f"the {backend.name} backend cannot transcribe the audio before the stretch as long-form text")

@@ -17,14 +17,14 @@ a clip, to look at part of a long recording, and to run WAYS on a small laptop w
   `openai-compat` backend refuse it with a message.
 - **A stretch of a long recording.** `--start` and `--end` (Python `start=`, `end=`) score a stretch
   of up to the model's window, and every time in the output is a time in the original file.
-  `--prev-text-auto` transcribes the audio before the stretch the way Whisper's long-form mode does
-  and uses it as the earlier text. The figure labels its time axis in the file's seconds.
+  `--prev-text-auto` transcribes the audio before the stretch on its own with Whisper's long-form
+  decoding and uses it as the earlier text. The figure labels its time axis in the file's seconds.
 - **Word sources.** `ways explain --word-sources` (Python `word_sources=True`) reports how much more
   surprising each word becomes when one thing is taken away: the audio (replaced by silence), the
   earlier text, or the words the transcript wrote before it in the same window. `--prev-text-map`
   (Python `prev_text_map=True`) adds the same for each earlier-text token. The mode is off by default
-  and leaves the rest of the output unchanged. Moonshine reports no earlier-text value, and the
-  `openai-compat` backend refuses the mode.
+  and, apart from the word sources, adds only the run's settings to the summary. Moonshine reports no
+  earlier-text value, and the `openai-compat` backend refuses the mode.
 - **Light mode.** `--light` runs whisper-tiny on the CPU with 200 ms patches, 4 bands and 8 erased
   clips per batch. Flags you give win over the preset. With `--figure`, a light figure whose word labels
   crowd is drawn wider until they fit.

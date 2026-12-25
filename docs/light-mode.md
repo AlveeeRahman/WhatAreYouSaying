@@ -85,5 +85,6 @@ ways explain long.wav --light --start 60 --end 90 --prev-text-auto --out out/
 ```
 
 Every time in the output is then a time in `long.wav`. `--prev-text-auto` first transcribes the audio
-before 60 s the way Whisper's long-form mode does, and gives that text to the decoder as the earlier
-text, so the stretch is read the way Whisper would read it in the middle of the file.
+before 60 s on its own with Whisper's long-form decoding, and gives that text to the decoder as the
+earlier text. It approximates what Whisper had read at that point. A long-form run of the whole file
+can hold different text there, because its windows do not start at 60 s.
