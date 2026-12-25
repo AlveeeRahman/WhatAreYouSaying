@@ -27,7 +27,7 @@ ways explain clip.wav --prev-text "what was said before" --word-sources --out ou
 | `--patch` | `0.1` | patch length in seconds, a multiple of 0.01 |
 | `--bands` | `8` | number of frequency bands |
 | `--batch` | `64` | erased patches scored per forward pass |
-| `--light` | off | the small-laptop preset: whisper-tiny on the CPU, `--patch 0.2 --bands 4 --batch 8`. A flag you give wins |
+| `--light` | off | the small-laptop preset: whisper-tiny on the CPU, `--patch 0.2 --bands 4 --batch 8`. A flag you give wins. With `--figure`, a crowded figure is drawn wider until its word labels fit |
 | `--transcript` | the model's own | score this text, tokenized with the model's tokenizer and held fixed (white-box backends) |
 | `--transcript-file` | | the same, read from a UTF-8 text file |
 | `--prev-text` | none | earlier text the decoder reads before the transcript, as the prompt Whisper's decoder reads before a window (`hf-whisper`). Only the transcript is scored |

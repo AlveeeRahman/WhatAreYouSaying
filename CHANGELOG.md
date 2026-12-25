@@ -26,12 +26,13 @@ a clip, to look at part of a long recording, and to run WAYS on a small laptop w
   and leaves the rest of the output unchanged. Moonshine reports no earlier-text value, and the
   `openai-compat` backend refuses the mode.
 - **Light mode.** `--light` runs whisper-tiny on the CPU with 200 ms patches, 4 bands and 8 erased
-  clips per batch. Flags you give win over the preset.
+  clips per batch. Flags you give win over the preset. With `--figure`, a light figure whose word labels
+  crowd is drawn wider until they fit.
 - **A noisy test clip.** `python -m ways.testclip` makes a test clip from a clean speech clip: a gap
   filled with room tone or silence, a burst of noise in it, and pink noise at a set SNR, all from a
   fixed seed, with a manifest of where each part lies and the SHA-256 of input and output.
   `docs/light-mode.md` walks through it on a LibriSpeech file.
-- **On PyPI as `whatareyousaying`.** The import name and the command stay `ways`. AADD, which is not
+- **Packaged for PyPI as `whatareyousaying`.** The import name and the command stay `ways`. AADD, which is not
   on PyPI, is no longer a dependency of the package. It is imported when a degradation timeline is
   asked for, and a missing AADD stops with the command that installs the pinned commit, which
   `requirements.txt` keeps. Library dependencies have version ranges, and `requirements.txt` and the

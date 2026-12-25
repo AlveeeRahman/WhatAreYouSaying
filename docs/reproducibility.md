@@ -139,7 +139,10 @@ python experiments/check_fast_attention.py "$WAYS_DATA"
 python experiments/hallucination_case.py build
 python experiments/hallucination_case.py transcribe openai/whisper-base && python experiments/hallucination_case.py score openai/whisper-base
 python experiments/hallucination_case.py transcribe openai/whisper-large-v3 && python experiments/hallucination_case.py score openai/whisper-large-v3 --patch 0.2 --bands 4 --batch 8
+python experiments/hallucination_case.py sources openai/whisper-large-v3 --batch 4
 python experiments/hallucination_case.py summarise
+# the README's word sources figure (from the result file) and light-mode figure (whisper-tiny on the CPU)
+python experiments/readme_figures.py sources && python experiments/readme_figures.py light
 # the hand-drawn workflow figures and the two charts (fonts are in docs/images/fonts, no internet needed)
 python -m playwright install chromium
 python docs/images/src/make_detector_figure.py && python docs/images/src/make_demand_figure.py && python docs/images/render.py

@@ -9,7 +9,7 @@ places.
 
 ```bash
 python -m venv ways-env && . ways-env/bin/activate
-pip install --extra-index-url https://download.pytorch.org/whl/cpu whatareyousaying
+pip install --extra-index-url https://download.pytorch.org/whl/cpu "whatareyousaying @ git+https://github.com/AlveeeRahman/WhatAreYouSaying"
 ```
 
 The CPU build of PyTorch is enough. The first run downloads whisper-tiny from the Hugging Face Hub,
@@ -56,7 +56,8 @@ ways explain test.wav --light --figure --out out/
 
 `--light` uses whisper-tiny on the CPU, 200 ms patches, 4 frequency bands and 8 erased clips per
 batch. A flag you give yourself wins over the preset, for example `--light --model openai/whisper-base`
-or `--light --bands 8`. The run prints the transcript and one line per token, and writes
+or `--light --bands 8`. With four bands, more word labels share a height, so a crowded light figure is
+drawn wider until they fit. The run prints the transcript and one line per token, and writes
 `out/test.json`, `out/test.npz` and, with `--figure`, `out/test.png`.
 
 ## 5. Read the result

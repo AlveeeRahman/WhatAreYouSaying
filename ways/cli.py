@@ -35,6 +35,9 @@ def _load(path):
 
 LIGHT = dict(model="openai/whisper-tiny", patch=0.2, bands=4, batch=8)
 """The --light preset: whisper-tiny on the CPU, 200 ms patches, 4 bands, 8 erased clips per batch."""
+LIGHT_FIGURE_WIDTHS = (10.0, 12.0, 14.0, 16.0)
+"""With --light, the figure grows wider in these steps (inches) when its word labels crowd. Four bands put
+more labels at the same height than eight."""
 DEFAULTS = dict(patch=0.1, bands=8, batch=64)
 
 
@@ -116,7 +119,8 @@ def cmd_explain(a):
     if a.figure:
         from .plots import clip_figure
 
-        clip_figure(att, probs, piece, out / f"{stem}.png", title=f"{stem}  ·  {att.model}")
+        clip_figure(att, probs, piece, out / f"{stem}.png", title=f"{stem}  ·  {att.model}",
+                    **(dict(widths=LIGHT_FIGURE_WIDTHS) if a.light else {}))
     print(json.dumps(summ, indent=1, default=float))
     if att.prev_text:
         print("earlier text:", att.prev_text)

@@ -161,7 +161,7 @@ an older version of the script.
 
 ## 6. Version 1.0.0: what changed for PyPI
 
-The 1.0.0 release puts WAYS on PyPI as `whatareyousaying`. Three changes touch the dependency layers
+The 1.0.0 release packages WAYS for PyPI as `whatareyousaying`. Three changes touch the dependency layers
 above.
 
 * **The AADD line left `pyproject.toml`.** PyPI refuses a package that declares a direct URL

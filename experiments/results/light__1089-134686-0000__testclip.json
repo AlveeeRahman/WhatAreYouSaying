@@ -1,0 +1,39 @@
+{
+ "seed": 8001,
+ "snr_db": 20.0,
+ "gap_s": 12.0,
+ "fill": "room",
+ "room_db": -30.0,
+ "burst_s": 0.4,
+ "burst_db": 6.0,
+ "gain": 1.0,
+ "duration_s": 22.435,
+ "speech_rms": 0.04664785177491178,
+ "parts": [
+  {
+   "kind": "speech",
+   "start_s": 0.0,
+   "end_s": 4.35
+  },
+  {
+   "kind": "gap (room)",
+   "start_s": 4.35,
+   "end_s": 16.35
+  },
+  {
+   "kind": "burst",
+   "start_s": 10.15,
+   "end_s": 10.55
+  },
+  {
+   "kind": "speech",
+   "start_s": 16.35,
+   "end_s": 22.435
+  }
+ ],
+ "speech": "1089-134686-0000.flac",
+ "speech_sha256": "30885601173f96b0d8ddd020dc959b055c6c1582b85a33e3fcab8c4b08ed94c2",
+ "clip": "test.wav",
+ "clip_sha256": "a51bb14944dfe64a1318319315f331d63aba688917bb9b8d37a7a1d9eda373aa",
+ "ways": "1.0.0"
+}

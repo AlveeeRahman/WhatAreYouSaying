@@ -266,6 +266,39 @@ def test_light_preset_and_a_given_flag_wins(monkeypatch, tmp_path):
     assert FakeBackend.seen["model"] == "openai/whisper-base" and s["n_patches"] == 4 * 4
 
 
+def _crowded():
+    """40 word labels on 4 bands, three to a patch: too many to separate on the 10 in figure."""
+    delta = np.zeros((40, 4, 40), np.float32)
+    for k in range(40):
+        delta[k, k % 4, 2 + k // 3] = 1.0
+    return SimpleNamespace(delta=delta, pieces=[f" word{k}" for k in range(40)], model="m", patch_s=0.2, n_bands=4, offset_s=0.0)
+
+
+def test_a_crowded_light_figure_grows_wider_and_the_default_figure_does_not(monkeypatch, tmp_path):
+    import soundfile as sf
+
+    import ways
+    import ways.plots
+    from ways.cli import LIGHT_FIGURE_WIDTHS, main
+    from ways.figure import LayoutError
+    from ways.plots import clip_figure
+
+    wav = (0.1 * np.random.default_rng(0).standard_normal(16000 * 8)).astype(np.float32)
+    with pytest.raises(LayoutError):
+        clip_figure(_crowded(), None, wav, tmp_path / "default.png")
+    assert not (tmp_path / "default.png").exists()
+    clip_figure(_crowded(), None, wav, tmp_path / "light.png", widths=LIGHT_FIGURE_WIDTHS)
+    assert (tmp_path / "light.png").exists() and (tmp_path / "light.svg").exists()
+    seen = []
+    monkeypatch.setattr(ways.plots, "clip_figure", lambda *a, **kw: seen.append(kw))
+    monkeypatch.setattr(ways, "load_backend", lambda kind, model=None, **kw: FakeBackend(kind=kind, model=model, **kw))
+    clip = tmp_path / "clip.wav"
+    sf.write(clip, _wav(2.0), 16000)
+    main(["explain", str(clip), "--figure", "--out", str(tmp_path / "a")])
+    main(["explain", str(clip), "--light", "--figure", "--out", str(tmp_path / "b")])
+    assert "widths" not in seen[0] and seen[1]["widths"] == LIGHT_FIGURE_WIDTHS
+
+
 def test_figure_labels_time_in_the_file_for_a_stretch(tmp_path):
     import matplotlib.pyplot as plt
 

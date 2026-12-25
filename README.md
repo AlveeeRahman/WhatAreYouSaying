@@ -84,7 +84,7 @@ it does, who it is for and how to get it.
 model, other languages and new tools. They are listed in [docs/help-wanted.md](docs/help-wanted.md),
 and [CONTRIBUTING.md](CONTRIBUTING.md) covers setup and tests.
 
-**Contents:** [Install and use](#install-and-use) · [How it works](#how-it-works) · [What I verified](#what-i-verified) · [100 VoxCeleb clips](#100-voxceleb-clips-three-models) · [Detector backbones](#does-the-detectors-backbone-matter) · [Noise on and off](#real-noise-that-comes-and-goes-voicebank-demand) · [Latent space](#noise-in-the-latent-space) · [The ambiguous clip in depth](docs/ambiguous-clip.md) · [The tool framework](#the-tool-framework-sound-token-aud-cam-and-cross-check) · [The figure](#the-figure-plug-and-play) · [Backends](#backends-local-weights-vllm-llamacpp) · [Reproducibility](#reproducibility) · [Limitations](#limitations-and-future-work) · [Status](#status) · [References](#references) · [Layout](#repository-layout) · [Credits and licence](#credits-and-licence)
+**Contents:** [Install and use](#install-and-use) · [Your own transcript and long recordings](#your-own-transcript-earlier-text-and-long-recordings) · [Word sources](#where-a-words-support-comes-from) · [On a small laptop](#on-a-small-laptop) · [How it works](#how-it-works) · [What I verified](#what-i-verified) · [100 VoxCeleb clips](#100-voxceleb-clips-three-models) · [Detector backbones](#does-the-detectors-backbone-matter) · [Noise on and off](#real-noise-that-comes-and-goes-voicebank-demand) · [Latent space](#noise-in-the-latent-space) · [The ambiguous clip in depth](docs/ambiguous-clip.md) · [The tool framework](#the-tool-framework-sound-token-aud-cam-and-cross-check) · [The figure](#the-figure-plug-and-play) · [Backends](#backends-local-weights-vllm-llamacpp) · [Reproducibility](#reproducibility) · [Limitations](#limitations-and-future-work) · [Status](#status) · [References](#references) · [Layout](#repository-layout) · [Credits and licence](#credits-and-licence)
 
 <details>
 <summary><b>Stats for nerds</b> (the grid, the cost, the data)</summary>
@@ -115,10 +115,11 @@ and [CONTRIBUTING.md](CONTRIBUTING.md) covers setup and tests.
 
 ## Install and use
 
-The package is `whatareyousaying` on PyPI. It installs the `ways` module and the `ways` command.
+WAYS is packaged for PyPI as `whatareyousaying`. Install it from GitHub with pip. The package gives
+you the `ways` module and the `ways` command.
 
 ```bash
-pip install --extra-index-url https://download.pytorch.org/whl/cpu whatareyousaying   # or /cu128 for an NVIDIA GPU
+pip install --extra-index-url https://download.pytorch.org/whl/cpu "whatareyousaying @ git+https://github.com/AlveeeRahman/WhatAreYouSaying"   # or /cu128 for an NVIDIA GPU
 ```
 
 The degradation timeline (`--aadd` and `ways quality`) also needs AADD, which is not on PyPI. WAYS
@@ -164,6 +165,16 @@ print(clip_summary(att, rows, probs))                    # att.save(path) / Attr
 
 ### Your own transcript, earlier text and long recordings
 
+A transcript often comes from another tool or has been corrected by hand. Whisper reads a long
+recording 30 s at a time, and reads each window with the text it has already written. These options
+show which audio the model used in both cases: for a transcript you give, and for one stretch of a
+long file read with the text Whisper had read before it.
+
+<p align="center">
+  <img src="experiments/results/hallucination/whisper-base__8230-279154_bursts_20s__window2.png" width="860" alt="whisper-base on the 30 s stretch from 22 s of a 65 s recording, scored with its own long-form transcript and its earlier text: the spectrogram in the file's seconds with each word's top patch boxed in its colour, and the end of a pause filled with noise bursts shaded at the start">
+  <br><sub>whisper-base on the stretch from 22 s of a 65 s recording made from LibriSpeech sentences, scored with its own long-form transcript and the earlier text it had read. Times are seconds in the file. The shaded start is the end of a 20 s pause filled with noise bursts, and no word has its top patch there. Made by <code>experiments/hallucination_case.py</code>.</sub>
+</p>
+
 `--transcript "text"` (or `--transcript-file`) scores the text you give instead of the model's own
 transcript. WAYS tokenizes it with the model's tokenizer and holds it fixed in every pass, so you can
 ask how a transcript from another tool, or a corrected one, depends on the audio. This needs local
@@ -194,15 +205,22 @@ for a stretch.
 ### Where a word's support comes from
 
 `--word-sources` measures, for every word of the transcript, how much its probability depends on the
-audio, on the earlier text and on the words the transcript wrote before it in the same window. WAYS
-takes each of the three away on its own, keeps the other two as the decoder saw them, and reports how
-much more surprising the word becomes, in nats. The audio is replaced by silence, and the earlier
-text is deleted. Removing the earlier words scores the word as if it were the first thing Whisper
-wrote. A word whose surprisal rises most without the audio depended mostly on the sound. A word that
-rises most without the earlier text or the earlier words depended on text the model had already read
-or written. Spoken, made-up and copied words are all scored this way, so their numbers can be
-compared. The numbers describe what the model relied on, not whether a word was said. Earlier words
-also give the decoder its place in the audio, so a spoken word can depend on them as well.
+audio, on the earlier text and on the words the transcript wrote before it in the same window.
+
+<p align="center">
+  <img src="figures/word_sources__8230-279154_silence_20s__whisper-large-v3.png" width="860" alt="Bar chart, three bars per word for one window of whisper-large-v3's long-form transcript: the rise in surprisal when the audio, the earlier text or the earlier words are taken away. The spoken words on the left lose up to 13.7 nats without the audio. The two sentences nobody said, on the right, lose at most 3.5 nats without the audio, their opening words In lose 10.7 and 5.3 nats without the earlier text, and every word loses several nats without the words before it">
+  <br><sub>whisper-large-v3 on a recording made from LibriSpeech sentences with a 20 s silence, the second window of its long-form transcript. The words of the recording lose up to 13.7 nats without the audio. The two sentences on the right, which nobody said, lose at most 3.5 nats without it, and their opening words "In" lose 10.7 and 5.3 nats without the earlier text. Almost every word loses most without the words before it, so the largest bar alone does not tell the two parts apart. Made by <code>experiments/readme_figures.py sources</code> from <code>experiments/results/hallucination/sources__whisper-large-v3.json</code>.</sub>
+</p>
+
+WAYS takes each of the three away on its own, keeps the other two as the decoder saw them, and
+reports how much more surprising the word becomes, in nats. The audio is replaced by silence, and
+the earlier text is deleted. Removing the earlier words scores the word as if it were the first
+thing Whisper wrote. A word whose surprisal rises most without the audio depended mostly on the
+sound. A word that rises most without the earlier text or the earlier words depended on text the
+model had already read or written. Spoken, made-up and copied words are all scored this way, so
+their numbers can be compared. The numbers describe what the model relied on, not whether a word was
+said. Earlier words also give the decoder its place in the audio, so a spoken word can depend on
+them as well.
 
 With earlier text, `--prev-text-map` adds how much each earlier-text token supports each word. The
 mode is off unless you ask for it, and it changes nothing else in the output. It needs local weights.
@@ -213,15 +231,36 @@ Moonshine has no input for earlier text, so it reports only the audio and the ea
 ways explain dictation.wav --start 95 --end 125 --prev-text-auto --word-sources --out out/
 ```
 
-In Python the options are `explain(..., word_sources=True, prev_text_map=True)`, and the JSON file
-gets a `word_sources` list with one entry per word.
+```python
+att = explain(load_backend("hf-whisper", "openai/whisper-base"), wav, prev_text="what was said before", word_sources=True)
+att.word_sources        # one dict per word: surprisal, d_audio, d_prev_text, d_own_text (nats)
+```
+
+`prev_text_map=True` adds the map, and the JSON file gets the same `word_sources` list.
 
 ### On a small laptop
 
+On a laptop without a GPU, WAYS can still show which audio a dictation model used for each word. It
+uses a coarser grid and the smallest Whisper.
+
+<p align="center">
+  <img src="figures/light__1089-134686-0000.png" width="860" alt="Spectrogram of the noisy test clip, speech before and after a 12 s quiet gap with a short burst of noise in it, and whisper-tiny's 40 tokens boxed on the speech, none in the gap or on the burst">
+  <br><sub>whisper-tiny in light mode on the CPU, on the test clip of <code>docs/light-mode.md</code>: a LibriSpeech sentence cut in two around a 12 s gap of room tone, a 0.4 s burst of noise in the gap, and pink noise 20 dB below the speech. All 40 tokens take their top patch from the speech, and none from the gap or the burst. Made by <code>experiments/readme_figures.py light</code>.</sub>
+</p>
+
 `ways explain clip.wav --light` runs whisper-tiny on the CPU with 200 ms patches, 4 bands and 8
-erased clips per batch, for a laptop without a GPU. A flag you give yourself wins over the preset.
+erased clips per batch. A flag you give yourself wins over the preset.
 [docs/light-mode.md](docs/light-mode.md) shows how to try it on a noisy test clip made from a free
 speech recording.
+
+```bash
+python -m ways.testclip LibriSpeech/test-clean/1089/134686/1089-134686-0000.flac test.wav --snr 20 --gap 12 --fill room --burst 0.4 --seed 8001
+ways explain test.wav --light --figure --out out/
+```
+
+```python
+att = explain(load_backend("hf-whisper", "openai/whisper-tiny", device="cpu"), wav, patch_s=0.2, n_bands=4, batch=8)
+```
 
 ## How it works
 
@@ -362,6 +401,16 @@ were measured on 12 LibriSpeech clips with known damage and not adopted, because
 Every formula above has a test in `tests/`. The numbers in the table are the values those tests and
 the smoke runs measured on the hardware listed under [Reproducibility](#reproducibility).
 `pytest tests -q` runs the CPU checks in about half a minute.
+
+I also ran word sources on the three long recordings of the made-up-words experiment
+(`experiments/hallucination_case.py`). In its long-form mode, whisper-large-v3 wrote two sentences
+nobody said on the recording with a 20 s silence, repeated "the" in a loop on another, and wrote
+sentences of the recording again and again on the third. Replaying its long-form decoding gave back
+the same transcripts. Without the audio, the median word rises 4.76 nats for spoken words, 0.31 for
+the made-up sentences, 0.01 for the loop and -0.00 for the copies. Before the run I fixed one reading:
+a word leans on whichever source raises it most. That reading did not separate spoken from made-up
+words, because 93 % of the spoken words and 90 % of the made-up ones rise most without the words
+before them. The tables are in `experiments/results/hallucination/summary.md`.
 
 <details>
 <summary><b>Stats for nerds</b> (every check and its result)</summary>
@@ -773,8 +822,8 @@ commands a workflow would run are `make test` and `make lint`.
   latent view, the tool framework with three registered tools and plug-in discovery, the per-token
   gradient view and the ambiguous-clip experiment, tests, the three datasets through three models,
   the detector-backbone check, clean-environment run, provenance, scoring a given transcript,
-  Whisper's earlier text, stretches of long recordings, the light mode and its test clip, and the
-  package on PyPI as `whatareyousaying`.
+  Whisper's earlier text, stretches of long recordings, word sources, the light mode and its test
+  clip, and packaging for PyPI as `whatareyousaying`.
 * Next: a CI workflow once Actions minutes are available (the test command is fixed), a live vLLM
   transcription run, a larger model on the same clips. Each is open to contributors in
   [docs/help-wanted.md](docs/help-wanted.md).
@@ -818,7 +867,7 @@ commands a workflow would run are `make test` and `make lint`.
 | `ways/tools/` | the tool framework: `base.py` (Tool, ToolResult), `registry.py` (register, get, schemas, entry-point discovery), `sound_token.py`, `aud_cam.py`, `cross_check.py` |
 | `ways/cli.py` | `ways sound-token`, `ways aud-cam`, `ways cross-check`, `ways explain` (with `--transcript`, `--prev-text`, `--start`, `--end`, `--light`, `--word-sources`), `ways latent`, `ways quality` |
 | `tests/` | operator, formula, figure and tool checks; mock OpenAI-compatible server and the HTTP test, and the comparison of the original path with 0.4.1 (`make test-default-path`) |
-| `experiments/` | sample selection, the three-model runs, the detector runs, the controlled LibriSpeech set (`controlled.py`), the VoiceBank-DEMAND set (`demand.py`), the latent runs, made-up words in long pauses (`hallucination_case.py`); `common.py` holds the data-folder layout and the pinned model revisions |
+| `experiments/` | sample selection, the three-model runs, the detector runs, the controlled LibriSpeech set (`controlled.py`), the VoiceBank-DEMAND set (`demand.py`), the latent runs, made-up words in long pauses (`hallucination_case.py`), the README's word sources and light-mode figures (`readme_figures.py`); `common.py` holds the data-folder layout and the pinned model revisions |
 | `experiments/results/` | per-clip rows, per-token tables, summaries, provenance (npz maps are not committed) |
 | `figures/` | every figure in this README and its SVG twin |
 | `docs/` | backends, reproducibility checklist and audit, the light-mode guide, the PyPI page (`pypi.md`); `docs/images/`: the icon, the workflow figures and the two charts (sources in `src/`, rendered by `render.py`), the GIFs. `docs/dev/` holds the 1.0.0 build report |
