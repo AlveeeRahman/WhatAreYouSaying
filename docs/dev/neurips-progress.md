@@ -14,7 +14,13 @@ check passed. Each ticked line gives the commit and the evidence file.
   clean environment CPU 85 passed (16 claimed, 61 loaded, 84 versions), cu128 95 passed (64 loaded, 103 versions), lowest versions 95 passed and 4 skipped
   (no git history and no CUDA there), wheel: twine strict passed, the wheel alone 85 passed, no AADD, docs: 24 pages, 44 links, 0 problems.
   Evidence: `logs/neurips/checks-A3/` (local). The run rewrote the two clean-environment logs (test time only) and the docs bundle, committed next.
-- [ ] A4. README in main's style: header and badges, Contents line, a section per new feature (paragraph, centred figure with caption, commands, Python), the word sources figure from a committed script, "What I verified" part on the reproduction, PyPI claim fixed and install from GitHub, word sources in Status. Flags checked against `ways --help` and `ways explain --help`, humanizer, hall-hunter, `sh docs-src/build.sh`. Check: 0 docs problems, nothing left from hall-hunter.
+- [x] A4. README in main's style: header and badges, Contents line, a section per new feature (paragraph, centred figure with caption, commands, Python), the word sources figure from a committed script, "What I verified" part on the reproduction, PyPI claim fixed and install from GitHub, word sources in Status. Flags checked against `ways --help` and `ways explain --help`, humanizer, hall-hunter, `sh docs-src/build.sh`. Check: 0 docs problems, nothing left from hall-hunter.
+  Done at `374e7e9` and the commit after it. Figures by `experiments/readme_figures.py` (word sources from the result file, same bytes twice, light run with
+  whisper-tiny pinned, provenance `code_dirty` false). Every README flag is in the CLI help (`logs/neurips/A4-flagcheck.txt`). Docs build 0 problems.
+  hall-hunter on the README (an independent agent): 1 major, 6 minor, all fixed in `374e7e9` except two kept on purpose: Limitations ("three small
+  English models and 260 short clips") stays as it is under the standing rule, and the CI badge and sentence stay because the header stays and
+  they mean test CI. Found on the way: the light-mode guide's own `--light --figure` stopped with a LayoutError, fixed behind `--light` (`999fadd`).
+
 - [ ] A5. Step A3 again at the final head, PR #14 body updated point by point, merged with `gh pr merge 14 --merge`. Check: main's head is the merge commit, `make test` passes in a fresh clone of main.
 - [ ] A6. `release/v1.0.0` deleted once merged, wheel and sdist rebuilt from the merge commit and swapped into the draft release v1.0.0, merge commit and both sha256 values posted.
 
@@ -59,3 +65,9 @@ Choices and their reasons, in order.
 1. This file sits on `release/v1.0.0` during Phase A, so it reaches main with the merge of PR #14, next to `docs/dev/v1.0-report.md`. Phase A is the only work allowed on that branch, and the brief asks for the file on the first iteration.
 2. Check logs stay out of the repository (they hold machine paths). They are kept in `logs/neurips/`, which git ignores, and each step here quotes the line that proves it.
 3. The clock is frozen by a copy of the `time` module, handed to `ways.attribution` only, whose `time()` returns 0.0. Nothing else in the process sees it, so the mock server, torch and the CLI keep the real clock.
+4. The README audit found `--prev-text-auto` described as showing what Whisper had read before a stretch. Its text matched the long-form run's in 4 of 8
+   windows of the repo's own results, so the docs now call it an approximation. The code is unchanged.
+5. The default (non-light) figure can still stop with a LayoutError on a crowded clip, as main does on its own black-box test clip. Changing that
+   would change the original function's output, so it is a follow-up, like the 9 ms erasure bug.
+6. This file leaves `release/v1.0.0` before the final checks, so main does not carry the study's notes. It comes back on `research/neurips` with
+   its history.
