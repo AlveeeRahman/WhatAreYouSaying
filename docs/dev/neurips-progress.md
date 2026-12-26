@@ -69,13 +69,17 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
 
 ## Study, pre-registered
 
-- [ ] S1. `paper/prereg.md` written, hall-hunter run, committed, commit and file hash recorded before any test-split run.
+- [x] S1. `paper/prereg.md` written, hall-hunter run, committed, commit and file hash recorded before any test-split run.
+  FROZEN at `58bf84c`, SHA-256 `19aec650879afa253e1b20290b34aa01b3591217a48e43480717e99e3ea326d7`. At that commit the test split held
+  only the RQ2 item lists (`62d672f`), no decode and no score. The test chain refuses to start unless `paper/prereg.md` matches this hash.
   RQ1 sections drafted on dev. RQ2 sections (8 and 9), the joint Holm family (10) and the sanity rule (11) drafted and committed
   before any RQ2 score existed, with their test code (`tables_rq2.tests`, `family.py`). Not frozen yet.
   hall-hunter pass on the draft: every claim checked against the code and the result files. One finding, section 7 promised
   the tests under every operator variant and the code ran the primary operators only. Fixed in `6c7ecd5`.
 - [ ] S2. RQ1 speech on the held-out split: whisper-tiny, base, small, large-v3 at pinned revisions, baselines (surprisal, entropy, average log-probability, no-speech probability, compression ratio), AUROC and AP per class with cluster-bootstrap 95% intervals over clips.
 - [ ] S3. RQ2 text: three-source design on RAG answers, RAGTruth only if its licence allows, one more dataset, two open model families, no gated access.
+  Dev runs done for Qwen3-4B and Phi-4-mini on RAGTruth and HaluEval, all from clean commits (`f4af030`, `8752fe6`, `d8e8c96`,
+  `f4468af`). Dev tables, strata and covariate models in `paper/results/rq2/dev/`. On HaluEval, log length alone gives AUROC 0.981 on dev.
 - [ ] S4. Deletion and insertion curves, model-randomisation sanity check (Adebayo et al. 2018, read first).
   Code `paper/study/sanity.py` (randomise, textmap, audiomap on whisper-base and dev data) and `paper/study/sanity_tables.py`
   (`2c36630`). The pass rule (Spearman below 0.5 once the whole decoder is re-initialised) was committed in `2c36630`, before
@@ -140,3 +144,6 @@ Choices and their reasons, in order.
 13. With large-v3 in the dev tables, its invented words are separated less well by −d_A (AUROC 0.894) than by surprisal (0.918)
     or entropy (0.928), while −d_A leads for its loops and copies. The RQ1 hypotheses stay as drafted. Changing them after
     seeing which model and class favour the score would be tuning the tests to the dev data.
+14. HaluEval's right answers are mostly short names and its hallucinated answers longer sentences, so length alone nearly separates
+    them (dev AUROC 0.981). The answer-level test on HaluEval was kept as written. It now asks for a gain over a strong length model,
+    and the prereg says so. Changing it after seeing dev would have been the kind of tuning the freeze exists to stop.
