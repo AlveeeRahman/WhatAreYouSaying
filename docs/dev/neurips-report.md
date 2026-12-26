@@ -4,7 +4,7 @@ Brief of 2026-12-25, worked from `research/neurips` after the 1.0.0 merge. The s
 check line is `docs/dev/neurips-progress.md`. Check logs stay in `logs/neurips/` (not committed, they hold
 machine paths), and each line below names the committed file that carries the result.
 
-PENDING marks what waits on the whisper-large-v3 test scores. It is replaced before this report is called done.
+PENDING marks a step still running. It is replaced before this report is called done.
 
 ## Steps, failures first
 
@@ -13,11 +13,7 @@ PENDING marks what waits on the whisper-large-v3 test scores. It is replaced bef
 | N3. References checked at their primary source | **done in part.** Three sources were not read in full. Holm 1979 is checked by its citation details only, no open copy could be reached. Grabisch and Roubens 1999 is closed (the publisher returned an error and Unpaywall lists no open copy), so the draft takes the interaction index from Grabisch, Marichal and Roubens 2000, read in part, and names the 1999 paper only as the origin of the axioms. Murofushi and Soneda 1993 is not read and is cited only as named in the 2000 paper | `paper/refs/references.md` (status per entry), `19ae1b8` |
 | A5. Fresh clone of main, `make test` | **done by another route.** `git clone` is blocked in this session, so the fresh copy of main is `git archive d6c9171` into an empty folder. `make test` passed there (86) with `ways` 1.0.0 imported from that tree. GitHub records the merge commit under the account that ran `gh`, not Mr Pirate, because a merge made on GitHub takes the account's name | `logs/neurips/A5-main-test.log` (local), merge commit `d6c9171` |
 | A4. README in main's style | done, with two hall-hunter findings kept on purpose: the Limitations line stays under the rule against lists of untested cases, and the CI badge stays with the header | `374e7e9`, figures by `experiments/readme_figures.py` |
-| S2. RQ1 speech on the test split | PENDING (whisper-large-v3 scoring, started 07:44 on 26 Dec) | decodes `4577dda`, scores tiny `0b89844`, base `42f3d96`, small `a88e051` |
-| S5. Holm across the pre-registered tests | PENDING (needs the RQ1 tests) | `paper/study/family.py`, output `paper/results/tests__test.json` |
 | S6. `paper/reproduce.sh` byte-identical in a clean environment | PENDING (runs on the final results) | `paper/reproduce.sh`, `paper/reproduce_clean.sh` |
-| N1. NeurIPS checklist | PENDING (items 1 and 8 wait for the final results) | `paper/checklist.md` |
-| N2. Draft and claims ledger | PENDING (abstract and speech results) | `paper/draft.md`, `paper/claims_ledger.md`, source `paper/draft.src.md` |
 | N4. Anonymised zip and scan log | PENDING (final build). Dry run on `99f2db8`: 133 files, 16 gzip members, clean | `paper/make_anon_zip.sh`, `paper/results/anon_scan.log` |
 | A1. Frozen clock, `make test-default-path` | done: 4 of 4 pass with every byte compared, `seconds` included | `b3db092`, `tests/test_default_path.py` |
 | A2. Fix 3 described as a measurement | done, no change needed | `b3db092` |
@@ -32,18 +28,51 @@ PENDING marks what waits on the whisper-large-v3 test scores. It is replaced bef
 | M5. Length confound in ayl | done: length and position strata and covariate models fitted on dev, applied to test | `paper/study/tables_rq2.py`, `f4468af`, `1a59653` |
 | M6. Source (c) in ayl | done | `paper/study/text.py`, `2b95c58` |
 | S1. Pre-registration before any test result | done. Frozen at `58bf84c` (02:59 on 26 Dec), SHA-256 `19aec650879afa253e1b20290b34aa01b3591217a48e43480717e99e3ea326d7`. The first test result is `4577dda` (03:23) | `paper/prereg.md` |
+| S2. RQ1 speech on the test split | done: all four Whisper models scored once from clean commits, AUROC and AP per class with 95% intervals over recordings. whisper-base and whisper-small had invented words in too few test recordings (4 and 3) for the tests, as the pre-registration allows | decodes `4577dda`, scores tiny `0b89844`, base `42f3d96`, small `a88e051`, large-v3 `959d4d7`, tables `0752ba0`, `paper/results/rq1/test/tables.md` |
+| S5. Holm across the pre-registered tests | done: one family of 38 runnable tests over both questions, 26 hold at 0.05, every test listed in Appendix A of the draft | `0752ba0`, `70f39c1`, `paper/results/tests__test.json` |
+| N1. NeurIPS checklist | done: all 16 items of the 2026 checklist answered, every pointer checked | `fd0362f`, `paper/checklist.md` |
+| N2. Draft and claims ledger | done: abstract, method, setup, results, limitations, broader impact, 426 cited numbers and no typed digit. The ledger's file lines were wrong for paths through lists, fixed | `b503f4d`, `fd0362f`, `644fc42`, `paper/draft.md`, `paper/claims_ledger.md` |
 | S3. RQ2 text on the test split | done: both models on RAGTruth and HaluEval, scored once from clean commits | `6ab92dd`, `559d254`, `2286364`, `bc4b2e1`, tables and tests `1a59653` |
 | S4. Deletion and insertion curves, randomisation check | done, pass rule committed before the runs | `2c36630`, `22d3d07`, `c5a0e65`, `paper/results/sanity/tables.md` |
 | G1. This report, hall-hunter, comparison with the brief | PENDING | this file |
 
 ## What the study shows
 
-PENDING: speech, one paragraph per class (spoken, invented, looped, copied) from the test tables and the Holm family.
+Speech. On the test split, 26 of the 38 pre-registered tests that the data allowed held after Holm. The results
+differ a lot by class.
 
-Text (ayl), before Holm. On RAGTruth, adding the passages' support to a model of word position and answer length
-raised the word-level AUROC for both Qwen3-4B (0.663 to 0.689) and Phi-4-mini (0.663 to 0.712), and it also beat the
-same model with surprisal in place of the passages' support. For whole answers the gain was larger but less certain,
-0.697 to 0.743 for Qwen3-4B with an interval from 0.007 to 0.084. On HaluEval, answer length alone already reaches
+Spoken words are the reference class. They keep a clear share of audio support and a large interaction between the
+audio and the earlier words, but by leave-one-out the earlier words have the largest rise for most of them (9,436 of
+10,580 sampled spoken words for whisper-large-v3). Invented words go the same way (144 of 167), so the pre-registered
+reading carried over from 1.0.0, "largest source wins", does not separate spoken from invented words, as the pilot
+already suggested.
+
+Invented words are the case the method was built for, and the result is negative on its main test. For
+whisper-large-v3 (167 invented words in 21 recordings) the audio support reached an AUROC of 0.890 [0.841, 0.927],
+below surprisal (0.929) and entropy (0.940), so H1 and H2 failed. It still added to a model of the five baselines
+(H3, +0.034 [0.012, 0.064], held). whisper-tiny invented words in only 8 recordings. There the audio support reached
+0.983 against 0.794 for surprisal, but none of its three tests held after Holm. whisper-base and whisper-small
+invented words in too few recordings to test.
+
+Looped words are the clearest result. The audio support separated them from spoken words in all four models
+(0.979 for whisper-large-v3, against 0.687 for surprisal), and H1 and H2 held in all four. Whisper's compression
+ratio comes close (0.973), so the audio support is not much better than that signal here. H3, a gain over the five
+baselines together, held in whisper-base and whisper-large-v3 only.
+
+Copied words come out like loops on H1, which held in all four models (0.948 against 0.509 for surprisal in
+whisper-large-v3). H2 held only in whisper-small, because the compression ratio (0.932 in whisper-large-v3) is too
+close for the others. H3 held in whisper-tiny, base and small, not in whisper-large-v3.
+
+How the audio or text is taken away changes little. With a filler or an attention mask in place of deletion the
+same 26 tests hold. Matched noise in place of silence changes one conclusion (whisper-tiny's H3 for invented words
+holds). Audio from another utterance changes four, each from holding to failing. Source: `paper/results/tests__test.json`,
+`paper/results/rq1/test/tables.md`, Appendix A of `paper/draft.md`.
+
+Text (ayl). On RAGTruth, adding the passages' support to a model of word position and answer length raised the
+word-level AUROC for both Qwen3-4B (0.663 to 0.689) and Phi-4-mini (0.663 to 0.712), and it also beat the same model
+with surprisal in place of the passages' support. Those four tests held after Holm. For whole answers the gain was
+larger but less certain. For Qwen3-4B it went from 0.697 to 0.743 with an interval from 0.007 to 0.084, and this is
+the one text test that failed after Holm (raw p 0.0123, adjusted 0.111). For Phi-4-mini it went to 0.762 and held. On HaluEval, answer length alone already reaches
 0.973, and the passages' support adds about 0.01. The same differences hold under every way of taking the passages
 away. Token entropy, which the pre-registration does not test, does about as well as the passages' support once the
 same covariates are in the model, so the text results show a real but modest signal and not a better detector than
@@ -51,7 +80,7 @@ the model's own uncertainty. Source: `paper/results/rq2/test/tests.json` and `ta
 
 ## Choices, and why
 
-The fourteen choices of the progress file's log, in the same order and with the same numbers, apply here. In short:
+The sixteen choices of the progress file's log, in the same order and with the same numbers, apply here. In short:
 
 1. The progress file started on `release/v1.0.0` and left it before the final checks (choices 1 and 6).
 2. Check logs stay out of the repository because they hold machine paths (choice 2).
@@ -66,6 +95,8 @@ The fourteen choices of the progress file's log, in the same order and with the 
 11. One Holm family over both questions, and the likelihood-ratio test replaced by the held-out AUROC difference (choice 12).
 12. The RQ1 hypotheses stayed as drafted after large-v3's dev results went against the score for invented words (choice 13).
 13. The HaluEval answer-level test stayed as written after length alone reached 0.981 on dev (choice 14).
+14. Appendix A's row labels are cited test ids, so they cannot drift from their numbers (choice 15).
+15. The compute total counts the runs behind the results, and the draft says the project used more (choice 16).
 
 ## Follow-ups
 

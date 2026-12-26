@@ -177,3 +177,7 @@ Choices and their reasons, in order.
 14. HaluEval's right answers are mostly short names and its hallucinated answers longer sentences, so length alone nearly separates
     them (dev AUROC 0.981). The answer-level test on HaluEval was kept as written. It now asks for a gain over a strong length model,
     and the prereg says so. Changing it after seeing dev would have been the kind of tuning the freeze exists to stop.
+15. Appendix A of the draft lists every pre-registered test, and each row's label is itself a citation of the test's id in
+    `tests__test.json`, not typed. A typed label could drift from the numbers beside it if the family's order changed.
+16. The compute statement counts the runs behind the reported results only (23.1 GPU hours in `compute.json`). Runs repeated to
+    confirm a result overwrote their provenance and are not counted, and the draft says the project used more than that total.
