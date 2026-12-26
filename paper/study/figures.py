@@ -111,10 +111,10 @@ def shapley_figure(split):
     axes[0][0].set_ylabel("nats (median, interquartile range)", fontsize=S.label_size)
     for ki, (_, lab) in enumerate(keys):
         axes[0][-1].plot([], [], color=S.token_colours[ki], lw=3, label=lab)
-    axes[0][-1].legend(fontsize=S.label_size - 2, frameon=False, loc="upper right")
+    fig.legend(*axes[0][-1].get_legend_handles_labels(), fontsize=S.label_size - 1, frameon=False, loc="lower center", ncol=len(keys))
     fig.suptitle(f"Shapley values of the three sources and the audio and earlier-words interaction, {split} split", x=0.01, ha="left",
                  fontsize=S.font_size)
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
     _save(fig, f"rq1_shapley__{split}")
 
 
