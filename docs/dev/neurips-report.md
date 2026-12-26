@@ -14,7 +14,6 @@ PENDING marks a step still running. It is replaced before this report is called 
 | A5. Fresh clone of main, `make test` | **done by another route.** `git clone` is blocked in this session, so the fresh copy of main is `git archive d6c9171` into an empty folder. `make test` passed there (86) with `ways` 1.0.0 imported from that tree. GitHub records the merge commit under the account that ran `gh`, not Mr Pirate, because a merge made on GitHub takes the account's name | `logs/neurips/A5-main-test.log` (local, 86 passed), merge commit `d6c9171` |
 | A4. README in main's style | done, with two hall-hunter findings kept on purpose: the Limitations line stays under the brief's rule against lists of known gaps or untested cases in public docs, and the CI badge stays with the header | `374e7e9`, figures by `experiments/readme_figures.py` |
 | S6. `paper/reproduce.sh` byte-identical in a clean environment | PENDING (runs on the final results) | `paper/reproduce.sh`, `paper/reproduce_clean.sh` |
-| N4. Anonymised zip and scan log | PENDING (final build). The dry run after `6d29813` (133 files, 16 gzip members) was clean, its log not committed | `paper/make_anon_zip.sh`, `paper/results/anon_scan.log` |
 | A1. Frozen clock, `make test-default-path` | done: 4 of 4 pass with every byte compared, `seconds` included | `b3db092`, `tests/test_default_path.py` |
 | A2. Fix 3 described as a measurement | done, no change needed | `b3db092` |
 | A3. Full check list at one head | done at `cea2a9a` | progress file, `logs/neurips/checks-A3/` (local) |
@@ -32,6 +31,7 @@ PENDING marks a step still running. It is replaced before this report is called 
 | S5. Holm across the pre-registered tests | done: one family of 38 runnable tests over both questions, 26 hold at 0.05, every test listed in Appendix A of the draft | `0752ba0`, `70f39c1`, `paper/results/tests__test.json` |
 | N1. NeurIPS checklist | done: all 16 items of the 2026 checklist answered, every pointer checked | `fd0362f`, `paper/checklist.md` |
 | N2. Draft and claims ledger | done: abstract, method, setup, results, limitations, broader impact, 426 cited numbers and no typed digit. The ledger's file lines were wrong for paths through lists, fixed | `b503f4d`, `fd0362f`, `644fc42`, `paper/draft.md`, `paper/claims_ledger.md` |
+| N4. Anonymised zip and scan log | done. 160 files built from `f8a0362`, every pattern found in 0 files, not uploaded. `paper/reproduce.sh` inside an extracted copy rebuilt every result, figure and the draft byte-identical. The scan list's personal strings now live outside the repository (see Follow-ups) | `78d9c12`, `f8a0362`, `paper/results/anon_scan.log` |
 | S3. RQ2 text on the test split | done: both models on RAGTruth and HaluEval, scored once from clean commits | `6ab92dd`, `559d254`, `2286364`, `bc4b2e1`, tables and tests `1a59653` |
 | S4. Deletion and insertion curves, randomisation check | done, pass rule committed before the runs | `2c36630`, `22d3d07`, `c5a0e65`, `paper/results/sanity/tables.md` |
 | G1. This report, hall-hunter, comparison with the brief | PENDING | this file |
@@ -105,6 +105,10 @@ The sixteen choices of the progress file's log apply here, each with its choice 
 - The 9 ms erasure bug stays as it is, untouched by this work.
 - The default figure's LayoutError on a crowded clip (choice 5).
 - The NeurIPS 2027 call is not out yet. The checklist follows the 2026 one and should be checked again when it appears.
+- Commit `bd00e35` put personal strings (people, accounts, an email domain, machine and course names) into the scan
+  list of `paper/make_anon_zip.sh`. They are out of the repository's files since `78d9c12` and are read from a local file
+  now, but the pushed history of `research/neurips` still holds them. Removing them needs a history rewrite and a
+  force-push, which the brief rules out, so that is Pirate's decision.
 
 ## Compared with the brief
 
@@ -144,7 +148,7 @@ Section 6, NeurIPS readiness.
 - N1: done on the 2026 checklist. The 2027 call is not out (checked 2026-12-26).
 - N2: done.
 - N3: done in part. Three cited sources could not be read (see the steps table).
-- N4: PENDING the final build.
+- N4: done. The archive is clean, rebuilds every table inside itself, and was not uploaded.
 
 Section 7, done gate: see the gate printed at the end of the loop.
 

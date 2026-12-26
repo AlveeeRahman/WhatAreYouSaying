@@ -133,10 +133,16 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
   Shapley 1953 read in full as RAND P-295 (`19ae1b8`). Grabisch and Roubens 1999 is closed (Springer 503, Unpaywall: no open
   copy), so the draft takes the interaction index from Grabisch, Marichal and Roubens 2000 (read in part) and names 1993 and 1999
   as the origin and the axioms. Holm 1979 checked by citation details only, no open copy reachable. Murofushi and Soneda 1993 not read.
-- [ ] N4. `paper/make_anon_zip.sh`, the zip scanned for names, URLs, accounts and sites, scan log committed, nothing uploaded.
+- [x] N4. `paper/make_anon_zip.sh`, the zip scanned for names, URLs, accounts and sites, scan log committed, nothing uploaded.
   Script in place (`bd00e35`), first scan clean (70 files). Ticked when the final archive is built and its scan log committed.
   The scan now decompresses the gzip results before searching (`99f2db8`). That turned up the word "desktop." in two RAGTruth
-  answers, so the path pattern is now `desktop/` (`6d29813`). Dry run on 99f2db8: 133 files, 16 gzip members, clean.
+  answers, so the path pattern is now `desktop/` (`6d29813`). Dry run after 6d29813: 133 files, 16 gzip members, clean.
+  Before the final build: the scan list itself named personal strings, so they moved to an uncommitted local file and the
+  log numbers them (`78d9c12`). The first final build broke the anonymised pyproject.toml (the site pattern took a closing
+  quote), fixed and now checked by the build (`f8a0362`). Final archive from `f8a0362`: 160 files, 24 gzip members, every
+  pattern 0 files, clean, sha256 c7af0a8a5f01c50d39c27beef32a3558a2072a83bcddbd67c428f18489cffed4, in `dist/` (ignored), not
+  uploaded. Scan log `paper/results/anon_scan.log`. `paper/reproduce.sh` run inside an extracted copy rebuilt every result
+  file, figure and the draft byte-identical to the zip's own (`logs/neurips/anon-repro.log`, local).
 
 ## Done gate
 
