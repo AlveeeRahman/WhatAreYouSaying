@@ -3,7 +3,7 @@
 # model passes wrote the result files, and their provenance records say how. Run from the repository root.
 #   sh paper/reproduce.sh           rebuild in place
 #   sh paper/reproduce.sh --check   rebuild in a clean copy of HEAD and compare every file under paper/results
-#                                   and paper/figures with the committed ones, byte for byte
+#                                   and paper/figures, the draft and the claims ledger with the committed ones, byte for byte
 set -eu
 PY=${PY:-python}
 if [ "${1:-}" = "--check" ]; then
@@ -14,7 +14,9 @@ if [ "${1:-}" = "--check" ]; then
   git archive HEAD paper | tar -x -C "$T/committed"
   (cd "$T/rebuilt" && PY="$PY" sh paper/reproduce.sh > "$T/rebuild.log" 2>&1) || { tail -20 "$T/rebuild.log"; exit 1; }
   if diff -r "$T/committed/paper/results" "$T/rebuilt/paper/results" > "$T/diff.txt" \
-     && { [ ! -d "$T/committed/paper/figures" ] || diff -r "$T/committed/paper/figures" "$T/rebuilt/paper/figures" >> "$T/diff.txt"; }; then
+     && { [ ! -d "$T/committed/paper/figures" ] || diff -r "$T/committed/paper/figures" "$T/rebuilt/paper/figures" >> "$T/diff.txt"; } \
+     && { [ ! -f "$T/committed/paper/draft.md" ] || diff "$T/committed/paper/draft.md" "$T/rebuilt/paper/draft.md" >> "$T/diff.txt"; } \
+     && { [ ! -f "$T/committed/paper/claims_ledger.md" ] || diff "$T/committed/paper/claims_ledger.md" "$T/rebuilt/paper/claims_ledger.md" >> "$T/diff.txt"; }; then
     echo "reproduce check: every file under paper/results and paper/figures rebuilt byte-identical from $(git rev-parse --short HEAD)"
   else
     echo "reproduce check: files differ"; head -40 "$T/diff.txt"; exit 1
@@ -38,4 +40,5 @@ if has "paper/results/rq2/test/scores__*.csv.gz"; then
 fi
 if [ -f paper/study/sanity_tables.py ]; then $PY -m paper.study.sanity_tables; fi
 if [ -f paper/study/figures.py ]; then $PY -m paper.study.figures; fi
+if [ -f paper/draft.src.md ]; then $PY -m paper.study.render; fi
 echo "rebuilt the tables and figures from the committed results"
