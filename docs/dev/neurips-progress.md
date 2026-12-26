@@ -76,7 +76,7 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
   FROZEN at `58bf84c`, SHA-256 `19aec650879afa253e1b20290b34aa01b3591217a48e43480717e99e3ea326d7`. At that commit the test split held
   only the RQ2 item lists (`62d672f`), no decode and no score. The test chain refuses to start unless `paper/prereg.md` matches this hash.
   RQ1 sections drafted on dev. RQ2 sections (8 and 9), the joint Holm family (10) and the sanity rule (11) drafted and committed
-  before any RQ2 score existed, with their test code (`tables_rq2.tests`, `family.py`). Not frozen yet.
+  before any RQ2 score existed, with their test code (`tables_rq2.tests`, `family.py`), then frozen as above.
   hall-hunter pass on the draft: every claim checked against the code and the result files. One finding, section 7 promised
   the tests under every operator variant and the code ran the primary operators only. Fixed in `6c7ecd5`.
 - [ ] S2. RQ1 speech on the held-out split: whisper-tiny, base, small, large-v3 at pinned revisions, baselines (surprisal, entropy, average log-probability, no-speech probability, compression ratio), AUROC and AP per class with cluster-bootstrap 95% intervals over clips.
@@ -88,7 +88,7 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
   Test split scored once, all four runs from clean commits after the freeze (`6ab92dd`, `559d254`, `2286364`, `bc4b2e1`). Tables and
   the eight raw test p-values in `1a59653`. Every difference is positive with its interval above zero, under every operator. Entropy,
   not in the prereg, matches the passage support with the same covariates (exploratory). Holm waits for RQ1.
-- [ ] S4. Deletion and insertion curves, model-randomisation sanity check (Adebayo et al. 2018, read first).
+- [x] S4. Deletion and insertion curves, model-randomisation sanity check (Adebayo et al. 2018, read first).
   Code `paper/study/sanity.py` (randomise, textmap, audiomap on whisper-base and dev data) and `paper/study/sanity_tables.py`
   (`2c36630`). The pass rule (Spearman below 0.5 once the whole decoder is re-initialised) was committed in `2c36630`, before
   any sanity run. Queued on the GPU behind the large-v3 dev scoring, then the RQ2 dev runs.
@@ -97,6 +97,7 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
   `6af744e` adds it and randomise and textmap are queued to run again after the RQ2 dev runs, with the outputs compared.
   Deletion and insertion curves done (`22d3d07`): ranked beats seeded random orders for both maps, earlier-text deletion area
   0.412 nats [0.214, 0.613], WAYS patch map 2.464 [2.250, 2.674], insertion areas negative with intervals below 0.
+  Both reruns byte-identical to the first runs, and every sanity provenance now records its wall time (`509765e`, `e50258c`).
 - [ ] S5. Holm correction across the pre-registered tests, every result reported, exploratory work labelled.
 - [ ] S6. `paper/reproduce.sh` regenerates every table and figure from committed raw results, provenance on every result file, total GPU hours recorded.
   Mechanism in place (`537a76f`): `paper/reproduce.sh` rebuilds every table, `--check` compares with HEAD byte for byte, and
@@ -106,6 +107,10 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
 ## NeurIPS readiness
 
 - [ ] N1. `paper/checklist.md`: every item of the latest NeurIPS checklist answered with a pointer to its evidence.
+  Draft `paper/checklist.md`: all 16 items of the NeurIPS 2026 checklist answered with pointers, PENDING marks where a
+  final result or the draft is needed. Licences and gating of the six models read from the Hub at their pinned commits:
+  Whisper (four sizes) and Qwen3-4B Apache-2.0, Phi-4-mini-instruct MIT, none gated. No NeurIPS 2027 call yet.
+  Items 2, 6 and 10 updated to the written sections (`4914af3`, `1db5e56`). Items 1 and 8 wait for the final results.
 - [ ] N2. `paper/draft.md` with a claims ledger covering every number.
   Renderer and ledger (`34d9482`), facts file (`9cee975`), method and setup sections (`fcbfc4c`): 18 numbers, all cited, none typed.
   Setup section 3.4 (text) with the RQ2 item counts in `facts.json`: 25 numbers, all cited, none typed.
@@ -117,9 +122,6 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
   Script in place (`bd00e35`), first scan clean (70 files). Ticked when the final archive is built and its scan log committed.
   The scan now decompresses the gzip results before searching (`99f2db8`). That turned up the word "desktop." in two RAGTruth
   answers, so the path pattern is now `desktop/` (`6d29813`). Dry run on 99f2db8: 133 files, 16 gzip members, clean.
-  Draft `paper/checklist.md`: all 16 items of the NeurIPS 2026 checklist answered with pointers, PENDING marks where a
-  final result or the draft is needed. Licences and gating of the six models read from the Hub at their pinned commits:
-  Whisper (four sizes) and Qwen3-4B Apache-2.0, Phi-4-mini-instruct MIT, none gated. No NeurIPS 2027 call yet.
 
 ## Done gate
 
