@@ -81,6 +81,8 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
   Randomisation done (`c5a0e65`, `paper/results/sanity/tables.md`): every signed Spearman correlation is below 0.5 once the
   decoder is re-initialised (largest 0.134, for d_A), so every score passes. The checks did not store their wall time, so
   `6af744e` adds it and randomise and textmap are queued to run again after the RQ2 dev runs, with the outputs compared.
+  Deletion and insertion curves done (`22d3d07`): ranked beats seeded random orders for both maps, earlier-text deletion area
+  0.412 nats [0.214, 0.613], WAYS patch map 2.464 [2.250, 2.674], insertion areas negative with intervals below 0.
 - [ ] S5. Holm correction across the pre-registered tests, every result reported, exploratory work labelled.
 - [ ] S6. `paper/reproduce.sh` regenerates every table and figure from committed raw results, provenance on every result file, total GPU hours recorded.
   Mechanism in place (`537a76f`): `paper/reproduce.sh` rebuilds every table, `--check` compares with HEAD byte for byte, and
