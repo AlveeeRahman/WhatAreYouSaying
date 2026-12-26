@@ -9,7 +9,35 @@ To be written last, from the test-split results.
 
 ## 1 Introduction
 
-To be written with the results.
+Whisper and other sequence-to-sequence recognisers sometimes write words that nobody said, and long
+stretches without speech are linked to it [1]. A reader of the transcript cannot tell such a word from a
+spoken one by looking at it. The decoder writes each word from three things: the audio of the current
+window, the text of the earlier windows it reads as a prompt, and the words it has just written. A
+spoken word should need the audio. An invented word, a loop or a copy may lean on the text instead. We
+ask, for every word, how much each of the three supports it, by taking sources away under teacher
+forcing and measuring how much less likely the word becomes. The same question applies to
+retrieval-augmented generation, where a word of an answer may come from the retrieved passages, the
+question or the answer so far.
+
+Erasing part of the input and watching the output change is a common way to ask what a neural model
+used [14], and it carries two traps. Removing a source is not neutral, because what replaces it is itself
+an input the model reacts to, and silence is a known trigger for Whisper [1]. Credit also depends on how
+sources are combined, because a source that carries the others tends to win a leave-one-out comparison.
+We address the first by fixing one removal operator per source and repeating every result under the
+others, and the second by reporting exact Shapley values and pairwise interactions next to the raw
+rises.
+
+Our contributions are these.
+
+1. A three-source erasure game over the audio or the passages, the earlier text and the earlier words,
+   with exact Shapley values, pairwise interactions and three removal operators per source, implemented
+   in our released tool.
+2. A generated benchmark of long-form recordings built from LibriSpeech with long pauses of silence,
+   room tone, noise or bursts, in which every word of a Whisper transcript is labelled spoken, invented,
+   looped, copied or other by alignment to the known reference.
+3. A pre-registered test on held-out speakers against Whisper's own hallucination signals for four
+   model sizes, and the same design on two question-answering datasets with answer length and word
+   position controlled, with every pre-registered result reported, including the ones that fail.
 
 ## 2 Method
 
@@ -29,7 +57,8 @@ $$
 v(T) = S_w(\emptyset) - S_w(T), \qquad v(\emptyset) = 0 .
 $$
 
-All eight coalitions of a word are scored by the same forward pass, so their values are comparable.
+All eight coalitions of a word are scored by the same code on the same teacher-forced tokens, so their
+values are comparable.
 
 ### 2.2 Leave-one-out, Shapley values and interactions
 
@@ -204,3 +233,5 @@ machine, so a user's recordings stay with them.
 [12] Microsoft. Phi-4-Mini technical report: compact yet powerful multimodal language models via Mixture-of-LoRAs. arXiv:2503.01743, 2025.
 
 [13] M. Grabisch, J.-L. Marichal and M. Roubens. Equivalent representations of set functions. Mathematics of Operations Research 25(2):157-178, 2000.
+
+[14] J. Li, W. Monroe and D. Jurafsky. Understanding neural networks through representation erasure. arXiv:1612.08220, 2016.
