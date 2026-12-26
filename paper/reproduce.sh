@@ -10,14 +10,15 @@ if [ "${1:-}" = "--check" ]; then
   T=$(mktemp -d)
   trap 'rm -rf "$T"' EXIT
   mkdir -p "$T/rebuilt" "$T/committed"
-  git archive HEAD | tar -x -C "$T/rebuilt"
-  git archive HEAD paper | tar -x -C "$T/committed"
+  C=$(git rev-parse --short HEAD)
+  git archive "$C" | tar -x -C "$T/rebuilt"
+  git archive "$C" paper | tar -x -C "$T/committed"
   (cd "$T/rebuilt" && PY="$PY" sh paper/reproduce.sh > "$T/rebuild.log" 2>&1) || { tail -20 "$T/rebuild.log"; exit 1; }
   if diff -r "$T/committed/paper/results" "$T/rebuilt/paper/results" > "$T/diff.txt" \
      && { [ ! -d "$T/committed/paper/figures" ] || diff -r "$T/committed/paper/figures" "$T/rebuilt/paper/figures" >> "$T/diff.txt"; } \
      && { [ ! -f "$T/committed/paper/draft.md" ] || diff "$T/committed/paper/draft.md" "$T/rebuilt/paper/draft.md" >> "$T/diff.txt"; } \
      && { [ ! -f "$T/committed/paper/claims_ledger.md" ] || diff "$T/committed/paper/claims_ledger.md" "$T/rebuilt/paper/claims_ledger.md" >> "$T/diff.txt"; }; then
-    echo "reproduce check: every file under paper/results and paper/figures rebuilt byte-identical from $(git rev-parse --short HEAD)"
+    echo "reproduce check: every file under paper/results and paper/figures rebuilt byte-identical from $C"
   else
     echo "reproduce check: files differ"; head -40 "$T/diff.txt"; exit 1
   fi
