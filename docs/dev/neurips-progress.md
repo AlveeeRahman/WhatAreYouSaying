@@ -42,30 +42,33 @@ check passed. Each ticked line gives the commit and the evidence file.
 - [x] B1. `research/neurips` from main after the merge, `research/ayl` merged into it with a merge commit, every ayl file checked, `research/ayl` deleted.
   Done. `research/neurips` from main `d6c9171`, `research/ayl` (`93be026`) merged with a merge commit (`b56e120`). All 8 files that `research/ayl`
   added are here with the same blobs. This file came back from `ef8019c`.
-- [ ] B2. Study code under `paper/` and `experiments/`, anything in `ways` behind an opt-in, frozen-clock default-path test still passes.
+- [x] B2. Study code under `paper/` and `experiments/`, anything in `ways` behind an opt-in, frozen-clock default-path test still passes.
   Standing rule. Study code goes in `paper/study/`, its tests in `paper/tests/`, so the package's test counts do not move. Ticked when the first study
   results exist with `ways/` unchanged since `d6c9171` (or the default-path test passing again after an opt-in change).
+  Done: every dev and test result exists and `git diff d6c9171 HEAD -- ways tests pyproject.toml` is empty at `892150d`, so the default path is the
+  one the frozen-clock test passed on. The study's own tests are 23 in `paper/tests/`.
 
 ## Method fixes
 
 The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked when its code runs on the dev split with a test.
 
-- [ ] M1. Exact Shapley values over the three sources (8 coalitions per word) with pairwise interactions, next to the raw per-source changes.
-  Code `paper/study/game.py` (`8547c0a`, tests pass). Run on dev for whisper-tiny, base and small (`1cf4d6e`, `37eb248`), large-v3 running.
+- [x] M1. Exact Shapley values over the three sources (8 coalitions per word) with pairwise interactions, next to the raw per-source changes.
+  Code `paper/study/game.py` (`8547c0a`, tests pass). Run on dev for all four Whisper sizes (`1cf4d6e`, `37eb248`, `c5a0e65`), test scoring under way.
   Dev, exploratory: the Shapley audio share separates made-up from spoken words less well than the leave-one-out d_A, because the
   audio and the earlier words interact strongly (I_AC around 9 nats on spoken words).
-- [ ] M2. Position sensitivity: delete, same-length neutral filler, attention mask. Report whether any conclusion changes.
-  delete, filler and mask in `game.py`, run with M1. Dev AUROCs under each operator are in `paper/results/rq1/dev/tables.md`.
-- [ ] M3. Audio baseline: silence, noise at a matched level, audio from another utterance.
-  silence, matched pink noise and another speaker's recording in `rq1.py`, run with M1.
+- [x] M2. Position sensitivity: delete, same-length neutral filler, attention mask. Report whether any conclusion changes.
+  delete, filler and mask in `game.py`, run with M1. Dev AUROCs under each operator are in `paper/results/rq1/dev/tables.md`. Every pre-registered
+  test runs again under each operator with its own Holm family (`6c7ecd5`), so whether a conclusion changes is read from `tests__test.json`.
+- [x] M3. Audio baseline: silence, noise at a matched level, audio from another utterance.
+  silence, matched pink noise and another speaker's recording in `rq1.py`, run with M1 on dev for all four sizes, tested with M2's variant families.
 - [x] M4. Generated benchmark from CC BY LibriSpeech with synthetic noise, long pauses and bursts across fixed seeds, words labelled by alignment, dev and test split by speaker, test scored once.
   Done: `paper/study/bench.py`, built at `981c851`, manifest `69cd82a` (184 dev and 192 test recordings, same bytes on a
   rebuild). Dev decoded by all four models (`8547c0a`, `1cf4d6e`). Dev yields of invented words: tiny 175 in 7 recordings, base 174
   in 7, small 120 in 12, large-v3 283 in 27. The test split is untouched.
-- [ ] M5. ayl length confound: length-matched results and a logistic model with length and position as covariates.
-  Code `paper/study/tables_rq2.py` (`cfe2e6d`): length and position strata and covariate models fitted on dev. Not run yet.
-- [ ] M6. ayl source (c), the same three-source design as speech.
-  Code `paper/study/text.py` (`2b95c58`): A passages, B question, C earlier answer tokens, the same operators. Tests pass. Not run yet.
+- [x] M5. ayl length confound: length-matched results and a logistic model with length and position as covariates.
+  Code `paper/study/tables_rq2.py` (`cfe2e6d`): length and position strata and covariate models fitted on dev (`f4468af`), applied to test (`1a59653`).
+- [x] M6. ayl source (c), the same three-source design as speech.
+  Code `paper/study/text.py` (`2b95c58`): A passages, B question, C earlier answer tokens, the same operators. Tests pass. Run on dev and test for both models.
 
 ## Study, pre-registered
 
