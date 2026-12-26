@@ -11,10 +11,11 @@ final results, and every pointer is checked before submission.
    `paper/draft.md`, which points to the result file and line behind it. PENDING the draft.
 
 2. **Limitations.** Does the paper discuss the limitations of the work performed by the authors?
-   Answer: [Yes]. The Limitations section of `paper/draft.md` covers the synthetic benchmark (inserted
-   pauses in read speech), the number of recordings that hold each hallucination class, the proxy
-   scoring of RAG answers written by other models, and the dependence on how a source is taken away.
-   PENDING the draft.
+   Answer: [Yes]. Section 5 of `paper/draft.md` covers the synthetic benchmark (inserted pauses in read
+   speech), the word classes coming from alignment rules rather than human judgement, the dependence of
+   every number on how a source is taken away (with every operator variant reported), the scoring of RAG
+   answers by models other than the ones that wrote them, and the number of recordings that hold each
+   hallucination class setting the precision. Results-specific limits are added with the Results.
 
 3. **Theory assumptions and proofs.** For each theoretical result, does the paper provide the full set of
    assumptions and a complete (and correct) proof?
@@ -62,9 +63,10 @@ final results, and every pointer is checked before submission.
 
 10. **Broader impacts.** Does the paper discuss both potential positive societal impacts and negative
     societal impacts of the work performed?
-    Answer: [Yes]. The Broader impact section of `paper/draft.md` discusses use in auditing transcripts in
-    settings such as clinical dictation, and the risk that a per-word score is read as a verdict on a word
-    rather than a measurement of what the model relied on. PENDING the draft.
+    Answer: [Yes]. Section 6 of `paper/draft.md` discusses the use of a per-word measure to direct a human
+    check of a transcript or an answer, in settings such as clinical dictation, and the misuse of reading a
+    low score as proof of a hallucination or a high score as proof of accuracy. It notes that the tool runs
+    on the user's own machine, so recordings stay with the user.
 
 11. **Safeguards.** Does the paper describe safeguards that have been put in place for responsible
     release of data or models that have a high risk for misuse?
