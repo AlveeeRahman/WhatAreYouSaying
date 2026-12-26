@@ -1,10 +1,9 @@
 # Pre-registration
 
-DRAFT, not yet frozen. Drafts are committed while the dev runs go on, so the history shows what was
-fixed when. The version that counts is the one at the commit recorded as frozen in
-`docs/dev/neurips-progress.md`, with its SHA-256, made before any test-split result exists. Nothing in
-it changes after that commit. Everything here was chosen on the dev split or before it. The design and
-its reasons are in `paper/design.md`.
+FROZEN. Drafts were committed while the dev runs went on, so the history shows what was fixed when.
+This version was committed before any test-split result existed, and its commit and SHA-256 are
+recorded in `docs/dev/neurips-progress.md`. Nothing in it changes after that commit. Everything here was
+chosen on the dev split or before it. The design and its reasons are in `paper/design.md`.
 
 ## 1. Research questions
 
@@ -31,7 +30,9 @@ its reasons are in `paper/design.md`.
 * **Scored words.** Every non-spoken word and up to 20 spoken words per window by a seeded draw
   (`paper/study/rq1.py`, seed 8301).
 * **The test split is decoded and scored once**, by the code at the commit that freezes this file or a
-  later commit that changes no file under `paper/study/` except to add analysis code.
+  later commit that changes no file under `paper/study/` except to add analysis code. A step that fails
+  before it writes its result is run again and the failure is reported. A result that has been written
+  is never run again.
 
 ## 3. Models
 
@@ -131,7 +132,10 @@ That is eight tests. The p-values are one-sided, from a cluster bootstrap over R
 HaluEval questions with 10,000 resamples and seed 8201, computed as in section 5. A hypothesis whose
 Holm-adjusted p is 0.05 or more did not hold, and is reported as such with its statistic and interval.
 The plain AUROC of every score, the AUROC within length and position strata, the average precision and
-the operator variants are reported next to the tests and are not tested.
+the operator variants are reported next to the tests and are not tested. On dev, log length alone
+separates HaluEval's hallucinated answers from its right ones almost perfectly
+(`paper/results/rq2/dev/tables.md`), so H6 on HaluEval asks for a gain over a strong length model. It
+stays as written.
 
 ## 10. One family of tests
 
@@ -141,9 +145,9 @@ The tested hypotheses of sections 5 and 9 form one Holm family at α = 0.05, adj
 
 ## 11. Sanity checks
 
-On whisper-base and dev data only, run before this file is frozen (`paper/study/sanity.py`): cascading
-model-parameter randomisation after Adebayo et al. (2018), and deletion and insertion curves of the
-earlier-text map and the WAYS patch map. The pass rule for the randomisation was committed in `2c36630`
+On whisper-base and dev data only, run before this file was frozen (`paper/study/sanity.py`, results in
+`paper/results/sanity/tables.md`): cascading model-parameter randomisation after Adebayo et al. (2018),
+and deletion and insertion curves of the earlier-text map and the WAYS patch map. The pass rule for the randomisation was committed in `2c36630`
 before the check ran: a score passes when its Spearman correlation with the trained model's scores is
 below 0.5 once the whole decoder is re-initialised. A score that fails is reported as failing, and the
 RQ1 and RQ2 tests stay as written.
