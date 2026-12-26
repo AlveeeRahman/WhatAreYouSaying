@@ -118,7 +118,7 @@ def _reinit(module, gen):
 
 
 def randomise(n=20):
-    state = code_state()
+    state, t0 = code_state(), time.time()
     be = _backend()
     silence = be.proc.feature_extractor(np.zeros(30 * SR, np.float32), sampling_rate=SR, return_tensors="pt").input_features.to(be.device)
     wins = _windows(be, n)
@@ -146,12 +146,12 @@ def randomise(n=20):
     write_json(OUT / "randomise.json", dict(model=MODEL, n_windows=len(wins), n_words=int(sum(len(w) for w in words)), init=INIT,
                                             windows=[[w["recording"], w["window"]] for w in wins], curve=curve))
     provenance(OUT / "provenance__randomise.json", state, models={MODEL: REVISIONS[MODEL]}, seeds={"operators": SEEDS["operators"]},
-               extra=dict(step="sanity randomise", n=n))
+               extra=dict(step="sanity randomise", n=n, wall_seconds=time.time() - t0))
 
 
 @torch.no_grad()
 def textmap(n=20, words_per_window=5):
-    state = code_state()
+    state, t0 = code_state(), time.time()
     be = _backend()
     wins = _windows(be, n, need_prompt=True)
     rng = np.random.default_rng(SEEDS["operators"])
@@ -191,7 +191,7 @@ def textmap(n=20, words_per_window=5):
         print(win["recording"], win["window"], len(pick), "words", flush=True)
     write_json(OUT / "textmap.json", dict(model=MODEL, fractions=FRACTIONS, n_random=N_RANDOM, words_per_window=words_per_window, words=out))
     provenance(OUT / "provenance__textmap.json", state, models={MODEL: REVISIONS[MODEL]}, seeds={"operators": SEEDS["operators"]},
-               extra=dict(step="sanity textmap", n=n))
+               extra=dict(step="sanity textmap", n=n, wall_seconds=time.time() - t0))
 
 
 def erase_sets(wav, grid, sets, n_iter=3):
@@ -219,7 +219,7 @@ def audiomap(n=20):
     from ways.attribution import explain
     from ways.erasure import PatchGrid
 
-    state = code_state()
+    state, t0 = code_state(), time.time()
     be = _backend()
     rng = np.random.default_rng(SEEDS["operators"])
     utts = [u for r in bench.load("dev") for u in r["utterances"]]
@@ -255,7 +255,7 @@ def audiomap(n=20):
         print(u["uid"], len(att.pieces), "tokens", flush=True)
     write_json(OUT / "audiomap.json", dict(model=MODEL, fractions=AUDIO_FRACTIONS, n_random=N_RANDOM, tokens=out))
     provenance(OUT / "provenance__audiomap.json", state, models={MODEL: REVISIONS[MODEL]}, seeds={"operators": SEEDS["operators"]},
-               extra=dict(step="sanity audiomap", n=n))
+               extra=dict(step="sanity audiomap", n=n, wall_seconds=time.time() - t0))
 
 
 if __name__ == "__main__":
