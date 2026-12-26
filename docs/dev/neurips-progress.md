@@ -73,6 +73,9 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
 - [ ] S2. RQ1 speech on the held-out split: whisper-tiny, base, small, large-v3 at pinned revisions, baselines (surprisal, entropy, average log-probability, no-speech probability, compression ratio), AUROC and AP per class with cluster-bootstrap 95% intervals over clips.
 - [ ] S3. RQ2 text: three-source design on RAG answers, RAGTruth only if its licence allows, one more dataset, two open model families, no gated access.
 - [ ] S4. Deletion and insertion curves, model-randomisation sanity check (Adebayo et al. 2018, read first).
+  Code `paper/study/sanity.py` (randomise, textmap, audiomap on whisper-base and dev data) and `paper/study/sanity_tables.py`
+  (`2c36630`). The pass rule (Spearman below 0.5 once the whole decoder is re-initialised) was committed in `2c36630`, before
+  any sanity run. Queued on the GPU behind the large-v3 dev scoring, then the RQ2 dev runs.
 - [ ] S5. Holm correction across the pre-registered tests, every result reported, exploratory work labelled.
 - [ ] S6. `paper/reproduce.sh` regenerates every table and figure from committed raw results, provenance on every result file, total GPU hours recorded.
   Mechanism in place (`537a76f`): `paper/reproduce.sh` rebuilds every table, `--check` compares with HEAD byte for byte, and
@@ -83,6 +86,7 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
 
 - [ ] N1. `paper/checklist.md`: every item of the latest NeurIPS checklist answered with a pointer to its evidence.
 - [ ] N2. `paper/draft.md` with a claims ledger covering every number.
+  Renderer and ledger (`34d9482`), facts file (`9cee975`), method and setup sections (`fcbfc4c`): 18 numbers, all cited, none typed.
 - [ ] N3. Every reference checked at its primary source and marked read in full or in part.
 - [ ] N4. `paper/make_anon_zip.sh`, the zip scanned for names, URLs, accounts and sites, scan log committed, nothing uploaded.
   Script in place (`bd00e35`), first scan clean (70 files). Ticked when the final archive is built and its scan log committed.
@@ -113,3 +117,9 @@ Choices and their reasons, in order.
    repository because the cases contain non-commercial audio.
 9. The pre-registered primary score for RQ1 is the audio's leave-one-out rise, WAYS 1.0.0's `d_audio`, because on dev it separated
    every class better than the Shapley audio share. The Shapley values are reported with every result, not tested.
+10. The sanity checks run on dev only, as `paper/design.md` section 7 says. They check the method, not a hypothesis on held-out
+    data, so they need no test split. Their pass rule was committed before they ran, so it was not set after seeing them.
+11. The draft is rendered from `paper/draft.src.md`. Each number is a citation into a committed result file, and the renderer
+    refuses a citation it cannot resolve and lists any digit typed outside one. Setup numbers come from `paper/results/facts.json`,
+    which reads the constants from the study code itself, so the draft cannot drift from the code.
+
