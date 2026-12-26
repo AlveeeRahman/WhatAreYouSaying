@@ -111,6 +111,8 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
   final result or the draft is needed. Licences and gating of the six models read from the Hub at their pinned commits:
   Whisper (four sizes) and Qwen3-4B Apache-2.0, Phi-4-mini-instruct MIT, none gated. No NeurIPS 2027 call yet.
   Items 2, 6 and 10 updated to the written sections (`4914af3`, `1db5e56`). Items 1 and 8 wait for the final results.
+  Rechecked 2026-12-26 at 12:55: still no NeurIPS 2027 call. The NeurIPS Foundation post of 2026-12-15 ("Our Continued
+  Support for OpenReview", blog.neurips.cc) says the 2027 submission fee will be announced before the 2027 call.
 - [ ] N2. `paper/draft.md` with a claims ledger covering every number.
   Renderer and ledger (`34d9482`), facts file (`9cee975`), method and setup sections (`fcbfc4c`): 18 numbers, all cited, none typed.
   Setup section 3.4 (text) with the RQ2 item counts in `facts.json`: 25 numbers, all cited, none typed.
