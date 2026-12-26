@@ -102,10 +102,11 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
   Deletion and insertion curves done (`22d3d07`): ranked beats seeded random orders for both maps, earlier-text deletion area
   0.412 nats [0.214, 0.613], WAYS patch map 2.464 [2.250, 2.674], insertion areas negative with intervals below 0.
   Both reruns byte-identical to the first runs, and every sanity provenance now records its wall time (`509765e`, `e50258c`).
-- [ ] S5. Holm correction across the pre-registered tests, every result reported, exploratory work labelled.
+- [x] S5. Holm correction across the pre-registered tests, every result reported, exploratory work labelled.
   Holm over the one family of RQ1 and RQ2 in `paper/results/tests__test.json` (`0752ba0`): 26 of 38 tested hold at 0.05, six
   RQ1 tests not testable. Per variant: noise 20 of 30 hold with 1 conclusion changed, other 22 of 38 with 4 changed, filler and
-  mask 26 of 38 with none changed. Ticked when the draft reports every one of them.
+  mask 26 of 38 with none changed. The draft reports every one: Appendix A of `paper/draft.md` lists all 44 tests with
+  their id, difference, interval, raw and Holm p (`70f39c1`), and section 4 names each failure. Entropy is marked exploratory.
 - [ ] S6. `paper/reproduce.sh` regenerates every table and figure from committed raw results, provenance on every result file, total GPU hours recorded.
   Mechanism in place (`537a76f`): `paper/reproduce.sh` rebuilds every table, `--check` compares with HEAD byte for byte, and
   `paper/reproduce_clean.sh` runs that in a fresh venv of `paper/requirements.txt`. First check on the dev tables: byte-identical.
@@ -113,16 +114,21 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
 
 ## NeurIPS readiness
 
-- [ ] N1. `paper/checklist.md`: every item of the latest NeurIPS checklist answered with a pointer to its evidence.
+- [x] N1. `paper/checklist.md`: every item of the latest NeurIPS checklist answered with a pointer to its evidence.
   Draft `paper/checklist.md`: all 16 items of the NeurIPS 2026 checklist answered with pointers, PENDING marks where a
   final result or the draft is needed. Licences and gating of the six models read from the Hub at their pinned commits:
   Whisper (four sizes) and Qwen3-4B Apache-2.0, Phi-4-mini-instruct MIT, none gated. No NeurIPS 2027 call yet.
   Items 2, 6 and 10 updated to the written sections (`4914af3`, `1db5e56`). Items 1 and 8 wait for the final results.
   Rechecked 2026-12-26 at 12:55: still no NeurIPS 2027 call. The NeurIPS Foundation post of 2026-12-15 ("Our Continued
   Support for OpenReview", blog.neurips.cc) says the 2027 submission fee will be announced before the 2027 call.
-- [ ] N2. `paper/draft.md` with a claims ledger covering every number.
+  Items 1, 2 and 8 filled from the final results (`fd0362f`), no PENDING left, every file pointer checked to exist and
+  every section pointer checked against `paper/draft.md`, `paper/prereg.md` and `paper/design.md`.
+- [x] N2. `paper/draft.md` with a claims ledger covering every number.
   Renderer and ledger (`34d9482`), facts file (`9cee975`), method and setup sections (`fcbfc4c`): 18 numbers, all cited, none typed.
   Setup section 3.4 (text) with the RQ2 item counts in `facts.json`: 25 numbers, all cited, none typed.
+  Results 4.1 and Appendix A (`70f39c1`), abstract (`b503f4d`), compute statement and results limits (`fd0362f`): 426
+  numbers, all cited, 0 stray digits. Ledger file lines were wrong for paths through lists, fixed and every row checked
+  (`644fc42`). hall-hunter on the final draft is under G1.
 - [ ] N3. Every reference checked at its primary source and marked read in full or in part.
   Shapley 1953 read in full as RAND P-295 (`19ae1b8`). Grabisch and Roubens 1999 is closed (Springer 503, Unpaywall: no open
   copy), so the draft takes the interaction index from Grabisch, Marichal and Roubens 2000 (read in part) and names 1993 and 1999
