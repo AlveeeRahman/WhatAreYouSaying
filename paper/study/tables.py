@@ -42,17 +42,21 @@ def load(split, model):
     return stats.add_game(d)
 
 
-def _fast_boot(groups, y, scores, n, seed):
-    """AUROC of each score on n cluster resamples. groups: cluster label per row."""
+def _fast_boot(groups, y, scores, n, seed, ap=False):
+    """AUROC of each score on n cluster resamples, and with ap=True also its average precision on the same
+    resamples, returned as a second dict. groups: cluster label per row. The resamples do not depend on ap."""
     rng = np.random.default_rng(seed)
     codes, uniq = pd.factorize(groups)
     rows_of = [np.where(codes == i)[0] for i in range(len(uniq))]
     out = {k: np.empty(n) for k in scores}
+    out_ap = {k: np.empty(n) for k in scores}
     for b in range(n):
         idx = np.concatenate([rows_of[i] for i in rng.integers(len(rows_of), size=len(rows_of))])
         for k, s in scores.items():
             out[k][b] = stats.auroc(s[idx], y[idx])
-    return out
+            if ap:
+                out_ap[k][b] = stats.average_precision(s[idx], y[idx])
+    return (out, out_ap) if ap else out
 
 
 def rq1(split, n_boot=2000):
@@ -78,17 +82,19 @@ def rq1(split, n_boot=2000):
                 mres["classes"][cls] = entry
                 continue
             scores = {k: f(sub, "primary").to_numpy(np.float64) for k, f in {**BASELINES, **SOURCE_SCORES}.items()}
-            boot = _fast_boot(sub.recording.to_numpy(), y, scores, n_boot, SEEDS["bootstrap"])
+            boot, boot_ap = _fast_boot(sub.recording.to_numpy(), y, scores, n_boot, SEEDS["bootstrap"], ap=True)
             for k, s in scores.items():
                 entry["scores"][k] = dict(auroc=stats.auroc(s, y), auroc_ci=stats.interval(boot[k]), ap=stats.average_precision(s, y),
+                                          ap_ci=stats.interval(boot_ap[k]),
                                           minus={b: dict(diff=stats.auroc(s, y) - stats.auroc(scores[b], y),
                                                          ci=stats.interval(boot[k] - boot[b]), p=stats.one_sided_p(boot[k] - boot[b]))
                                                  for b in BASELINES if b != k})
             mres["classes"][cls] = entry
             lines += [f"### {cls} against spoken ({entry['n_positive']} words in {n_pos_rec} recordings, {entry['n_spoken']} spoken)", "",
-                      "| score | AUROC [95 % CI] | AP |", "|---|---|---|"]
+                      "| score | AUROC [95 % CI] | AP [95 % CI] |", "|---|---|---|"]
             for k, e in entry["scores"].items():
-                lines.append(f"| {k} | {e['auroc']:.3f} [{e['auroc_ci'][0]:.3f}, {e['auroc_ci'][1]:.3f}] | {e['ap']:.3f} |")
+                lines.append(f"| {k} | {e['auroc']:.3f} [{e['auroc_ci'][0]:.3f}, {e['auroc_ci'][1]:.3f}] | "
+                             f"{e['ap']:.3f} [{e['ap_ci'][0]:.3f}, {e['ap_ci'][1]:.3f}] |")
             lines.append("")
             sens = {}
             for v in game.VARIANTS:
