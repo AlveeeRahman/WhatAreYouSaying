@@ -1,6 +1,6 @@
 # WAYS NeurIPS brief: report
 
-Brief of 2026-12-25, worked from `research/neurips` after the 1.0.0 merge. The step by step record with every
+Brief of 2026-12-25. Phase A was worked on `release/v1.0.0` up to the 1.0.0 merge, everything after it on `research/neurips`. The step by step record with every
 check line is `docs/dev/neurips-progress.md`. Check logs stay in `logs/neurips/` (not committed, they hold
 machine paths), and each line below names the committed file that carries the result.
 
@@ -10,11 +10,11 @@ PENDING marks a step still running. It is replaced before this report is called 
 
 | step | status | commit and evidence |
 |---|---|---|
-| N3. References checked at their primary source | **done in part.** Three sources were not read in full. Holm 1979 is checked by its citation details only, no open copy could be reached. Grabisch and Roubens 1999 is closed (the publisher returned an error and Unpaywall lists no open copy), so the draft takes the interaction index from Grabisch, Marichal and Roubens 2000, read in part, and names the 1999 paper only as the origin of the axioms. Murofushi and Soneda 1993 is not read and is cited only as named in the 2000 paper | `paper/refs/references.md` (status per entry), `19ae1b8` |
-| A5. Fresh clone of main, `make test` | **done by another route.** `git clone` is blocked in this session, so the fresh copy of main is `git archive d6c9171` into an empty folder. `make test` passed there (86) with `ways` 1.0.0 imported from that tree. GitHub records the merge commit under the account that ran `gh`, not Mr Pirate, because a merge made on GitHub takes the account's name | `logs/neurips/A5-main-test.log` (local), merge commit `d6c9171` |
-| A4. README in main's style | done, with two hall-hunter findings kept on purpose: the Limitations line stays under the rule against lists of untested cases, and the CI badge stays with the header | `374e7e9`, figures by `experiments/readme_figures.py` |
+| N3. References checked at their primary source | **done in part.** Three cited sources were not read at all, and several others only in part (the status of each is in `paper/refs/references.md`). Holm 1979 is checked by its citation details only, no open copy could be reached. Grabisch and Roubens 1999 is closed (the publisher returned an error and Unpaywall lists no open copy), so the draft takes the interaction index from Grabisch, Marichal and Roubens 2000, read in part, and names the 1999 paper only as the origin of the axioms. Murofushi and Soneda 1993 is not read and is cited only as named in the 2000 paper | `paper/refs/references.md` (status per entry), `19ae1b8` |
+| A5. Fresh clone of main, `make test` | **done by another route.** `git clone` is blocked in this session, so the fresh copy of main is `git archive d6c9171` into an empty folder. `make test` passed there (86) with `ways` 1.0.0 imported from that tree. GitHub records the merge commit under the account that ran `gh`, not Mr Pirate, because a merge made on GitHub takes the account's name | `logs/neurips/A5-main-test.log` (local, 86 passed), merge commit `d6c9171` |
+| A4. README in main's style | done, with two hall-hunter findings kept on purpose: the Limitations line stays under the brief's rule against lists of known gaps or untested cases in public docs, and the CI badge stays with the header | `374e7e9`, figures by `experiments/readme_figures.py` |
 | S6. `paper/reproduce.sh` byte-identical in a clean environment | PENDING (runs on the final results) | `paper/reproduce.sh`, `paper/reproduce_clean.sh` |
-| N4. Anonymised zip and scan log | PENDING (final build). Dry run on `99f2db8`: 133 files, 16 gzip members, clean | `paper/make_anon_zip.sh`, `paper/results/anon_scan.log` |
+| N4. Anonymised zip and scan log | PENDING (final build). The dry run after `6d29813` (133 files, 16 gzip members) was clean, its log not committed | `paper/make_anon_zip.sh`, `paper/results/anon_scan.log` |
 | A1. Frozen clock, `make test-default-path` | done: 4 of 4 pass with every byte compared, `seconds` included | `b3db092`, `tests/test_default_path.py` |
 | A2. Fix 3 described as a measurement | done, no change needed | `b3db092` |
 | A3. Full check list at one head | done at `cea2a9a` | progress file, `logs/neurips/checks-A3/` (local) |
@@ -38,8 +38,8 @@ PENDING marks a step still running. It is replaced before this report is called 
 
 ## What the study shows
 
-Speech. On the test split, 26 of the 38 pre-registered tests that the data allowed held after Holm. The results
-differ a lot by class.
+Speech. On the test split, 19 of the 30 speech tests that the data allowed held after Holm (26 of 38 over both
+studies, in one family). The results differ a lot by class.
 
 Spoken words are the reference class. They keep a clear share of audio support and a large interaction between the
 audio and the earlier words, but by leave-one-out the earlier words have the largest rise for most of them (9,436 of
@@ -56,15 +56,17 @@ invented words in too few recordings to test.
 
 Looped words are the clearest result. The audio support separated them from spoken words in all four models
 (0.979 for whisper-large-v3, against 0.687 for surprisal), and H1 and H2 held in all four. Whisper's compression
-ratio comes close (0.973), so the audio support is not much better than that signal here. H3, a gain over the five
+ratio comes close (0.973 for whisper-large-v3) and was slightly ahead of the audio support in whisper-tiny and
+whisper-base, where H2 held only because of its margin. H3, a gain over the five
 baselines together, held in whisper-base and whisper-large-v3 only.
 
 Copied words come out like loops on H1, which held in all four models (0.948 against 0.509 for surprisal in
-whisper-large-v3). H2 held only in whisper-small, because the compression ratio (0.932 in whisper-large-v3) is too
-close for the others. H3 held in whisper-tiny, base and small, not in whisper-large-v3.
+whisper-large-v3). H2 held only in whisper-small. The compression ratio was the best baseline for copies in every model. In
+whisper-tiny and whisper-large-v3 the audio support was above it (0.948 against 0.932 in whisper-large-v3) but the
+interval of the difference included zero, and in whisper-base the compression ratio was ahead. H3 held in whisper-tiny, base and small, not in whisper-large-v3.
 
-How the audio or text is taken away changes little. With a filler or an attention mask in place of deletion the
-same 26 tests hold. Matched noise in place of silence changes one conclusion (whisper-tiny's H3 for invented words
+How the audio or text is taken away changes little. The filler and the mask act on text only, so in speech they
+cannot change the audio support or the tests, and the eight text tests kept their conclusions under both. Matched noise in place of silence changes one conclusion (whisper-tiny's H3 for invented words
 holds). Audio from another utterance changes four, each from holding to failing. Source: `paper/results/tests__test.json`,
 `paper/results/rq1/test/tables.md`, Appendix A of `paper/draft.md`.
 
@@ -80,7 +82,7 @@ the model's own uncertainty. Source: `paper/results/rq2/test/tests.json` and `ta
 
 ## Choices, and why
 
-The sixteen choices of the progress file's log, in the same order and with the same numbers, apply here. In short:
+The sixteen choices of the progress file's log apply here, each with its choice number. In short:
 
 1. The progress file started on `release/v1.0.0` and left it before the final checks (choices 1 and 6).
 2. Check logs stay out of the repository because they hold machine paths (choice 2).
@@ -91,7 +93,7 @@ The sixteen choices of the progress file's log, in the same order and with the s
 7. The dev split paused for 47 minutes for a tester's two windows, analysed outside the repository (choice 8).
 8. The RQ1 primary score is the audio's leave-one-out rise, chosen on dev before the freeze (choice 9).
 9. The sanity checks run on dev only, with their pass rule committed first (choice 10).
-10. The draft is rendered from cited numbers, and the renderer refuses a typed digit (choice 11).
+10. The draft is rendered from cited numbers, and the renderer lists any typed digit, of which there are none (choice 11).
 11. One Holm family over both questions, and the likelihood-ratio test replaced by the held-out AUROC difference (choice 12).
 12. The RQ1 hypotheses stayed as drafted after large-v3's dev results went against the score for invented words (choice 13).
 13. The HaluEval answer-level test stayed as written after length alone reached 0.981 on dev (choice 14).

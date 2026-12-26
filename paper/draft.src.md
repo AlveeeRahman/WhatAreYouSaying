@@ -1,7 +1,8 @@
 # Where does a word come from? Three-source attribution of hallucinated words in speech recognition and retrieval-augmented generation
 
-Draft. This file is the source: every number is a citation that `paper/study/render.py` fills in from a
-committed result file, and `paper/claims_ledger.md` lists each one. Sections still to be written say so.
+Draft. Every number is a citation in `paper/draft.src.md` that `paper/study/render.py` fills in from a
+committed result file, and `paper/claims_ledger.md` lists each one. A related-work section and a conclusion
+are not written yet.
 
 ## Abstract
 
@@ -15,9 +16,11 @@ speech with inserted pauses and noise, split by speaker, with every word labelle
 reference, and on RAGTruth and HaluEval, under a pre-registration committed before the test split was
 decoded. The audio's leave-one-out support separated looped and copied words from spoken words in all four
 Whisper models and beat token surprisal, with AUROCs of {{rq1/test/tables.json:models.whisper-large-v3.classes.loop.scores.neg_d_A.auroc|.3f}} and
-{{rq1/test/tables.json:models.whisper-large-v3.classes.copy.scores.neg_d_A.auroc|.3f}} for whisper-large-v3. For invented words it fell below surprisal
+{{rq1/test/tables.json:models.whisper-large-v3.classes.copy.scores.neg_d_A.auroc|.3f}} for whisper-large-v3. For invented words in whisper-large-v3 it fell below surprisal
 ({{rq1/test/tables.json:models.whisper-large-v3.classes.invented.scores.neg_d_A.auroc|.3f}} against {{rq1/test/tables.json:models.whisper-large-v3.classes.invented.scores.surprisal.auroc|.3f}}), though it
-still added to a model of the five baselines. Taking the source with the largest leave-one-out rise as the source of
+still added to a model of the five baselines. In whisper-tiny it was above surprisal, but with invented words in only
+{{rq1/test/tables.json:models.whisper-tiny.classes.invented.n_recordings_with|d}} recordings none of its tests held after correction, and the other two models invented words in too
+few recordings to test. Taking the source with the largest leave-one-out rise as the source of
 a word did not separate the classes. On RAGTruth the passage support added to answer length and word
 position, though entropy, in an exploratory comparison, added as much. Of the {{tests__test.json:n_tested|d}} pre-registered tests that the data allowed,
 {{tests__test.json:n_holds|d}} held after Holm correction.
@@ -45,7 +48,7 @@ rises.
 Our contributions are these.
 
 1. A three-source erasure game over the audio or the passages, the earlier text and the earlier words,
-   with exact Shapley values, pairwise interactions and three removal operators per source. Its
+   with exact Shapley values, pairwise interactions and three or four removal operators per source. Its
    leave-one-out audio support is the measure our released tool reports.
 2. A generated benchmark of long-form recordings built from LibriSpeech with long pauses of silence,
    room tone, noise or bursts, in which every word of a Whisper transcript is labelled spoken, invented,
@@ -106,7 +109,8 @@ primary and vary each in a sensitivity analysis.
 * Text sources. The primary operator deletes the tokens. Because the decoder has learned positions,
   deletion shifts every later position, so we also replace the tokens with the same number of a neutral
   filler token (a single space), keeping positions, and hide them with the attention mask, keeping both
-  positions and tokens.
+  positions and tokens. The one exception is the position that predicts the word's first token: it would
+  read its own token, so under the mask that token becomes the filler.
 * Audio. The primary operator replaces the window with digital silence. Long stretches without speech are
   associated with Whisper hallucinations [1], so silence is not a neutral reference. We also replace the
   window with pink noise at the level of its own speech, and with audio of another speaker from the same
@@ -115,7 +119,7 @@ primary and vary each in a sensitivity analysis.
 ### 2.4 Scores for a word
 
 The primary score is $-d_A$, minus the rise in surprisal when the audio alone is taken away, which is the
-measurement our released tool reports. A low value means the word does not need the audio. We report
+measurement our released tool reports. A high value, a small rise, means the word does not need the audio. We report
 $-\phi_A$, $\phi_B$, $\phi_C$ and $-I_{AC}$ next to it.
 
 ## 3 Setup
@@ -193,7 +197,8 @@ so words of one recording stay together. The pre-registered tests and their Holm
 when at least {{facts.json:constants.tables.tests_min_recordings|d}} test recordings hold it. Results
 outside the pre-registration are marked exploratory.
 
-Every GPU run used one {{compute.json:steps.0.gpu|}} GPU and wrote its wall time to its provenance record. The
+Every run behind the reported results used one {{compute.json:steps.0.gpu|}} GPU and wrote its wall time to its
+provenance record. The
 runs behind the reported results took {{compute.json:gpu_hours|.1f}} GPU hours, summed in
 `paper/results/compute.json`. Runs repeated only to confirm a result and development runs whose outputs
 were replaced are not in that total, so the project as a whole used more.
@@ -242,14 +247,17 @@ The pre-registered reading of the pilot, that the source with the largest leave-
 word came from, does not separate the classes. For whisper-large-v3 the earlier words had the largest rise
 for {{rq1/test/tables.json:models.whisper-large-v3.lean.spoken.C|d}} of the {{rq1/test/tables.json:models.whisper-large-v3.classes.invented.n_spoken|d}} spoken words and for {{rq1/test/tables.json:models.whisper-large-v3.lean.invented.C|d}} of the {{rq1/test/tables.json:models.whisper-large-v3.classes.invented.n_positive|d}} invented
 words. The Shapley values in `paper/figures/rq1_shapley__test.svg` show why. Earlier words carry most of
-the surprisal of every word in every class. The audio's share is smaller, and it is what differs between
+the surprisal of most words in every class. The audio's share is smaller, and it is what differs between
 the classes: spoken words keep some of it, along with a large interaction between audio and earlier words,
 while invented, looped and copied words keep little of either. The audio's Shapley value separates the classes less well than its leave-one-out rise, with an AUROC
 of {{rq1/test/tables.json:models.whisper-large-v3.classes.invented.scores.neg_phi_A.auroc|.3f}} for invented words in whisper-large-v3 against {{rq1/test/tables.json:models.whisper-large-v3.classes.invented.scores.neg_d_A.auroc|.3f}}.
 
-How a source is taken away changes few conclusions (`paper/figures/rq1_operators__test.svg`). With a
-filler of the same length or an attention mask in place of deletion, in both studies, {{tests__test.json:sensitivity.filler.n_holds|d}} and
-{{tests__test.json:sensitivity.mask.n_holds|d}} of the {{tests__test.json:sensitivity.filler.n_tested|d}} tests held, the same tests as with the primary operators. Noise at a
+How a source is taken away changes few conclusions (`paper/figures/rq1_operators__test.svg`). The filler
+and the mask change only how text is taken away. In speech they leave the audio support and the baselines
+as they are, so the speech tests cannot change under them. Only the scores that take text away move. For
+invented words in whisper-large-v3, the AUROC of the audio's Shapley value was {{rq1/test/tables.json:models.whisper-large-v3.sensitivity.invented.filler.neg_phi_A|.3f}} with the filler,
+against {{rq1/test/tables.json:models.whisper-large-v3.sensitivity.invented.primary.neg_phi_A|.3f}} with deletion. In the text study, where they do act on the passages, the same tests held under
+each, {{tests__test.json:sensitivity.filler.n_holds|d}} and {{tests__test.json:sensitivity.mask.n_holds|d}} of the {{tests__test.json:sensitivity.filler.n_tested|d}} in the whole family. For the audio itself, noise at a
 matched level in place of silence changed one conclusion: whisper-tiny's H3 for invented words held. Audio
 from another utterance changed four, each from holding to not holding: H2 for loops in whisper-base and
 whisper-small, H2 for copies in whisper-small, and H3 for loops in whisper-large-v3.
@@ -270,7 +278,7 @@ positive under the filler, mask and other operators (the variant rows of `rq2/te
 After Holm across both studies, seven of the eight text tests held. The answer-level test on RAGTruth
 for Qwen3-4B did not: its raw p-value was {{tests__test.json:tests.38.p|.4f}} and its adjusted one {{tests__test.json:tests.38.p_holm|.3f}}.
 
-The gain over length and surprisal is not a gain over every signal the model offers. Entropy, which the
+The gain over length and, at word level, surprisal is not a gain over every signal the model offers. Entropy, which the
 pre-registration did not compare, did as well with the same covariates: its word-level AUROC was
 {{rq2/test/tables.json:results.ragtruth/Qwen3-4B.word.scores.cov+entropy.auroc|.3f}} for Qwen3-4B and {{rq2/test/tables.json:results.ragtruth/Phi-4-mini-instruct.word.scores.cov+entropy.auroc|.3f}} for Phi-4-mini, against
 {{rq2/test/tables.json:results.ragtruth/Qwen3-4B.word.scores.cov+neg_d_A.auroc|.3f}} and {{rq2/test/tables.json:results.ragtruth/Phi-4-mini-instruct.word.scores.cov+neg_d_A.auroc|.3f}} for the passage support. At answer level on
@@ -283,8 +291,11 @@ On whisper-base and development data, we re-initialised the model's weights from
 down to the encoder's input, after Adebayo et al. [2], and scored the same {{sanity/tables.json:randomise.n_words|d}}
 words in {{sanity/tables.json:randomise.n_windows|d}} windows after each step. A score passes when its Spearman
 correlation with the trained model's scores falls below {{sanity/tables.json:randomise.rho_pass|.1f}} once the whole
-decoder is random, a threshold committed before the check ran. Every score passed. The largest
-correlation at that point was {{sanity/tables.json:randomise.after_decoder.rho_d_A|.3f}}, for the audio's leave-one-out rise.
+decoder is random, a threshold committed before the check ran. Every score passed. The largest signed
+correlation at that point was {{sanity/tables.json:randomise.after_decoder.rho_d_A|.3f}}, for the audio's leave-one-out rise. The rule tests the signed
+scores. Their sizes kept more of their order for the earlier text, with Spearman correlations of the absolute
+values of {{sanity/randomise.json:curve.6.rho_abs_d_B|.3f}} for $d_B$ and {{sanity/randomise.json:curve.6.rho_abs_phi_B|.3f}} for $\phi_B$. A window that opens a recording has no earlier text, so
+its words score zero on $B$ under both models, which makes the sizes agree for those words.
 
 Deletion and insertion curves [15] ask whether a map ranks first the inputs the model relies on. For the
 earlier-text map, deleting the top-ranked tokens raised a word's surprisal by
@@ -312,7 +323,8 @@ by a subset of the recordings, so the number of those recordings, not the number
 precise its estimate is. On the test split whisper-base and whisper-small invented words in too few recordings for
 the pre-registered tests, so what we report for invented words rests on whisper-tiny and whisper-large-v3.
 In the text study entropy matched the passage support once length and position were controlled, so the
-gain we report is over length, position and surprisal, not over every signal the model offers.
+gain we report is over length and position, and over surprisal at word level, not over every signal the
+model offers.
 
 ## 6 Broader impact
 
@@ -320,10 +332,11 @@ A per-word measure of what a model relied on can help a person who checks a tran
 answer decide where to look first, in settings such as clinical dictation where an invented sentence is
 costly. The measure does not say whether a word is true. A word with little audio support can still be
 right, and a word the audio supports can still be wrong. The score should direct a human check and never
-stand in for one, and reading a low score as proof of a hallucination, or a high score as proof of
+stand in for one, and reading low support as proof of a hallucination, or high support as proof of
 accuracy, would misuse it. The study uses public read speech and public question-answering data, fits
-no model except small logistic models over the scores, and our released tool runs on the user's own
-machine, so a user's recordings stay with them.
+no model except small logistic models over the scores. The measure needs the model's weights, so it runs
+with our released tool's local backends, and a user's recordings stay on their machine. The tool's other
+backend sends audio to a server the user names.
 
 ## References
 
