@@ -153,6 +153,10 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
   robustness although in speech they cannot change the tests. Fixed in `bf20681`, along with the sign of the primary score,
   the mask's filled position, the absolute sanity correlations, the privacy line, branch history, reference status and
   the N4 dry run. One finding needs code: the prereg and the brief promise AP intervals and `tables.py` had none.
+  AP intervals added from the same resamples (`078129a`), every other value unchanged. A second hall-hunter pass on what
+  changed since `1b846db`: about 75 claims, no wrong number, six minor overstatements (GPU-run wording, Holm p of speech
+  tests moving under filler and mask, number words, N4 wording, the merge commit's author, four references unread), all
+  fixed, and the stale citation count in the N2 row.
 
 ## Log
 

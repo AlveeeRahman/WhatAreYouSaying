@@ -1,7 +1,8 @@
 # Where does a word come from? Three-source attribution of hallucinated words in speech recognition and retrieval-augmented generation
 
-Draft. Every number is a citation in `paper/draft.src.md` that `paper/study/render.py` fills in from a
-committed result file, and `paper/claims_ledger.md` lists each one. A related-work section and a conclusion
+Draft. Every number written in digits is a citation in `paper/draft.src.md` that `paper/study/render.py` fills in
+from a committed result file, and `paper/claims_ledger.md` lists each one. Counts written as words were checked
+against the same files. A related-work section and a conclusion
 are not written yet.
 
 ## Abstract
@@ -197,7 +198,7 @@ so words of one recording stay together. The pre-registered tests and their Holm
 when at least 5 test recordings hold it. Results
 outside the pre-registration are marked exploratory.
 
-Every run behind the reported results used one NVIDIA RTX 4000 Ada Generation GPU and wrote its wall time to its
+Every GPU run behind the reported results used one NVIDIA RTX 4000 Ada Generation GPU and wrote its wall time to its
 provenance record. The
 runs behind the reported results took 23.1 GPU hours, summed in
 `paper/results/compute.json`. Runs repeated only to confirm a result and development runs whose outputs
@@ -254,7 +255,9 @@ of 0.743 for invented words in whisper-large-v3 against 0.890.
 
 How a source is taken away changes few conclusions (`paper/figures/rq1_operators__test.svg`). The filler
 and the mask change only how text is taken away. In speech they leave the audio support and the baselines
-as they are, so the speech tests cannot change under them. Only the scores that take text away move. For
+as they are, so the speech statistics, intervals and raw p-values cannot change under them. Their
+Holm-adjusted p-values still move with the text tests in the same family, and no speech conclusion changed.
+Only the scores that take text away move. For
 invented words in whisper-large-v3, the AUROC of the audio's Shapley value was 0.884 with the filler,
 against 0.743 with deletion. In the text study, where they do act on the passages, the same tests held under
 each, 26 and 26 of the 38 in the whole family. For the audio itself, noise at a

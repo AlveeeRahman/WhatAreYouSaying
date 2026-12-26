@@ -10,7 +10,7 @@ PENDING marks a step still running. It is replaced before this report is called 
 
 | step | status | commit and evidence |
 |---|---|---|
-| N3. References checked at their primary source | **done in part.** Three cited sources were not read at all, and several others only in part (the status of each is in `paper/refs/references.md`). Holm 1979 is checked by its citation details only, no open copy could be reached. Grabisch and Roubens 1999 is closed (the publisher returned an error and Unpaywall lists no open copy), so the draft takes the interaction index from Grabisch, Marichal and Roubens 2000, read in part, and names the 1999 paper only as the origin of the axioms. Murofushi and Soneda 1993 is not read and is cited only as named in the 2000 paper | `paper/refs/references.md` (status per entry), `19ae1b8` |
+| N3. References checked at their primary source | **done in part.** Four cited sources were not read: three because no copy could be reached, and the LibriSpeech paper, whose dataset page was read. Several others were read only in part (the status of each is in `paper/refs/references.md`). Holm 1979 is checked by its citation details only, no open copy could be reached. Grabisch and Roubens 1999 is closed (the publisher returned an error and Unpaywall lists no open copy), so the draft takes the interaction index from Grabisch, Marichal and Roubens 2000, read in part, and names the 1999 paper only as the origin of the axioms. Murofushi and Soneda 1993 is not read and is cited only as named in the 2000 paper | `paper/refs/references.md` (status per entry), `19ae1b8` |
 | A5. Fresh clone of main, `make test` | **done by another route.** `git clone` is blocked in this session, so the fresh copy of main is `git archive d6c9171` into an empty folder. `make test` passed there (86) with `ways` 1.0.0 imported from that tree. GitHub records the merge commit under the account that ran `gh`, not Mr Pirate, because a merge made on GitHub takes the account's name | `logs/neurips/A5-main-test.log` (local, 86 passed), merge commit `d6c9171` |
 | A4. README in main's style | done, with two hall-hunter findings kept on purpose: the Limitations line stays under the brief's rule against lists of known gaps or untested cases in public docs, and the CI badge stays with the header | `374e7e9`, figures by `experiments/readme_figures.py` |
 | S6. `paper/reproduce.sh` byte-identical in a clean environment | PENDING (runs on the final results) | `paper/reproduce.sh`, `paper/reproduce_clean.sh` |
@@ -30,8 +30,8 @@ PENDING marks a step still running. It is replaced before this report is called 
 | S2. RQ1 speech on the test split | done: all four Whisper models scored once from clean commits, AUROC and AP per class with 95% intervals over recordings. whisper-base and whisper-small had invented words in too few test recordings (4 and 3) for the tests, as the pre-registration allows | decodes `4577dda`, scores tiny `0b89844`, base `42f3d96`, small `a88e051`, large-v3 `959d4d7`, tables `0752ba0`, `paper/results/rq1/test/tables.md` |
 | S5. Holm across the pre-registered tests | done: one family of 38 runnable tests over both questions, 26 hold at 0.05, every test listed in Appendix A of the draft | `0752ba0`, `70f39c1`, `paper/results/tests__test.json` |
 | N1. NeurIPS checklist | done: all 16 items of the 2026 checklist answered, every pointer checked | `fd0362f`, `paper/checklist.md` |
-| N2. Draft and claims ledger | done: abstract, method, setup, results, limitations, broader impact, 426 cited numbers and no typed digit. The ledger's file lines were wrong for paths through lists, fixed | `b503f4d`, `fd0362f`, `644fc42`, `paper/draft.md`, `paper/claims_ledger.md` |
-| N4. Anonymised zip and scan log | done. 160 files built from `f8a0362`, every pattern found in 0 files, not uploaded. `paper/reproduce.sh` inside an extracted copy rebuilt every result, figure and the draft byte-identical. The scan list's personal strings now live outside the repository (see Follow-ups) | `78d9c12`, `f8a0362`, `paper/results/anon_scan.log` |
+| N2. Draft and claims ledger | done: abstract, method, setup, results, limitations, broader impact, 431 cited numbers and no typed digit. The ledger's file lines were wrong for paths through lists, fixed | `b503f4d`, `fd0362f`, `644fc42`, `paper/draft.md`, `paper/claims_ledger.md` |
+| N4. Anonymised zip and scan log | done. 160 files built from `f8a0362`, every pattern found in 0 files, not uploaded. `paper/reproduce.sh` inside an extracted copy rebuilt every table, figure and the draft from the committed results, byte-identical. The scan list's personal strings now live outside the repository (see Follow-ups) | `78d9c12`, `f8a0362`, `paper/results/anon_scan.log` |
 | S3. RQ2 text on the test split | done: both models on RAGTruth and HaluEval, scored once from clean commits | `6ab92dd`, `559d254`, `2286364`, `bc4b2e1`, tables and tests `1a59653` |
 | S4. Deletion and insertion curves, randomisation check | done, pass rule committed before the runs | `2c36630`, `22d3d07`, `c5a0e65`, `paper/results/sanity/tables.md` |
 | G1. This report, hall-hunter, comparison with the brief | PENDING | this file |
@@ -66,7 +66,8 @@ whisper-tiny and whisper-large-v3 the audio support was above it (0.948 against 
 interval of the difference included zero, and in whisper-base the compression ratio was ahead. H3 held in whisper-tiny, base and small, not in whisper-large-v3.
 
 How the audio or text is taken away changes little. The filler and the mask act on text only, so in speech they
-cannot change the audio support or the tests, and the eight text tests kept their conclusions under both. Matched noise in place of silence changes one conclusion (whisper-tiny's H3 for invented words
+cannot change the audio support or the tests' statistics. The speech tests' Holm-adjusted p-values still move
+with the text tests in the same family, and no conclusion changed, speech or text, under either. Matched noise in place of silence changes one conclusion (whisper-tiny's H3 for invented words
 holds). Audio from another utterance changes four, each from holding to failing. Source: `paper/results/tests__test.json`,
 `paper/results/rq1/test/tables.md`, Appendix A of `paper/draft.md`.
 
@@ -115,7 +116,7 @@ The sixteen choices of the progress file's log apply here, each with its choice 
 Each point of the brief, in its order, with what was done. Anything not done as written says why.
 
 Section 0, how each loop runs. Done: the progress file lists every step of sections 2 to 6, each result is logged
-with its commit, every commit is by Mr Pirate and pushed, and the loop ended only in a state the brief allows.
+with its commit, every commit except the GitHub merge commit `d6c9171` is by Mr Pirate and pushed, and the loop ended only in a state the brief allows.
 
 Section 1, Pirate's decisions.
 - Frozen clock, package unchanged, every byte compared: done (A1).
@@ -157,6 +158,6 @@ byte for byte. The package's default output did not change. No other process nee
 held it. No test-split result was run again after it was seen. The AP intervals and the table fixes after the audit
 recompute summaries from the committed test scores and run no model.
 
-Section 9, rules. Kept: one author on every commit, only the two named branches, one change to main, no Actions,
+Section 9, rules. Kept: one author on every commit except that merge commit (see A5), only the two named branches, one change to main, no Actions,
 no token read or logged, one GPU run at a time, public docs in plain English with no em dashes or semicolons, the
 9 ms erasure bug untouched, the two users not named, Hermes not touched.
