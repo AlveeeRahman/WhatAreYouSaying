@@ -205,6 +205,26 @@ pre-registration did not compare, did as well with the same covariates: its word
 RAGTruth, mean entropy reached {{rq2/test/tables.json:results.ragtruth/Qwen3-4B.answer.scores.cov+mean_entropy.auroc|.3f}} for Qwen3-4B against
 {{rq2/test/tables.json:results.ragtruth/Qwen3-4B.answer.scores.cov+mean_neg_d_A.auroc|.3f}} for the passage support. This comparison is exploratory.
 
+### 4.3 Sanity checks
+
+On whisper-base and development data, we re-initialised the model's weights from the top of the decoder
+down to the encoder's input, after Adebayo et al. [2], and scored the same {{sanity/tables.json:randomise.n_words|d}}
+words in {{sanity/tables.json:randomise.n_windows|d}} windows after each step. A score passes when its Spearman
+correlation with the trained model's scores falls below {{sanity/tables.json:randomise.rho_pass|.1f}} once the whole
+decoder is random, a threshold committed before the check ran. Every score passed. The largest
+correlation at that point was {{sanity/tables.json:randomise.after_decoder.rho_d_A|.3f}}, for the audio's leave-one-out rise.
+
+Deletion and insertion curves [15] ask whether a map ranks first the inputs the model relies on. For the
+earlier-text map, deleting the top-ranked tokens raised a word's surprisal by
+{{sanity/tables.json:textmap.deletion.area|.3f}} nats more than deleting the same fraction in a random order, averaged over
+the fractions ({{facts.json:constants.stats.interval_level|.0%}} interval {{sanity/tables.json:textmap.deletion.area_ci.0|.3f}} to {{sanity/tables.json:textmap.deletion.area_ci.1|.3f}},
+{{sanity/tables.json:textmap.n|d}} words from {{sanity/tables.json:textmap.n_groups|d}} recordings). For the audio patch map of our
+released tool, erasing the top-ranked patches raised it by {{sanity/tables.json:audiomap.deletion.area|.3f}} nats more than
+random patches ({{sanity/tables.json:audiomap.deletion.area_ci.0|.3f}} to {{sanity/tables.json:audiomap.deletion.area_ci.1|.3f}},
+{{sanity/tables.json:audiomap.n|d}} tokens of {{sanity/tables.json:audiomap.n_groups|d}} utterances). Keeping only the top-ranked part
+left the surprisal lower than keeping a random part of the same size, with insertion areas of
+{{sanity/tables.json:textmap.insertion.area|.3f}} and {{sanity/tables.json:audiomap.insertion.area|.3f}} nats, both with intervals below zero.
+
 ## 5 Limitations
 
 The speech benchmark is read audiobook speech with pauses and noise inserted, so its hallucinations are
@@ -259,3 +279,5 @@ machine, so a user's recordings stay with them.
 [13] M. Grabisch, J.-L. Marichal and M. Roubens. Equivalent representations of set functions. Mathematics of Operations Research 25(2):157-178, 2000.
 
 [14] J. Li, W. Monroe and D. Jurafsky. Understanding neural networks through representation erasure. arXiv:1612.08220, 2016.
+
+[15] V. Petsiuk, A. Das and K. Saenko. RISE: randomized input sampling for explanation of black-box models. BMVC 2018.

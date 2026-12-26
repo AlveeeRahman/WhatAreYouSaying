@@ -205,6 +205,26 @@ pre-registration did not compare, did as well with the same covariates: its word
 RAGTruth, mean entropy reached 0.775 for Qwen3-4B against
 0.743 for the passage support. This comparison is exploratory.
 
+### 4.3 Sanity checks
+
+On whisper-base and development data, we re-initialised the model's weights from the top of the decoder
+down to the encoder's input, after Adebayo et al. [2], and scored the same 897
+words in 20 windows after each step. A score passes when its Spearman
+correlation with the trained model's scores falls below 0.5 once the whole
+decoder is random, a threshold committed before the check ran. Every score passed. The largest
+correlation at that point was 0.134, for the audio's leave-one-out rise.
+
+Deletion and insertion curves [15] ask whether a map ranks first the inputs the model relies on. For the
+earlier-text map, deleting the top-ranked tokens raised a word's surprisal by
+0.412 nats more than deleting the same fraction in a random order, averaged over
+the fractions (95% interval 0.214 to 0.613,
+96 words from 9 recordings). For the audio patch map of our
+released tool, erasing the top-ranked patches raised it by 2.464 nats more than
+random patches (2.250 to 2.674,
+543 tokens of 20 utterances). Keeping only the top-ranked part
+left the surprisal lower than keeping a random part of the same size, with insertion areas of
+-0.367 and -0.804 nats, both with intervals below zero.
+
 ## 5 Limitations
 
 The speech benchmark is read audiobook speech with pauses and noise inserted, so its hallucinations are
@@ -259,3 +279,5 @@ machine, so a user's recordings stay with them.
 [13] M. Grabisch, J.-L. Marichal and M. Roubens. Equivalent representations of set functions. Mathematics of Operations Research 25(2):157-178, 2000.
 
 [14] J. Li, W. Monroe and D. Jurafsky. Understanding neural networks through representation erasure. arXiv:1612.08220, 2016.
+
+[15] V. Petsiuk, A. Das and K. Saenko. RISE: randomized input sampling for explanation of black-box models. BMVC 2018.
