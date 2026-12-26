@@ -40,5 +40,6 @@ if has "paper/results/rq2/test/scores__*.csv.gz"; then
 fi
 if [ -f paper/study/sanity_tables.py ]; then $PY -m paper.study.sanity_tables; fi
 if [ -f paper/study/figures.py ]; then $PY -m paper.study.figures; fi
+$PY -m paper.study.facts
 if [ -f paper/draft.src.md ]; then $PY -m paper.study.render; fi
 echo "rebuilt the tables and figures from the committed results"
