@@ -153,7 +153,17 @@ To be written from the test-split tables.
 
 ## 5 Limitations
 
-To be written with the results.
+The speech benchmark is read audiobook speech with pauses and noise inserted, so its hallucinations are
+the ones such gaps provoke. Spontaneous speech, accents and real recording conditions may give other
+kinds, and a score that separates the classes here need not separate them there. The classes come from
+alignment rules, not from human judgement, so a word the rules call invented may be a fair guess at speech
+the reference lacks. How a source is taken away is a choice of the method, not a property of the model,
+and every number depends on it. We therefore report every operator variant next to the primary one. In
+the text study the answers were written by other systems and scored by two open models, so a score
+measures what the scoring model needs from the passages, not what the writing model used. The intervals
+resample recordings, RAGTruth sources and HaluEval questions. Each hallucination class in speech is held
+by a subset of the recordings, so the number of those recordings, not the number of words, sets how
+precise its estimate is.
 
 ## 6 Broader impact
 
