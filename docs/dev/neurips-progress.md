@@ -78,6 +78,9 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
   Code `paper/study/sanity.py` (randomise, textmap, audiomap on whisper-base and dev data) and `paper/study/sanity_tables.py`
   (`2c36630`). The pass rule (Spearman below 0.5 once the whole decoder is re-initialised) was committed in `2c36630`, before
   any sanity run. Queued on the GPU behind the large-v3 dev scoring, then the RQ2 dev runs.
+  Randomisation done (`c5a0e65`, `paper/results/sanity/tables.md`): every signed Spearman correlation is below 0.5 once the
+  decoder is re-initialised (largest 0.134, for d_A), so every score passes. The checks did not store their wall time, so
+  `6af744e` adds it and randomise and textmap are queued to run again after the RQ2 dev runs, with the outputs compared.
 - [ ] S5. Holm correction across the pre-registered tests, every result reported, exploratory work labelled.
 - [ ] S6. `paper/reproduce.sh` regenerates every table and figure from committed raw results, provenance on every result file, total GPU hours recorded.
   Mechanism in place (`537a76f`): `paper/reproduce.sh` rebuilds every table, `--check` compares with HEAD byte for byte, and
@@ -130,3 +133,6 @@ Choices and their reasons, in order.
     before any RQ2 score existed, so the dev runs cannot have shaped them. `paper/design.md` had planned a likelihood-ratio test
     for the covariate gain. It was dropped for the held-out AUROC difference, because frozen dev-fitted models leave no nested fit to
     compare on the test split.
+13. With large-v3 in the dev tables, its invented words are separated less well by −d_A (AUROC 0.894) than by surprisal (0.918)
+    or entropy (0.928), while −d_A leads for its loops and copies. The RQ1 hypotheses stay as drafted. Changing them after
+    seeing which model and class favour the score would be tuning the tests to the dev data.
