@@ -1,5 +1,5 @@
 {
- "gpu_hours": 1.287,
+ "gpu_hours": 9.292,
  "steps": [
   {
    "file": "rq1/dev/provenance__whisper-base__decode.json",
@@ -18,6 +18,12 @@
    "step": "decode",
    "gpu": "NVIDIA RTX 4000 Ada Generation",
    "seconds": 956.798015832901
+  },
+  {
+   "file": "rq1/dev/provenance__whisper-large-v3__scores.json",
+   "step": "rq1 scores",
+   "gpu": "NVIDIA RTX 4000 Ada Generation",
+   "seconds": 28817.974299907684
   },
   {
    "file": "rq1/dev/provenance__whisper-small__decode.json",
