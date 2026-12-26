@@ -45,8 +45,8 @@ rises.
 Our contributions are these.
 
 1. A three-source erasure game over the audio or the passages, the earlier text and the earlier words,
-   with exact Shapley values, pairwise interactions and three removal operators per source, implemented
-   in our released tool.
+   with exact Shapley values, pairwise interactions and three removal operators per source. Its
+   leave-one-out audio support is the measure our released tool reports.
 2. A generated benchmark of long-form recordings built from LibriSpeech with long pauses of silence,
    room tone, noise or bursts, in which every word of a Whisper transcript is labelled spoken, invented,
    looped, copied or other by alignment to the known reference.
@@ -193,6 +193,11 @@ so words of one recording stay together. The pre-registered tests and their Holm
 when at least {{facts.json:constants.tables.tests_min_recordings|d}} test recordings hold it. Results
 outside the pre-registration are marked exploratory.
 
+Every GPU run used one {{compute.json:steps.0.gpu|}} GPU and wrote its wall time to its provenance record. The
+runs behind the reported results took {{compute.json:gpu_hours|.1f}} GPU hours, summed in
+`paper/results/compute.json`. Runs repeated only to confirm a result and development runs whose outputs
+were replaced are not in that total, so the project as a whole used more.
+
 ## 4 Results
 
 ### 4.1 Speech
@@ -304,7 +309,10 @@ the text study the answers were written by other systems and scored by two open 
 measures what the scoring model needs from the passages, not what the writing model used. The intervals
 resample recordings, RAGTruth sources and HaluEval questions. Each hallucination class in speech is held
 by a subset of the recordings, so the number of those recordings, not the number of words, sets how
-precise its estimate is.
+precise its estimate is. On the test split whisper-base and whisper-small invented words in too few recordings for
+the pre-registered tests, so what we report for invented words rests on whisper-tiny and whisper-large-v3.
+In the text study entropy matched the passage support once length and position were controlled, so the
+gain we report is over length, position and surprisal, not over every signal the model offers.
 
 ## 6 Broader impact
 

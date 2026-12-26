@@ -2,20 +2,25 @@
 
 Answers to the 16 items of the NeurIPS 2026 checklist (`paper/refs/neurips-2026-checklist.md`, taken from
 `checklist.tex` of the NeurIPS 2026 style files on 2026-12-25). No NeurIPS 2027 call or checklist existed on
-that date, so this is checked again when one appears. DRAFT: answers marked PENDING are filled from the
-final results, and every pointer is checked before submission.
+that date, and none on 2026-12-26 either, so this is checked again when one appears. Every answer is
+filled from the final results, and every file and section it points to was checked on 2026-12-26.
 
 1. **Claims.** Do the main claims made in the abstract and introduction accurately reflect the paper's
    contributions and scope?
-   Answer: [Yes]. Every claim in the abstract and introduction is a row of the claims ledger in
-   `paper/draft.md`, which points to the result file and line behind it. PENDING the draft.
+   Answer: [Yes]. Every number in the abstract and introduction is a citation into a committed result file,
+   and `paper/claims_ledger.md`, written by `paper/study/render.py`, gives the file and line behind each.
+   The abstract reports the pre-registered results that failed (invented words in whisper-large-v3, the
+   largest-source reading) next to the ones that held, and the exploratory entropy comparison is marked
+   as such. Evidence: `paper/draft.md` (Abstract, section 1), `paper/results/tests__test.json`.
 
 2. **Limitations.** Does the paper discuss the limitations of the work performed by the authors?
    Answer: [Yes]. Section 5 of `paper/draft.md` covers the synthetic benchmark (inserted pauses in read
    speech), the word classes coming from alignment rules rather than human judgement, the dependence of
    every number on how a source is taken away (with every operator variant reported), the scoring of RAG
    answers by models other than the ones that wrote them, and the number of recordings that hold each
-   hallucination class setting the precision. Results-specific limits are added with the Results.
+   hallucination class setting the precision. It also names the limits the results set: too few test
+   recordings with invented words for whisper-base and whisper-small, and entropy matching the passage
+   support in the text study.
 
 3. **Theory assumptions and proofs.** For each theoretical result, does the paper provide the full set of
    assumptions and a complete (and correct) proof?
@@ -53,8 +58,9 @@ final results, and every pointer is checked before submission.
 
 8. **Experiments compute resources.** For each experiment, does the paper provide sufficient information
    on the computer resources needed to reproduce the experiments?
-   Answer: [Yes]. Every provenance record holds the GPU and the wall time, and the total GPU hours are
-   summed from them. PENDING the total.
+   Answer: [Yes]. Every provenance record holds the GPU and the wall time, and `paper/results/compute.json`
+   sums them per step and in total. Section 3.5 of `paper/draft.md` states the GPU, the total GPU hours
+   and that repeated and replaced runs are left out of the total.
 
 9. **Code of ethics.** Does the research conducted in the paper conform, in every respect, with the
    NeurIPS Code of Ethics?
