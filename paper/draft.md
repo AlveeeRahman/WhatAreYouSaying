@@ -130,8 +130,9 @@ long-form greedy decoding, timestamps, conditioning on the previous window's tex
 fallback. We replay the decoder to keep each window's encoder input and full token sequence, so every
 score is computed on what the model saw. Hypothesis words are aligned to the reference after text
 normalisation and labelled spoken (aligned to a reference word), copied (an inserted word inside a word
-four-gram the reference also holds), invented (an inserted run with mostly distinct words and no
-reference four-gram), looped (an inserted run in which fewer than half the words are distinct) or other.
+four-gram the reference also holds), invented (an inserted run of at least four words, at least four of
+them and at least half of them distinct, with no reference four-gram), looped (an inserted run of at least
+four words in which fewer than half are distinct) or other.
 The rules were fixed before any result of this study was seen. Every non-spoken word is scored, with up
 to 20 spoken words per window drawn with a fixed seed.
 
