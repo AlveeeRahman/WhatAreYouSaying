@@ -21,3 +21,25 @@
 
 Spearman correlation with the trained model's scores. A score passes when its correlation is below 0.5 once the whole decoder is re-initialised.
 
+## Deletion and insertion, earlier-text map (96 items from 9 recordings)
+
+| fraction | 0 | 0.05 | 0.1 | 0.2 | 0.3 | 0.5 | 0.75 | 1 |
+|---|---|---|---|---|---|---|---|---|
+| deletion, ranked | -0.00 | 0.60 | 0.66 | 0.79 | 0.88 | 0.89 | 0.81 | 0.39 |
+| deletion, random | -0.00 | 0.03 | 0.07 | 0.14 | 0.22 | 0.40 | 0.49 | 0.39 |
+| insertion, ranked | 0.39 | 0.01 | -0.03 | -0.06 | -0.09 | -0.10 | -0.11 | -0.00 |
+| insertion, random | 0.39 | 0.43 | 0.45 | 0.49 | 0.50 | 0.44 | 0.26 | -0.00 |
+
+Area between the ranked and the random deletion curve: 0.412 nats [0.214, 0.613]. Insertion: -0.367 [-0.593, -0.154].
+
+## Deletion and insertion, WAYS patch map (543 items from 20 uids)
+
+| fraction | 0 | 0.01 | 0.02 | 0.05 | 0.1 | 0.2 |
+|---|---|---|---|---|---|---|
+| deletion, ranked | 0.00 | 2.00 | 2.64 | 3.39 | 3.71 | 3.87 |
+| deletion, random | 0.00 | 0.01 | 0.03 | 0.08 | 0.18 | 0.53 |
+| insertion, ranked | 4.99 | 4.98 | 4.85 | 4.35 | 3.47 | 2.40 |
+| insertion, random | 4.99 | 5.00 | 5.00 | 5.01 | 5.00 | 4.87 |
+
+Area between the ranked and the random deletion curve: 2.464 nats [2.250, 2.674]. Insertion: -0.804 [-0.897, -0.703].
+

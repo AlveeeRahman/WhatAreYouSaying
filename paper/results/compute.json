@@ -1,5 +1,5 @@
 {
- "gpu_hours": 9.292,
+ "gpu_hours": 9.715,
  "steps": [
   {
    "file": "rq1/dev/provenance__whisper-base__decode.json",
@@ -48,6 +48,12 @@
    "step": "rq1 scores",
    "gpu": "NVIDIA RTX 4000 Ada Generation",
    "seconds": 411.32462525367737
+  },
+  {
+   "file": "sanity/provenance__audiomap.json",
+   "step": "sanity audiomap",
+   "gpu": "NVIDIA RTX 4000 Ada Generation",
+   "seconds": 1521.6028788089752
   }
  ]
 }
