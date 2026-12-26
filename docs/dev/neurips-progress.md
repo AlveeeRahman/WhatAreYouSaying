@@ -72,6 +72,8 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
 - [ ] S1. `paper/prereg.md` written, hall-hunter run, committed, commit and file hash recorded before any test-split run.
   RQ1 sections drafted on dev. RQ2 sections (8 and 9), the joint Holm family (10) and the sanity rule (11) drafted and committed
   before any RQ2 score existed, with their test code (`tables_rq2.tests`, `family.py`). Not frozen yet.
+  hall-hunter pass on the draft: every claim checked against the code and the result files. One finding, section 7 promised
+  the tests under every operator variant and the code ran the primary operators only. Fixed in `6c7ecd5`.
 - [ ] S2. RQ1 speech on the held-out split: whisper-tiny, base, small, large-v3 at pinned revisions, baselines (surprisal, entropy, average log-probability, no-speech probability, compression ratio), AUROC and AP per class with cluster-bootstrap 95% intervals over clips.
 - [ ] S3. RQ2 text: three-source design on RAG answers, RAGTruth only if its licence allows, one more dataset, two open model families, no gated access.
 - [ ] S4. Deletion and insertion curves, model-randomisation sanity check (Adebayo et al. 2018, read first).
