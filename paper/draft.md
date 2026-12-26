@@ -157,7 +157,14 @@ To be written with the results.
 
 ## 6 Broader impact
 
-To be written with the results.
+A per-word measure of what a model relied on can help a person who checks a transcript or a generated
+answer decide where to look first, in settings such as clinical dictation where an invented sentence is
+costly. The measure does not say whether a word is true. A word with little audio support can still be
+right, and a word the audio supports can still be wrong. The score should direct a human check and never
+stand in for one, and reading a low score as proof of a hallucination, or a high score as proof of
+accuracy, would misuse it. The study uses public read speech and public question-answering data, fits
+no model except small logistic models over the scores, and our released tool runs on the user's own
+machine, so a user's recordings stay with them.
 
 ## References
 

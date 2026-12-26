@@ -37,10 +37,12 @@ final results, and every pointer is checked before submission.
 
 6. **Experimental setting/details.** Does the paper specify all the training and test details necessary
    to understand the results?
-   Answer: [Yes]. No model is trained except the two logistic combinations, whose features, regularisation
-   and class weights are in `paper/prereg.md`, fitted on the dev split only and frozen in
-   `paper/results/rq1/dev/combined.json`. The dev and test splits are by speaker (speech) and by source or
-   question (text).
+   Answer: [Yes]. No model is trained except small logistic models over the scores: the RQ1 combinations
+   (baselines with and without the primary score) and the RQ2 covariate models (length and position with
+   and without each score). Their features, regularisation and class weights are in `paper/prereg.md`
+   (sections 5 and 8). They are fitted on the dev split only and frozen in
+   `paper/results/rq1/dev/combined.json` and `paper/results/rq2/dev/covariates.json`. The dev and test
+   splits are by speaker (speech), by RAGTruth's own split and by question (text).
 
 7. **Experiment statistical significance.** Does the paper report error bars suitably and correctly
    defined or other appropriate information about the statistical significance of the experiments?
