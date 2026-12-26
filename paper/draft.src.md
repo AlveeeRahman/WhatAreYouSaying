@@ -180,7 +180,30 @@ outside the pre-registration are marked exploratory.
 
 ## 4 Results
 
-To be written from the test-split tables.
+### 4.1 Speech
+
+To be written when the whisper-large-v3 test scores are in.
+
+### 4.2 Text
+
+On its own, the passage support $-d_A$ separated hallucinated from supported RAGTruth words only weakly,
+with an AUROC of {{rq2/test/tables.json:results.ragtruth/Qwen3-4B.word.scores.neg_d_A.auroc|.3f}} for Qwen3-4B and {{rq2/test/tables.json:results.ragtruth/Phi-4-mini-instruct.word.scores.neg_d_A.auroc|.3f}} for Phi-4-mini. The
+pre-registered question is whether it adds to answer length and word position. In every tested
+comparison the difference was positive and its interval lay above zero. Added to the covariates it raised the word-level AUROC from {{rq2/test/tests.json:tests.0.auroc_reference|.3f}} to {{rq2/test/tests.json:tests.0.auroc|.3f}} for
+Qwen3-4B (difference {{rq2/test/tests.json:tests.0.statistic|+.3f}}, {{facts.json:constants.stats.interval_level|.0%}} interval {{rq2/test/tests.json:tests.0.ci.0|+.3f}} to {{rq2/test/tests.json:tests.0.ci.1|+.3f}}) and to {{rq2/test/tests.json:tests.12.auroc|.3f}} for
+Phi-4-mini ({{rq2/test/tests.json:tests.12.statistic|+.3f}}, {{rq2/test/tests.json:tests.12.ci.0|+.3f}} to {{rq2/test/tests.json:tests.12.ci.1|+.3f}}). With the same covariates it also beat surprisal, by
+{{rq2/test/tests.json:tests.1.statistic|+.3f}} ({{rq2/test/tests.json:tests.1.ci.0|+.3f}} to {{rq2/test/tests.json:tests.1.ci.1|+.3f}}) and {{rq2/test/tests.json:tests.13.statistic|+.3f}} ({{rq2/test/tests.json:tests.13.ci.0|+.3f}} to {{rq2/test/tests.json:tests.13.ci.1|+.3f}}). At answer level, the mean support over an
+answer's scored words added {{rq2/test/tests.json:tests.8.statistic|+.3f}} ({{rq2/test/tests.json:tests.8.ci.0|+.3f}} to {{rq2/test/tests.json:tests.8.ci.1|+.3f}}) and {{rq2/test/tests.json:tests.20.statistic|+.3f}} ({{rq2/test/tests.json:tests.20.ci.0|+.3f}} to {{rq2/test/tests.json:tests.20.ci.1|+.3f}}) to log length
+on RAGTruth. On HaluEval, where log length alone already reached {{rq2/test/tests.json:tests.24.auroc_reference|.3f}}, it added
+{{rq2/test/tests.json:tests.24.statistic|+.3f}} ({{rq2/test/tests.json:tests.24.ci.0|+.3f}} to {{rq2/test/tests.json:tests.24.ci.1|+.3f}}) and {{rq2/test/tests.json:tests.28.statistic|+.3f}} ({{rq2/test/tests.json:tests.28.ci.0|+.3f}} to {{rq2/test/tests.json:tests.28.ci.1|+.3f}}). Every one of these differences stayed
+positive under the filler, mask and other operators (the variant rows of `rq2/test/tests.json`).
+
+The gain over length and surprisal is not a gain over every signal the model offers. Entropy, which the
+pre-registration did not compare, did as well with the same covariates: its word-level AUROC was
+{{rq2/test/tables.json:results.ragtruth/Qwen3-4B.word.scores.cov+entropy.auroc|.3f}} for Qwen3-4B and {{rq2/test/tables.json:results.ragtruth/Phi-4-mini-instruct.word.scores.cov+entropy.auroc|.3f}} for Phi-4-mini, against
+{{rq2/test/tables.json:results.ragtruth/Qwen3-4B.word.scores.cov+neg_d_A.auroc|.3f}} and {{rq2/test/tables.json:results.ragtruth/Phi-4-mini-instruct.word.scores.cov+neg_d_A.auroc|.3f}} for the passage support. At answer level on
+RAGTruth, mean entropy reached {{rq2/test/tables.json:results.ragtruth/Qwen3-4B.answer.scores.cov+mean_entropy.auroc|.3f}} for Qwen3-4B against
+{{rq2/test/tables.json:results.ragtruth/Qwen3-4B.answer.scores.cov+mean_neg_d_A.auroc|.3f}} for the passage support. This comparison is exploratory.
 
 ## 5 Limitations
 

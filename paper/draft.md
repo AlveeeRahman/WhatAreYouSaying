@@ -180,7 +180,30 @@ outside the pre-registration are marked exploratory.
 
 ## 4 Results
 
-To be written from the test-split tables.
+### 4.1 Speech
+
+To be written when the whisper-large-v3 test scores are in.
+
+### 4.2 Text
+
+On its own, the passage support $-d_A$ separated hallucinated from supported RAGTruth words only weakly,
+with an AUROC of 0.619 for Qwen3-4B and 0.648 for Phi-4-mini. The
+pre-registered question is whether it adds to answer length and word position. In every tested
+comparison the difference was positive and its interval lay above zero. Added to the covariates it raised the word-level AUROC from 0.663 to 0.689 for
+Qwen3-4B (difference +0.027, 95% interval +0.017 to +0.038) and to 0.712 for
+Phi-4-mini (+0.050, +0.037 to +0.062). With the same covariates it also beat surprisal, by
++0.020 (+0.013 to +0.026) and +0.026 (+0.015 to +0.036). At answer level, the mean support over an
+answer's scored words added +0.046 (+0.007 to +0.084) and +0.065 (+0.029 to +0.101) to log length
+on RAGTruth. On HaluEval, where log length alone already reached 0.973, it added
++0.009 (+0.006 to +0.012) and +0.010 (+0.006 to +0.013). Every one of these differences stayed
+positive under the filler, mask and other operators (the variant rows of `rq2/test/tests.json`).
+
+The gain over length and surprisal is not a gain over every signal the model offers. Entropy, which the
+pre-registration did not compare, did as well with the same covariates: its word-level AUROC was
+0.689 for Qwen3-4B and 0.711 for Phi-4-mini, against
+0.689 and 0.712 for the passage support. At answer level on
+RAGTruth, mean entropy reached 0.775 for Qwen3-4B against
+0.743 for the passage support. This comparison is exploratory.
 
 ## 5 Limitations
 
