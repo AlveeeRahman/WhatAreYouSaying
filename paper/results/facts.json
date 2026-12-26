@@ -150,5 +150,35 @@
   },
   "recordings": 376,
   "speaker_overlap": 0
+ },
+ "text": {
+  "dev": {
+   "ragtruth": {
+    "answers": 200,
+    "hallucinated": 100,
+    "groups": 183,
+    "generators": 6
+   },
+   "halueval": {
+    "answers": 600,
+    "hallucinated": 300,
+    "groups": 300,
+    "generators": 1
+   }
+  },
+  "test": {
+   "ragtruth": {
+    "answers": 320,
+    "hallucinated": 160,
+    "groups": 138,
+    "generators": 6
+   },
+   "halueval": {
+    "answers": 2000,
+    "hallucinated": 1000,
+    "groups": 1000,
+    "generators": 1
+   }
+  }
  }
 }

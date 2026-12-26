@@ -20,5 +20,12 @@ Every number in `paper/draft.md`, where it comes from. Written by `paper/study/r
 | 92 | 3.92 | `paper/results/facts.json` | `bench.test.audio_hours` | 137 |
 | 93 | 2.58 | `paper/results/facts.json` | `bench.test.speech_hours` | 136 |
 | 106 | 20 | `paper/results/facts.json` | `constants.rq1.K_SPOKEN` | 46 |
-| 123 | 95% | `paper/results/facts.json` | `constants.stats.interval_level` | 59 |
-| 126 | 5 | `paper/results/facts.json` | `constants.tables.tests_min_recordings` | 56 |
+| 122 | 6 | `paper/results/facts.json` | `text.test.ragtruth.generators` | 160 |
+| 123 | 100 | `paper/results/facts.json` | `text.dev.ragtruth.hallucinated` | 158 |
+| 125 | 160 | `paper/results/facts.json` | `text.test.ragtruth.hallucinated` | 158 |
+| 128 | 300 | `paper/results/facts.json` | `text.dev.halueval.groups` | 165 |
+| 129 | 1000 | `paper/results/facts.json` | `text.test.halueval.groups` | 165 |
+| 133 | 40 | `paper/results/facts.json` | `constants.text.K_WORDS` | 62 |
+| 137 | 3 | `paper/results/facts.json` | `constants.tables_rq2.N_STRATA` | 79 |
+| 144 | 95% | `paper/results/facts.json` | `constants.stats.interval_level` | 59 |
+| 147 | 5 | `paper/results/facts.json` | `constants.tables.tests_min_recordings` | 56 |

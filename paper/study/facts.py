@@ -1,7 +1,7 @@
 """Counts of the benchmark and the constants of the design, in one file the draft can cite.
 
 The constants are read from the study code's own module-level assignments (parsed, not imported, so this
-runs without PyTorch), and the counts from the committed benchmark manifest. A number in the draft that
+runs without PyTorch), and the counts from the committed benchmark manifest and RQ2 item lists. A number in the draft that
 describes the setup cites paper/results/facts.json, so changing a constant in the code changes the draft.
 
 Usage: python -m paper.study.facts
@@ -74,8 +74,21 @@ def bench_counts():
     return out
 
 
+def text_counts():
+    out = {}
+    for split in ("dev", "test"):
+        out[split] = {}
+        for ds in ("ragtruth", "halueval"):
+            p = RESULTS / "rq2" / split / f"items__{ds}.json"
+            if p.exists():
+                r = json.loads(p.read_text())
+                out[split][ds] = dict(answers=len(r), hallucinated=sum(x["y"] for x in r), groups=len({x["group"] for x in r}),
+                                      generators=len({x["generator"] for x in r}))
+    return out
+
+
 def main():
-    write_json(RESULTS / "facts.json", dict(constants=constants(), bench=bench_counts()))
+    write_json(RESULTS / "facts.json", dict(constants=constants(), bench=bench_counts(), text=text_counts()))
 
 
 if __name__ == "__main__":

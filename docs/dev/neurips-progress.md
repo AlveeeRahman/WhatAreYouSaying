@@ -89,6 +89,7 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
 - [ ] N1. `paper/checklist.md`: every item of the latest NeurIPS checklist answered with a pointer to its evidence.
 - [ ] N2. `paper/draft.md` with a claims ledger covering every number.
   Renderer and ledger (`34d9482`), facts file (`9cee975`), method and setup sections (`fcbfc4c`): 18 numbers, all cited, none typed.
+  Setup section 3.4 (text) with the RQ2 item counts in `facts.json`: 25 numbers, all cited, none typed.
 - [ ] N3. Every reference checked at its primary source and marked read in full or in part.
 - [ ] N4. `paper/make_anon_zip.sh`, the zip scanned for names, URLs, accounts and sites, scan log committed, nothing uploaded.
   Script in place (`bd00e35`), first scan clean (70 files). Ticked when the final archive is built and its scan log committed.

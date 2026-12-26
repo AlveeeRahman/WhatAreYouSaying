@@ -115,7 +115,28 @@ window's text [6]. Each word takes its window's value.
 
 ### 3.4 Text
 
-To be written after the development runs of RQ2.
+The second study applies the same game to retrieval-augmented answers. Source A is the retrieved
+passages, B is the question and C is the answer's own earlier tokens. The answer is fixed and scored under
+teacher forcing by an open model through its chat template, so the scoring model reads an answer that
+another system wrote. RAGTruth [9] marks the spans of an answer that its passages do not support, in
+answers written by {{facts.json:text.test.ragtruth.generators|d}} language models. From its
+question-answering answers we draw {{facts.json:text.dev.ragtruth.hallucinated|d}} answers with a span and
+as many without from its training part for development, and all
+{{facts.json:text.test.ragtruth.hallucinated|d}} test answers with a span and as many without for testing.
+A word is hallucinated when it overlaps a span. HaluEval QA [10] pairs a supported and a hallucinated
+answer to the same question and knowledge passage. Its questions are split in two by a seeded
+permutation, and we draw {{facts.json:text.dev.halueval.groups|d}} development and
+{{facts.json:text.test.halueval.groups|d}} test questions. HaluEval has no word labels, so it is used at
+answer level only. Both datasets are released under the MIT licence.
+
+The scoring models are Qwen3-4B [11] and Phi-4-mini-instruct [12], from two open families with no gated
+access, at pinned revisions. Up to {{facts.json:constants.text.K_WORDS|d}} words per answer are scored,
+drawn with a fixed seed without looking at the labels. The operators are those of the speech study, with
+another item's passages in place of another speaker's audio. An answer's score is the mean over its
+scored words. A long answer has more room for an unsupported span, so every score is also reported within
+{{facts.json:constants.tables_rq2.N_STRATA|d}} strata of answer length (and of relative word position for
+words), and through logistic models with log length, relative position and their product as
+covariates. The strata edges and the models are fitted on development data and frozen.
 
 ### 3.5 Statistics
 
@@ -155,3 +176,11 @@ To be written with the results.
 [7] V. Panayotov, G. Chen, D. Povey and S. Khudanpur. LibriSpeech: an ASR corpus based on public domain audio books. ICASSP 2015, pp. 5206-5210.
 
 [8] T. Murofushi and S. Soneda. Techniques for reading fuzzy measures (III): interaction index. 9th Fuzzy System Symposium, pp. 693-696, Sapporo, 1993. In Japanese.
+
+[9] C. Niu, Y. Wu, J. Zhu, S. Xu, K. Shum, R. Zhong, J. Song and T. Zhang. RAGTruth: a hallucination corpus for developing trustworthy retrieval-augmented language models. ACL 2024, pp. 10862-10878.
+
+[10] J. Li, X. Cheng, W. X. Zhao, J.-Y. Nie and J.-R. Wen. HaluEval: a large-scale hallucination evaluation benchmark for large language models. EMNLP 2023, pp. 6449-6464.
+
+[11] Qwen Team. Qwen3 technical report. arXiv:2505.09388, 2025.
+
+[12] Microsoft. Phi-4-Mini technical report: compact yet powerful multimodal language models via Mixture-of-LoRAs. arXiv:2503.01743, 2025.
