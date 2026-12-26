@@ -141,6 +141,12 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
 ## Done gate
 
 - [ ] G1. `docs/dev/neurips-report.md` on `research/neurips`, compared line by line with the brief, hall-hunter on the report and the draft.
+  hall-hunter on `paper/draft.md` and the report at `1b846db`, run by a separate agent given the files and the result files,
+  not my conclusions: about 237 claims, 20 findings (3 major, 17 minor), no wrong number. Major: the report's speech count
+  was the two-study total, the abstract generalised large-v3's invented-word result, and filler and mask were framed as
+  robustness although in speech they cannot change the tests. Fixed in `bf20681`, along with the sign of the primary score,
+  the mask's filled position, the absolute sanity correlations, the privacy line, branch history, reference status and
+  the N4 dry run. One finding needs code: the prereg and the brief promise AP intervals and `tables.py` had none.
 
 ## Log
 
