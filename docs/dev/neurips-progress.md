@@ -102,8 +102,13 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
   Renderer and ledger (`34d9482`), facts file (`9cee975`), method and setup sections (`fcbfc4c`): 18 numbers, all cited, none typed.
   Setup section 3.4 (text) with the RQ2 item counts in `facts.json`: 25 numbers, all cited, none typed.
 - [ ] N3. Every reference checked at its primary source and marked read in full or in part.
+  Shapley 1953 read in full as RAND P-295 (`19ae1b8`). Grabisch and Roubens 1999 is closed (Springer 503, Unpaywall: no open
+  copy), so the draft takes the interaction index from Grabisch, Marichal and Roubens 2000 (read in part) and names 1993 and 1999
+  as the origin and the axioms. Holm 1979 checked by citation details only, no open copy reachable. Murofushi and Soneda 1993 not read.
 - [ ] N4. `paper/make_anon_zip.sh`, the zip scanned for names, URLs, accounts and sites, scan log committed, nothing uploaded.
   Script in place (`bd00e35`), first scan clean (70 files). Ticked when the final archive is built and its scan log committed.
+  The scan now decompresses the gzip results before searching (`99f2db8`). That turned up the word "desktop." in two RAGTruth
+  answers, so the path pattern is now `desktop/` (`6d29813`). Dry run on 99f2db8: 133 files, 16 gzip members, clean.
   Draft `paper/checklist.md`: all 16 items of the NeurIPS 2026 checklist answered with pointers, PENDING marks where a
   final result or the draft is needed. Licences and gating of the six models read from the Hub at their pinned commits:
   Whisper (four sizes) and Qwen3-4B Apache-2.0, Phi-4-mini-instruct MIT, none gated. No NeurIPS 2027 call yet.
