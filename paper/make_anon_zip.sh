@@ -48,6 +48,8 @@ LOG=paper/results/anon_scan.log
 } > "$LOG"
 SCAN="$STAGE/scan"
 mkdir -p "$SCAN" && (cd "$SCAN" && unzip -q "$OUT_ABS")
+find "$SCAN" -name '*.gz' | while read -r f; do gzip -dc "$f" > "$f.scan.txt"; done
+echo "gzip members decompressed for the scan: $(find "$SCAN" -name '*.gz' | wc -l)" >> "$LOG"
 FOUND=0
 for pat in alveee rahman pirate buildforpeople whatareyousaying icloud cppesl '/home/' desktop e2eml milestone hamza clinhallu; do
   n=$(grep -rIil -- "$pat" "$SCAN" | wc -l)
