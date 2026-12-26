@@ -107,10 +107,14 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
   RQ1 tests not testable. Per variant: noise 20 of 30 hold with 1 conclusion changed, other 22 of 38 with 4 changed, filler and
   mask 26 of 38 with none changed. The draft reports every one: Appendix A of `paper/draft.md` lists all 44 tests with
   their id, difference, interval, raw and Holm p (`70f39c1`), and section 4 names each failure. Entropy is marked exploratory.
-- [ ] S6. `paper/reproduce.sh` regenerates every table and figure from committed raw results, provenance on every result file, total GPU hours recorded.
+- [x] S6. `paper/reproduce.sh` regenerates every table and figure from committed raw results, provenance on every result file, total GPU hours recorded.
   Mechanism in place (`537a76f`): `paper/reproduce.sh` rebuilds every table, `--check` compares with HEAD byte for byte, and
   `paper/reproduce_clean.sh` runs that in a fresh venv of `paper/requirements.txt`. First check on the dev tables: byte-identical.
-  Ticked when it passes on the final results.
+  Final results: clean checks at `fd0362f` and `d930b96` byte-identical, and at `daf67d3`, the last change to `paper/`, every file
+  under `paper/results` and `paper/figures`, the draft and the ledger rebuilt byte-identical in a fresh Python 3.12.3 venv
+  (`logs/neurips/reproduce-clean-4.log`, local). `--check` now names the commit it archived (`0e5d9cf`). Every result file's
+  provenance has the code commit, `code_dirty` false, model revisions, seeds, versions, GPU and wall time. 23.1 GPU hours in
+  `paper/results/compute.json`.
 
 ## NeurIPS readiness
 
@@ -133,6 +137,8 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
   Shapley 1953 read in full as RAND P-295 (`19ae1b8`). Grabisch and Roubens 1999 is closed (Springer 503, Unpaywall: no open
   copy), so the draft takes the interaction index from Grabisch, Marichal and Roubens 2000 (read in part) and names 1993 and 1999
   as the origin and the axioms. Holm 1979 checked by citation details only, no open copy reachable. Murofushi and Soneda 1993 not read.
+  Left unticked on purpose: done in part. Four cited sources are unread (three with no reachable copy, and the LibriSpeech paper,
+  whose dataset page was read), and the report lists this step first among the steps not done in full.
 - [x] N4. `paper/make_anon_zip.sh`, the zip scanned for names, URLs, accounts and sites, scan log committed, nothing uploaded.
   Script in place (`bd00e35`), first scan clean (70 files). Ticked when the final archive is built and its scan log committed.
   The scan now decompresses the gzip results before searching (`99f2db8`). That turned up the word "desktop." in two RAGTruth
@@ -146,7 +152,7 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
 
 ## Done gate
 
-- [ ] G1. `docs/dev/neurips-report.md` on `research/neurips`, compared line by line with the brief, hall-hunter on the report and the draft.
+- [x] G1. `docs/dev/neurips-report.md` on `research/neurips`, compared line by line with the brief, hall-hunter on the report and the draft.
   hall-hunter on `paper/draft.md` and the report at `1b846db`, run by a separate agent given the files and the result files,
   not my conclusions: about 237 claims, 20 findings (3 major, 17 minor), no wrong number. Major: the report's speech count
   was the two-study total, the abstract generalised large-v3's invented-word result, and filler and mask were framed as

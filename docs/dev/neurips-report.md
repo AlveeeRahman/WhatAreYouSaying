@@ -4,7 +4,7 @@ Brief of 2026-12-25. Phase A was worked on `release/v1.0.0` up to the 1.0.0 merg
 check line is `docs/dev/neurips-progress.md`. Check logs stay in `logs/neurips/` (not committed, they hold
 machine paths), and each line below names the committed file that carries the result.
 
-PENDING marks a step still running. It is replaced before this report is called done.
+Every step has a final status. The ones not done in full come first.
 
 ## Steps, failures first
 
@@ -13,7 +13,6 @@ PENDING marks a step still running. It is replaced before this report is called 
 | N3. References checked at their primary source | **done in part.** Four cited sources were not read: three because no copy could be reached, and the LibriSpeech paper, whose dataset page was read. Several others were read only in part (the status of each is in `paper/refs/references.md`). Holm 1979 is checked by its citation details only, no open copy could be reached. Grabisch and Roubens 1999 is closed (the publisher returned an error and Unpaywall lists no open copy), so the draft takes the interaction index from Grabisch, Marichal and Roubens 2000, read in part, and names the 1999 paper only as the origin of the axioms. Murofushi and Soneda 1993 is not read and is cited only as named in the 2000 paper | `paper/refs/references.md` (status per entry), `19ae1b8` |
 | A5. Fresh clone of main, `make test` | **done by another route.** `git clone` is blocked in this session, so the fresh copy of main is `git archive d6c9171` into an empty folder. `make test` passed there (86) with `ways` 1.0.0 imported from that tree. GitHub records the merge commit under the account that ran `gh`, not Mr Pirate, because a merge made on GitHub takes the account's name | `logs/neurips/A5-main-test.log` (local, 86 passed), merge commit `d6c9171` |
 | A4. README in main's style | done, with two hall-hunter findings kept on purpose: the Limitations line stays under the brief's rule against lists of known gaps or untested cases in public docs, and the CI badge stays with the header | `374e7e9`, figures by `experiments/readme_figures.py` |
-| S6. `paper/reproduce.sh` byte-identical in a clean environment | PENDING (runs on the final results) | `paper/reproduce.sh`, `paper/reproduce_clean.sh` |
 | A1. Frozen clock, `make test-default-path` | done: 4 of 4 pass with every byte compared, `seconds` included | `b3db092`, `tests/test_default_path.py` |
 | A2. Fix 3 described as a measurement | done, no change needed | `b3db092` |
 | A3. Full check list at one head | done at `cea2a9a` | progress file, `logs/neurips/checks-A3/` (local) |
@@ -34,7 +33,8 @@ PENDING marks a step still running. It is replaced before this report is called 
 | N4. Anonymised zip and scan log | done. 160 files built from `f8a0362`, every pattern found in 0 files, not uploaded. `paper/reproduce.sh` inside an extracted copy rebuilt every table, figure and the draft from the committed results, byte-identical. The scan list's personal strings now live outside the repository (see Follow-ups) | `78d9c12`, `f8a0362`, `paper/results/anon_scan.log` |
 | S3. RQ2 text on the test split | done: both models on RAGTruth and HaluEval, scored once from clean commits | `6ab92dd`, `559d254`, `2286364`, `bc4b2e1`, tables and tests `1a59653` |
 | S4. Deletion and insertion curves, randomisation check | done, pass rule committed before the runs | `2c36630`, `22d3d07`, `c5a0e65`, `paper/results/sanity/tables.md` |
-| G1. This report, hall-hunter, comparison with the brief | PENDING | this file |
+| S6. `paper/reproduce.sh` byte-identical in a clean environment | done. In a fresh Python 3.12.3 venv of `paper/requirements.txt`, every file under `paper/results` and `paper/figures`, the draft and the ledger rebuilt byte-identical at `daf67d3`, the last change to `paper/`. Every result file has its provenance, `code_dirty` false, and the GPU hours are summed | `paper/reproduce_clean.sh`, `0e5d9cf`, `logs/neurips/reproduce-clean-4.log` (local), `paper/results/compute.json` |
+| G1. This report, hall-hunter, comparison with the brief | done. hall-hunter ran twice on the draft and this report, each time by a separate agent given the files and the result files: 20 findings, then 6 on the changes, none a wrong number, all fixed. One needed code (AP intervals) | `bf20681`, `078129a`, `daf67d3`, progress file G1 |
 
 ## What the study shows
 
@@ -143,7 +143,7 @@ Section 5, the study.
 - S3: done. RAGTruth's licence file says MIT, HaluEval's says MIT, both models are open and not gated, and nothing
   needed a sign-in, so nothing was skipped.
 - S4 and S5: done. Every pre-registered test is in Appendix A of the draft, failures included.
-- S6: PENDING the last clean run.
+- S6: done. Byte-identical in a clean environment at the final state of `paper/`.
 
 Section 6, NeurIPS readiness.
 - N1: done on the 2026 checklist. The 2027 call is not out (checked 2026-12-26).
