@@ -182,7 +182,57 @@ outside the pre-registration are marked exploratory.
 
 ### 4.1 Speech
 
-To be written when the whisper-large-v3 test scores are in.
+On the test split, whisper-large-v3 produced {{rq1/test/tables.json:models.whisper-large-v3.classes.invented.n_positive|d}} invented words in
+{{rq1/test/tables.json:models.whisper-large-v3.classes.invented.n_recordings_with|d}} recordings, {{rq1/test/tables.json:models.whisper-large-v3.classes.loop.n_positive|d}} looped words in
+{{rq1/test/tables.json:models.whisper-large-v3.classes.loop.n_recordings_with|d}} and {{rq1/test/tables.json:models.whisper-large-v3.classes.copy.n_positive|d}} copied words in {{rq1/test/tables.json:models.whisper-large-v3.classes.copy.n_recordings_with|d}}, against
+{{rq1/test/tables.json:models.whisper-large-v3.classes.invented.n_spoken|d}} sampled spoken words. The smaller models invented less. whisper-base invented words in
+{{rq1/test/tables.json:models.whisper-base.classes.invented.n_recordings_with|d}} test recordings and whisper-small in {{rq1/test/tables.json:models.whisper-small.classes.invented.n_recordings_with|d}}, too few for the
+pre-registered tests, so those two cells were not tested. The AUROC and average precision of every score for
+every model and class, with {{facts.json:constants.stats.interval_level|.0%}} intervals, are in `paper/results/rq1/test/tables.md` and drawn in
+`paper/figures/rq1_auroc__test.svg`. Appendix A lists every pre-registered test with its Holm-adjusted
+p-value. Of the {{tests__test.json:n_tested|d}} tests that could be run across both studies, {{tests__test.json:n_holds|d}} held at
+{{tests__test.json:alpha|.2f}}.
+
+Looped and copied words lean on the audio less than spoken words do, and the audio support shows it.
+For whisper-large-v3, $-d_A$ reached an AUROC of {{rq1/test/tables.json:models.whisper-large-v3.classes.loop.scores.neg_d_A.auroc|.3f}} ({{rq1/test/tables.json:models.whisper-large-v3.classes.loop.scores.neg_d_A.auroc_ci.0|.3f}} to {{rq1/test/tables.json:models.whisper-large-v3.classes.loop.scores.neg_d_A.auroc_ci.1|.3f}}) for loops and
+{{rq1/test/tables.json:models.whisper-large-v3.classes.copy.scores.neg_d_A.auroc|.3f}} ({{rq1/test/tables.json:models.whisper-large-v3.classes.copy.scores.neg_d_A.auroc_ci.0|.3f}} to {{rq1/test/tables.json:models.whisper-large-v3.classes.copy.scores.neg_d_A.auroc_ci.1|.3f}}) for copies, where surprisal reached {{rq1/test/tables.json:models.whisper-large-v3.classes.loop.scores.surprisal.auroc|.3f}} and
+{{rq1/test/tables.json:models.whisper-large-v3.classes.copy.scores.surprisal.auroc|.3f}}. H1, the audio support above surprisal, held for both classes in all four models,
+for example {{tests__test.json:tests.30.statistic|+.3f}}, interval {{tests__test.json:tests.30.ci.0|+.3f}} to {{tests__test.json:tests.30.ci.1|+.3f}} for loops and {{tests__test.json:tests.33.statistic|+.3f}}, interval {{tests__test.json:tests.33.ci.0|+.3f}} to {{tests__test.json:tests.33.ci.1|+.3f}} for copies in whisper-large-v3.
+Whisper's compression ratio is the hard baseline here, because a loop repeats text and a copy repeats a
+phrase. It reached {{rq1/test/tables.json:models.whisper-large-v3.classes.loop.scores.compression_ratio.auroc|.3f}} for loops and {{rq1/test/tables.json:models.whisper-large-v3.classes.copy.scores.compression_ratio.auroc|.3f}} for copies in whisper-large-v3.
+H2 asks that the audio support be no worse than the best of the five baselines by more than
+{{rq1/test/tests.json:margin|.2f}} AUROC. It held for loops in all four models, and for copies only in whisper-small. For
+copies in the other three models the interval of the difference included zero, as in whisper-large-v3 ({{tests__test.json:tests.34.statistic|+.3f}}, interval {{tests__test.json:tests.34.ci.0|+.3f}} to {{tests__test.json:tests.34.ci.1|+.3f}}).
+H3 asks whether the audio support adds to a logistic model of the five baselines
+fitted on development data. It held for loops in whisper-base and whisper-large-v3 and for copies in
+whisper-tiny, base and small. The gains were small: {{tests__test.json:tests.32.statistic|+.3f}}, interval {{tests__test.json:tests.32.ci.0|+.3f}} to {{tests__test.json:tests.32.ci.1|+.3f}} for loops in whisper-large-v3. Where H3
+failed, the difference was positive but its Holm-adjusted p-value was above {{tests__test.json:alpha|.2f}}.
+
+Invented words are the case the method was built for, and here the audio support did not beat the model's
+own uncertainty. For whisper-large-v3 it reached {{rq1/test/tables.json:models.whisper-large-v3.classes.invented.scores.neg_d_A.auroc|.3f}} ({{rq1/test/tables.json:models.whisper-large-v3.classes.invented.scores.neg_d_A.auroc_ci.0|.3f}} to {{rq1/test/tables.json:models.whisper-large-v3.classes.invented.scores.neg_d_A.auroc_ci.1|.3f}}), below surprisal at
+{{rq1/test/tables.json:models.whisper-large-v3.classes.invented.scores.surprisal.auroc|.3f}} and entropy at {{rq1/test/tables.json:models.whisper-large-v3.classes.invented.scores.entropy.auroc|.3f}}. H1 and H2 failed, with differences of
+{{tests__test.json:tests.27.statistic|+.3f}} and {{tests__test.json:tests.28.statistic|+.3f}}. H3 held: added to the five baselines, the audio support raised the
+AUROC by {{tests__test.json:tests.29.statistic|+.3f}}, interval {{tests__test.json:tests.29.ci.0|+.3f}} to {{tests__test.json:tests.29.ci.1|+.3f}}. So the audio support carries information about invented words that the baselines
+lack, but on its own it ranks them less well than surprisal does. whisper-tiny invented {{rq1/test/tables.json:models.whisper-tiny.classes.invented.n_positive|d}} words in
+{{rq1/test/tables.json:models.whisper-tiny.classes.invented.n_recordings_with|d}} recordings. There the audio support reached {{rq1/test/tables.json:models.whisper-tiny.classes.invented.scores.neg_d_A.auroc|.3f}} against {{rq1/test/tables.json:models.whisper-tiny.classes.invented.scores.surprisal.auroc|.3f}} for
+surprisal, but with so few recordings none of its three tests held after Holm (H1 {{tests__test.json:tests.0.statistic|+.3f}}, interval {{tests__test.json:tests.0.ci.0|+.3f}} to {{tests__test.json:tests.0.ci.1|+.3f}},
+Holm-adjusted p {{tests__test.json:tests.0.p_holm|.3f}}).
+
+The pre-registered reading of the pilot, that the source with the largest leave-one-out rise is the one a
+word came from, does not separate the classes. For whisper-large-v3 the earlier words had the largest rise
+for {{rq1/test/tables.json:models.whisper-large-v3.lean.spoken.C|d}} of the {{rq1/test/tables.json:models.whisper-large-v3.classes.invented.n_spoken|d}} spoken words and for {{rq1/test/tables.json:models.whisper-large-v3.lean.invented.C|d}} of the {{rq1/test/tables.json:models.whisper-large-v3.classes.invented.n_positive|d}} invented
+words. The Shapley values in `paper/figures/rq1_shapley__test.svg` show why. Earlier words carry most of
+the surprisal of every word in every class. The audio's share is smaller, and it is what differs between
+the classes: spoken words keep some of it, along with a large interaction between audio and earlier words,
+while invented, looped and copied words keep little of either. The audio's Shapley value separates the classes less well than its leave-one-out rise, with an AUROC
+of {{rq1/test/tables.json:models.whisper-large-v3.classes.invented.scores.neg_phi_A.auroc|.3f}} for invented words in whisper-large-v3 against {{rq1/test/tables.json:models.whisper-large-v3.classes.invented.scores.neg_d_A.auroc|.3f}}.
+
+How a source is taken away changes few conclusions (`paper/figures/rq1_operators__test.svg`). With a
+filler of the same length or an attention mask in place of deletion, in both studies, {{tests__test.json:sensitivity.filler.n_holds|d}} and
+{{tests__test.json:sensitivity.mask.n_holds|d}} of the {{tests__test.json:sensitivity.filler.n_tested|d}} tests held, the same tests as with the primary operators. Noise at a
+matched level in place of silence changed one conclusion: whisper-tiny's H3 for invented words held. Audio
+from another utterance changed four, each from holding to not holding: H2 for loops in whisper-base and
+whisper-small, H2 for copies in whisper-small, and H3 for loops in whisper-large-v3.
 
 ### 4.2 Text
 
@@ -197,6 +247,8 @@ answer's scored words added {{rq2/test/tests.json:tests.8.statistic|+.3f}} ({{rq
 on RAGTruth. On HaluEval, where log length alone already reached {{rq2/test/tests.json:tests.24.auroc_reference|.3f}}, it added
 {{rq2/test/tests.json:tests.24.statistic|+.3f}} ({{rq2/test/tests.json:tests.24.ci.0|+.3f}} to {{rq2/test/tests.json:tests.24.ci.1|+.3f}}) and {{rq2/test/tests.json:tests.28.statistic|+.3f}} ({{rq2/test/tests.json:tests.28.ci.0|+.3f}} to {{rq2/test/tests.json:tests.28.ci.1|+.3f}}). Every one of these differences stayed
 positive under the filler, mask and other operators (the variant rows of `rq2/test/tests.json`).
+After Holm across both studies, seven of the eight text tests held. The answer-level test on RAGTruth
+for Qwen3-4B did not: its raw p-value was {{tests__test.json:tests.38.p|.4f}} and its adjusted one {{tests__test.json:tests.38.p_holm|.3f}}.
 
 The gain over length and surprisal is not a gain over every signal the model offers. Entropy, which the
 pre-registration did not compare, did as well with the same covariates: its word-level AUROC was
@@ -281,3 +333,57 @@ machine, so a user's recordings stay with them.
 [14] J. Li, W. Monroe and D. Jurafsky. Understanding neural networks through representation erasure. arXiv:1612.08220, 2016.
 
 [15] V. Petsiuk, A. Das and K. Saenko. RISE: randomized input sampling for explanation of black-box models. BMVC 2018.
+
+## Appendix A: every pre-registered test
+
+Each row is one test of `paper/prereg.md` on the test split with the primary operators: the difference in AUROC it
+tests, its interval, the one-sided bootstrap p-value and the Holm-adjusted p-value over the whole family. A test
+is not testable when fewer test recordings hold the class than the pre-registration asks for. The same tests
+under every other operator are in `paper/results/tests__test.json`.
+
+| test | difference | {{facts.json:constants.stats.interval_level|.0%}} interval | p | Holm p | holds |
+|---|---|---|---|---|---|
+| {{tests__test.json:tests.0.id|}} | {{tests__test.json:tests.0.statistic|+.3f}} | {{tests__test.json:tests.0.ci.0|+.3f}} to {{tests__test.json:tests.0.ci.1|+.3f}} | {{tests__test.json:tests.0.p|.4f}} | {{tests__test.json:tests.0.p_holm|.4f}} | {{tests__test.json:tests.0.holds|}} |
+| {{tests__test.json:tests.1.id|}} | {{tests__test.json:tests.1.statistic|+.3f}} | {{tests__test.json:tests.1.ci.0|+.3f}} to {{tests__test.json:tests.1.ci.1|+.3f}} | {{tests__test.json:tests.1.p|.4f}} | {{tests__test.json:tests.1.p_holm|.4f}} | {{tests__test.json:tests.1.holds|}} |
+| {{tests__test.json:tests.2.id|}} | {{tests__test.json:tests.2.statistic|+.3f}} | {{tests__test.json:tests.2.ci.0|+.3f}} to {{tests__test.json:tests.2.ci.1|+.3f}} | {{tests__test.json:tests.2.p|.4f}} | {{tests__test.json:tests.2.p_holm|.4f}} | {{tests__test.json:tests.2.holds|}} |
+| {{tests__test.json:tests.3.id|}} | {{tests__test.json:tests.3.statistic|+.3f}} | {{tests__test.json:tests.3.ci.0|+.3f}} to {{tests__test.json:tests.3.ci.1|+.3f}} | {{tests__test.json:tests.3.p|.4f}} | {{tests__test.json:tests.3.p_holm|.4f}} | {{tests__test.json:tests.3.holds|}} |
+| {{tests__test.json:tests.4.id|}} | {{tests__test.json:tests.4.statistic|+.3f}} | {{tests__test.json:tests.4.ci.0|+.3f}} to {{tests__test.json:tests.4.ci.1|+.3f}} | {{tests__test.json:tests.4.p|.4f}} | {{tests__test.json:tests.4.p_holm|.4f}} | {{tests__test.json:tests.4.holds|}} |
+| {{tests__test.json:tests.5.id|}} | {{tests__test.json:tests.5.statistic|+.3f}} | {{tests__test.json:tests.5.ci.0|+.3f}} to {{tests__test.json:tests.5.ci.1|+.3f}} | {{tests__test.json:tests.5.p|.4f}} | {{tests__test.json:tests.5.p_holm|.4f}} | {{tests__test.json:tests.5.holds|}} |
+| {{tests__test.json:tests.6.id|}} | {{tests__test.json:tests.6.statistic|+.3f}} | {{tests__test.json:tests.6.ci.0|+.3f}} to {{tests__test.json:tests.6.ci.1|+.3f}} | {{tests__test.json:tests.6.p|.4f}} | {{tests__test.json:tests.6.p_holm|.4f}} | {{tests__test.json:tests.6.holds|}} |
+| {{tests__test.json:tests.7.id|}} | {{tests__test.json:tests.7.statistic|+.3f}} | {{tests__test.json:tests.7.ci.0|+.3f}} to {{tests__test.json:tests.7.ci.1|+.3f}} | {{tests__test.json:tests.7.p|.4f}} | {{tests__test.json:tests.7.p_holm|.4f}} | {{tests__test.json:tests.7.holds|}} |
+| {{tests__test.json:tests.8.id|}} | {{tests__test.json:tests.8.statistic|+.3f}} | {{tests__test.json:tests.8.ci.0|+.3f}} to {{tests__test.json:tests.8.ci.1|+.3f}} | {{tests__test.json:tests.8.p|.4f}} | {{tests__test.json:tests.8.p_holm|.4f}} | {{tests__test.json:tests.8.holds|}} |
+| {{tests__test.json:tests.9.id|}} | not testable | | | | |
+| {{tests__test.json:tests.10.id|}} | not testable | | | | |
+| {{tests__test.json:tests.11.id|}} | not testable | | | | |
+| {{tests__test.json:tests.12.id|}} | {{tests__test.json:tests.12.statistic|+.3f}} | {{tests__test.json:tests.12.ci.0|+.3f}} to {{tests__test.json:tests.12.ci.1|+.3f}} | {{tests__test.json:tests.12.p|.4f}} | {{tests__test.json:tests.12.p_holm|.4f}} | {{tests__test.json:tests.12.holds|}} |
+| {{tests__test.json:tests.13.id|}} | {{tests__test.json:tests.13.statistic|+.3f}} | {{tests__test.json:tests.13.ci.0|+.3f}} to {{tests__test.json:tests.13.ci.1|+.3f}} | {{tests__test.json:tests.13.p|.4f}} | {{tests__test.json:tests.13.p_holm|.4f}} | {{tests__test.json:tests.13.holds|}} |
+| {{tests__test.json:tests.14.id|}} | {{tests__test.json:tests.14.statistic|+.3f}} | {{tests__test.json:tests.14.ci.0|+.3f}} to {{tests__test.json:tests.14.ci.1|+.3f}} | {{tests__test.json:tests.14.p|.4f}} | {{tests__test.json:tests.14.p_holm|.4f}} | {{tests__test.json:tests.14.holds|}} |
+| {{tests__test.json:tests.15.id|}} | {{tests__test.json:tests.15.statistic|+.3f}} | {{tests__test.json:tests.15.ci.0|+.3f}} to {{tests__test.json:tests.15.ci.1|+.3f}} | {{tests__test.json:tests.15.p|.4f}} | {{tests__test.json:tests.15.p_holm|.4f}} | {{tests__test.json:tests.15.holds|}} |
+| {{tests__test.json:tests.16.id|}} | {{tests__test.json:tests.16.statistic|+.3f}} | {{tests__test.json:tests.16.ci.0|+.3f}} to {{tests__test.json:tests.16.ci.1|+.3f}} | {{tests__test.json:tests.16.p|.4f}} | {{tests__test.json:tests.16.p_holm|.4f}} | {{tests__test.json:tests.16.holds|}} |
+| {{tests__test.json:tests.17.id|}} | {{tests__test.json:tests.17.statistic|+.3f}} | {{tests__test.json:tests.17.ci.0|+.3f}} to {{tests__test.json:tests.17.ci.1|+.3f}} | {{tests__test.json:tests.17.p|.4f}} | {{tests__test.json:tests.17.p_holm|.4f}} | {{tests__test.json:tests.17.holds|}} |
+| {{tests__test.json:tests.18.id|}} | not testable | | | | |
+| {{tests__test.json:tests.19.id|}} | not testable | | | | |
+| {{tests__test.json:tests.20.id|}} | not testable | | | | |
+| {{tests__test.json:tests.21.id|}} | {{tests__test.json:tests.21.statistic|+.3f}} | {{tests__test.json:tests.21.ci.0|+.3f}} to {{tests__test.json:tests.21.ci.1|+.3f}} | {{tests__test.json:tests.21.p|.4f}} | {{tests__test.json:tests.21.p_holm|.4f}} | {{tests__test.json:tests.21.holds|}} |
+| {{tests__test.json:tests.22.id|}} | {{tests__test.json:tests.22.statistic|+.3f}} | {{tests__test.json:tests.22.ci.0|+.3f}} to {{tests__test.json:tests.22.ci.1|+.3f}} | {{tests__test.json:tests.22.p|.4f}} | {{tests__test.json:tests.22.p_holm|.4f}} | {{tests__test.json:tests.22.holds|}} |
+| {{tests__test.json:tests.23.id|}} | {{tests__test.json:tests.23.statistic|+.3f}} | {{tests__test.json:tests.23.ci.0|+.3f}} to {{tests__test.json:tests.23.ci.1|+.3f}} | {{tests__test.json:tests.23.p|.4f}} | {{tests__test.json:tests.23.p_holm|.4f}} | {{tests__test.json:tests.23.holds|}} |
+| {{tests__test.json:tests.24.id|}} | {{tests__test.json:tests.24.statistic|+.3f}} | {{tests__test.json:tests.24.ci.0|+.3f}} to {{tests__test.json:tests.24.ci.1|+.3f}} | {{tests__test.json:tests.24.p|.4f}} | {{tests__test.json:tests.24.p_holm|.4f}} | {{tests__test.json:tests.24.holds|}} |
+| {{tests__test.json:tests.25.id|}} | {{tests__test.json:tests.25.statistic|+.3f}} | {{tests__test.json:tests.25.ci.0|+.3f}} to {{tests__test.json:tests.25.ci.1|+.3f}} | {{tests__test.json:tests.25.p|.4f}} | {{tests__test.json:tests.25.p_holm|.4f}} | {{tests__test.json:tests.25.holds|}} |
+| {{tests__test.json:tests.26.id|}} | {{tests__test.json:tests.26.statistic|+.3f}} | {{tests__test.json:tests.26.ci.0|+.3f}} to {{tests__test.json:tests.26.ci.1|+.3f}} | {{tests__test.json:tests.26.p|.4f}} | {{tests__test.json:tests.26.p_holm|.4f}} | {{tests__test.json:tests.26.holds|}} |
+| {{tests__test.json:tests.27.id|}} | {{tests__test.json:tests.27.statistic|+.3f}} | {{tests__test.json:tests.27.ci.0|+.3f}} to {{tests__test.json:tests.27.ci.1|+.3f}} | {{tests__test.json:tests.27.p|.4f}} | {{tests__test.json:tests.27.p_holm|.4f}} | {{tests__test.json:tests.27.holds|}} |
+| {{tests__test.json:tests.28.id|}} | {{tests__test.json:tests.28.statistic|+.3f}} | {{tests__test.json:tests.28.ci.0|+.3f}} to {{tests__test.json:tests.28.ci.1|+.3f}} | {{tests__test.json:tests.28.p|.4f}} | {{tests__test.json:tests.28.p_holm|.4f}} | {{tests__test.json:tests.28.holds|}} |
+| {{tests__test.json:tests.29.id|}} | {{tests__test.json:tests.29.statistic|+.3f}} | {{tests__test.json:tests.29.ci.0|+.3f}} to {{tests__test.json:tests.29.ci.1|+.3f}} | {{tests__test.json:tests.29.p|.4f}} | {{tests__test.json:tests.29.p_holm|.4f}} | {{tests__test.json:tests.29.holds|}} |
+| {{tests__test.json:tests.30.id|}} | {{tests__test.json:tests.30.statistic|+.3f}} | {{tests__test.json:tests.30.ci.0|+.3f}} to {{tests__test.json:tests.30.ci.1|+.3f}} | {{tests__test.json:tests.30.p|.4f}} | {{tests__test.json:tests.30.p_holm|.4f}} | {{tests__test.json:tests.30.holds|}} |
+| {{tests__test.json:tests.31.id|}} | {{tests__test.json:tests.31.statistic|+.3f}} | {{tests__test.json:tests.31.ci.0|+.3f}} to {{tests__test.json:tests.31.ci.1|+.3f}} | {{tests__test.json:tests.31.p|.4f}} | {{tests__test.json:tests.31.p_holm|.4f}} | {{tests__test.json:tests.31.holds|}} |
+| {{tests__test.json:tests.32.id|}} | {{tests__test.json:tests.32.statistic|+.3f}} | {{tests__test.json:tests.32.ci.0|+.3f}} to {{tests__test.json:tests.32.ci.1|+.3f}} | {{tests__test.json:tests.32.p|.4f}} | {{tests__test.json:tests.32.p_holm|.4f}} | {{tests__test.json:tests.32.holds|}} |
+| {{tests__test.json:tests.33.id|}} | {{tests__test.json:tests.33.statistic|+.3f}} | {{tests__test.json:tests.33.ci.0|+.3f}} to {{tests__test.json:tests.33.ci.1|+.3f}} | {{tests__test.json:tests.33.p|.4f}} | {{tests__test.json:tests.33.p_holm|.4f}} | {{tests__test.json:tests.33.holds|}} |
+| {{tests__test.json:tests.34.id|}} | {{tests__test.json:tests.34.statistic|+.3f}} | {{tests__test.json:tests.34.ci.0|+.3f}} to {{tests__test.json:tests.34.ci.1|+.3f}} | {{tests__test.json:tests.34.p|.4f}} | {{tests__test.json:tests.34.p_holm|.4f}} | {{tests__test.json:tests.34.holds|}} |
+| {{tests__test.json:tests.35.id|}} | {{tests__test.json:tests.35.statistic|+.3f}} | {{tests__test.json:tests.35.ci.0|+.3f}} to {{tests__test.json:tests.35.ci.1|+.3f}} | {{tests__test.json:tests.35.p|.4f}} | {{tests__test.json:tests.35.p_holm|.4f}} | {{tests__test.json:tests.35.holds|}} |
+| {{tests__test.json:tests.36.id|}} | {{tests__test.json:tests.36.statistic|+.3f}} | {{tests__test.json:tests.36.ci.0|+.3f}} to {{tests__test.json:tests.36.ci.1|+.3f}} | {{tests__test.json:tests.36.p|.4f}} | {{tests__test.json:tests.36.p_holm|.4f}} | {{tests__test.json:tests.36.holds|}} |
+| {{tests__test.json:tests.37.id|}} | {{tests__test.json:tests.37.statistic|+.3f}} | {{tests__test.json:tests.37.ci.0|+.3f}} to {{tests__test.json:tests.37.ci.1|+.3f}} | {{tests__test.json:tests.37.p|.4f}} | {{tests__test.json:tests.37.p_holm|.4f}} | {{tests__test.json:tests.37.holds|}} |
+| {{tests__test.json:tests.38.id|}} | {{tests__test.json:tests.38.statistic|+.3f}} | {{tests__test.json:tests.38.ci.0|+.3f}} to {{tests__test.json:tests.38.ci.1|+.3f}} | {{tests__test.json:tests.38.p|.4f}} | {{tests__test.json:tests.38.p_holm|.4f}} | {{tests__test.json:tests.38.holds|}} |
+| {{tests__test.json:tests.39.id|}} | {{tests__test.json:tests.39.statistic|+.3f}} | {{tests__test.json:tests.39.ci.0|+.3f}} to {{tests__test.json:tests.39.ci.1|+.3f}} | {{tests__test.json:tests.39.p|.4f}} | {{tests__test.json:tests.39.p_holm|.4f}} | {{tests__test.json:tests.39.holds|}} |
+| {{tests__test.json:tests.40.id|}} | {{tests__test.json:tests.40.statistic|+.3f}} | {{tests__test.json:tests.40.ci.0|+.3f}} to {{tests__test.json:tests.40.ci.1|+.3f}} | {{tests__test.json:tests.40.p|.4f}} | {{tests__test.json:tests.40.p_holm|.4f}} | {{tests__test.json:tests.40.holds|}} |
+| {{tests__test.json:tests.41.id|}} | {{tests__test.json:tests.41.statistic|+.3f}} | {{tests__test.json:tests.41.ci.0|+.3f}} to {{tests__test.json:tests.41.ci.1|+.3f}} | {{tests__test.json:tests.41.p|.4f}} | {{tests__test.json:tests.41.p_holm|.4f}} | {{tests__test.json:tests.41.holds|}} |
+| {{tests__test.json:tests.42.id|}} | {{tests__test.json:tests.42.statistic|+.3f}} | {{tests__test.json:tests.42.ci.0|+.3f}} to {{tests__test.json:tests.42.ci.1|+.3f}} | {{tests__test.json:tests.42.p|.4f}} | {{tests__test.json:tests.42.p_holm|.4f}} | {{tests__test.json:tests.42.holds|}} |
+| {{tests__test.json:tests.43.id|}} | {{tests__test.json:tests.43.statistic|+.3f}} | {{tests__test.json:tests.43.ci.0|+.3f}} to {{tests__test.json:tests.43.ci.1|+.3f}} | {{tests__test.json:tests.43.p|.4f}} | {{tests__test.json:tests.43.p_holm|.4f}} | {{tests__test.json:tests.43.holds|}} |

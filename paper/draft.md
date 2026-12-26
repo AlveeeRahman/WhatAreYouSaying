@@ -182,7 +182,57 @@ outside the pre-registration are marked exploratory.
 
 ### 4.1 Speech
 
-To be written when the whisper-large-v3 test scores are in.
+On the test split, whisper-large-v3 produced 167 invented words in
+21 recordings, 1832 looped words in
+24 and 2161 copied words in 47, against
+10580 sampled spoken words. The smaller models invented less. whisper-base invented words in
+4 test recordings and whisper-small in 3, too few for the
+pre-registered tests, so those two cells were not tested. The AUROC and average precision of every score for
+every model and class, with 95% intervals, are in `paper/results/rq1/test/tables.md` and drawn in
+`paper/figures/rq1_auroc__test.svg`. Appendix A lists every pre-registered test with its Holm-adjusted
+p-value. Of the 38 tests that could be run across both studies, 26 held at
+0.05.
+
+Looped and copied words lean on the audio less than spoken words do, and the audio support shows it.
+For whisper-large-v3, $-d_A$ reached an AUROC of 0.979 (0.964 to 0.986) for loops and
+0.948 (0.874 to 0.972) for copies, where surprisal reached 0.687 and
+0.509. H1, the audio support above surprisal, held for both classes in all four models,
+for example +0.292, interval +0.147 to +0.388 for loops and +0.439, interval +0.224 to +0.552 for copies in whisper-large-v3.
+Whisper's compression ratio is the hard baseline here, because a loop repeats text and a copy repeats a
+phrase. It reached 0.973 for loops and 0.932 for copies in whisper-large-v3.
+H2 asks that the audio support be no worse than the best of the five baselines by more than
+0.02 AUROC. It held for loops in all four models, and for copies only in whisper-small. For
+copies in the other three models the interval of the difference included zero, as in whisper-large-v3 (+0.037, interval -0.003 to +0.083).
+H3 asks whether the audio support adds to a logistic model of the five baselines
+fitted on development data. It held for loops in whisper-base and whisper-large-v3 and for copies in
+whisper-tiny, base and small. The gains were small: +0.006, interval +0.002 to +0.016 for loops in whisper-large-v3. Where H3
+failed, the difference was positive but its Holm-adjusted p-value was above 0.05.
+
+Invented words are the case the method was built for, and here the audio support did not beat the model's
+own uncertainty. For whisper-large-v3 it reached 0.890 (0.841 to 0.927), below surprisal at
+0.929 and entropy at 0.940. H1 and H2 failed, with differences of
+-0.040 and -0.031. H3 held: added to the five baselines, the audio support raised the
+AUROC by +0.034, interval +0.012 to +0.064. So the audio support carries information about invented words that the baselines
+lack, but on its own it ranks them less well than surprisal does. whisper-tiny invented 93 words in
+8 recordings. There the audio support reached 0.983 against 0.794 for
+surprisal, but with so few recordings none of its three tests held after Holm (H1 +0.189, interval +0.014 to +0.293,
+Holm-adjusted p 0.111).
+
+The pre-registered reading of the pilot, that the source with the largest leave-one-out rise is the one a
+word came from, does not separate the classes. For whisper-large-v3 the earlier words had the largest rise
+for 9436 of the 10580 spoken words and for 144 of the 167 invented
+words. The Shapley values in `paper/figures/rq1_shapley__test.svg` show why. Earlier words carry most of
+the surprisal of every word in every class. The audio's share is smaller, and it is what differs between
+the classes: spoken words keep some of it, along with a large interaction between audio and earlier words,
+while invented, looped and copied words keep little of either. The audio's Shapley value separates the classes less well than its leave-one-out rise, with an AUROC
+of 0.743 for invented words in whisper-large-v3 against 0.890.
+
+How a source is taken away changes few conclusions (`paper/figures/rq1_operators__test.svg`). With a
+filler of the same length or an attention mask in place of deletion, in both studies, 26 and
+26 of the 38 tests held, the same tests as with the primary operators. Noise at a
+matched level in place of silence changed one conclusion: whisper-tiny's H3 for invented words held. Audio
+from another utterance changed four, each from holding to not holding: H2 for loops in whisper-base and
+whisper-small, H2 for copies in whisper-small, and H3 for loops in whisper-large-v3.
 
 ### 4.2 Text
 
@@ -197,6 +247,8 @@ answer's scored words added +0.046 (+0.007 to +0.084) and +0.065 (+0.029 to +0.1
 on RAGTruth. On HaluEval, where log length alone already reached 0.973, it added
 +0.009 (+0.006 to +0.012) and +0.010 (+0.006 to +0.013). Every one of these differences stayed
 positive under the filler, mask and other operators (the variant rows of `rq2/test/tests.json`).
+After Holm across both studies, seven of the eight text tests held. The answer-level test on RAGTruth
+for Qwen3-4B did not: its raw p-value was 0.0123 and its adjusted one 0.111.
 
 The gain over length and surprisal is not a gain over every signal the model offers. Entropy, which the
 pre-registration did not compare, did as well with the same covariates: its word-level AUROC was
@@ -281,3 +333,57 @@ machine, so a user's recordings stay with them.
 [14] J. Li, W. Monroe and D. Jurafsky. Understanding neural networks through representation erasure. arXiv:1612.08220, 2016.
 
 [15] V. Petsiuk, A. Das and K. Saenko. RISE: randomized input sampling for explanation of black-box models. BMVC 2018.
+
+## Appendix A: every pre-registered test
+
+Each row is one test of `paper/prereg.md` on the test split with the primary operators: the difference in AUROC it
+tests, its interval, the one-sided bootstrap p-value and the Holm-adjusted p-value over the whole family. A test
+is not testable when fewer test recordings hold the class than the pre-registration asks for. The same tests
+under every other operator are in `paper/results/tests__test.json`.
+
+| test | difference | 95% interval | p | Holm p | holds |
+|---|---|---|---|---|---|
+| rq1/whisper-tiny/invented/H1 | +0.189 | +0.014 to +0.293 | 0.0123 | 0.1107 | False |
+| rq1/whisper-tiny/invented/H2 | +0.178 | +0.013 to +0.224 | 0.0084 | 0.0840 | False |
+| rq1/whisper-tiny/invented/H3 | +0.002 | +0.000 to +0.007 | 0.0043 | 0.0516 | False |
+| rq1/whisper-tiny/loop/H1 | +0.392 | +0.226 to +0.454 | 0.0001 | 0.0038 | True |
+| rq1/whisper-tiny/loop/H2 | +0.016 | +0.012 to +0.019 | 0.0002 | 0.0044 | True |
+| rq1/whisper-tiny/loop/H3 | +0.000 | +0.000 to +0.001 | 0.0201 | 0.1407 | False |
+| rq1/whisper-tiny/copy/H1 | +0.351 | +0.243 to +0.450 | 0.0001 | 0.0038 | True |
+| rq1/whisper-tiny/copy/H2 | +0.046 | -0.108 to +0.217 | 0.2706 | 1.0000 | False |
+| rq1/whisper-tiny/copy/H3 | +0.071 | +0.009 to +0.201 | 0.0018 | 0.0252 | True |
+| rq1/whisper-base/invented/H1 | not testable | | | | |
+| rq1/whisper-base/invented/H2 | not testable | | | | |
+| rq1/whisper-base/invented/H3 | not testable | | | | |
+| rq1/whisper-base/loop/H1 | +0.345 | +0.239 to +0.457 | 0.0003 | 0.0060 | True |
+| rq1/whisper-base/loop/H2 | +0.018 | +0.010 to +0.028 | 0.0013 | 0.0208 | True |
+| rq1/whisper-base/loop/H3 | +0.005 | +0.001 to +0.016 | 0.0008 | 0.0152 | True |
+| rq1/whisper-base/copy/H1 | +0.299 | +0.214 to +0.365 | 0.0001 | 0.0038 | True |
+| rq1/whisper-base/copy/H2 | -0.001 | -0.096 to +0.099 | 0.4729 | 1.0000 | False |
+| rq1/whisper-base/copy/H3 | +0.041 | +0.016 to +0.087 | 0.0001 | 0.0038 | True |
+| rq1/whisper-small/invented/H1 | not testable | | | | |
+| rq1/whisper-small/invented/H2 | not testable | | | | |
+| rq1/whisper-small/invented/H3 | not testable | | | | |
+| rq1/whisper-small/loop/H1 | +0.364 | +0.137 to +0.452 | 0.0001 | 0.0038 | True |
+| rq1/whisper-small/loop/H2 | +0.031 | +0.015 to +0.079 | 0.0001 | 0.0038 | True |
+| rq1/whisper-small/loop/H3 | +0.002 | +0.000 to +0.007 | 0.0071 | 0.0781 | False |
+| rq1/whisper-small/copy/H1 | +0.308 | +0.232 to +0.378 | 0.0001 | 0.0038 | True |
+| rq1/whisper-small/copy/H2 | +0.068 | +0.016 to +0.157 | 0.0014 | 0.0210 | True |
+| rq1/whisper-small/copy/H3 | +0.077 | +0.013 to +0.204 | 0.0002 | 0.0044 | True |
+| rq1/whisper-large-v3/invented/H1 | -0.040 | -0.099 to +0.016 | 0.9193 | 1.0000 | False |
+| rq1/whisper-large-v3/invented/H2 | -0.031 | -0.083 to +0.014 | 0.9061 | 1.0000 | False |
+| rq1/whisper-large-v3/invented/H3 | +0.034 | +0.012 to +0.064 | 0.0010 | 0.0170 | True |
+| rq1/whisper-large-v3/loop/H1 | +0.292 | +0.147 to +0.388 | 0.0001 | 0.0038 | True |
+| rq1/whisper-large-v3/loop/H2 | +0.026 | +0.013 to +0.063 | 0.0001 | 0.0038 | True |
+| rq1/whisper-large-v3/loop/H3 | +0.006 | +0.002 to +0.016 | 0.0024 | 0.0312 | True |
+| rq1/whisper-large-v3/copy/H1 | +0.439 | +0.224 to +0.552 | 0.0001 | 0.0038 | True |
+| rq1/whisper-large-v3/copy/H2 | +0.037 | -0.003 to +0.083 | 0.0299 | 0.1495 | False |
+| rq1/whisper-large-v3/copy/H3 | +0.021 | +0.000 to +0.067 | 0.0238 | 0.1428 | False |
+| rq2/ragtruth/Qwen3-4B/H4 | +0.027 | +0.017 to +0.038 | 0.0001 | 0.0038 | True |
+| rq2/ragtruth/Qwen3-4B/H5 | +0.020 | +0.013 to +0.026 | 0.0001 | 0.0038 | True |
+| rq2/ragtruth/Qwen3-4B/H6 | +0.046 | +0.007 to +0.084 | 0.0123 | 0.1107 | False |
+| rq2/ragtruth/Phi-4-mini-instruct/H4 | +0.050 | +0.037 to +0.062 | 0.0001 | 0.0038 | True |
+| rq2/ragtruth/Phi-4-mini-instruct/H5 | +0.026 | +0.015 to +0.036 | 0.0001 | 0.0038 | True |
+| rq2/ragtruth/Phi-4-mini-instruct/H6 | +0.065 | +0.029 to +0.101 | 0.0008 | 0.0152 | True |
+| rq2/halueval/Qwen3-4B/H6 | +0.009 | +0.006 to +0.012 | 0.0001 | 0.0038 | True |
+| rq2/halueval/Phi-4-mini-instruct/H6 | +0.010 | +0.006 to +0.013 | 0.0001 | 0.0038 | True |
