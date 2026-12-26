@@ -1,5 +1,5 @@
 {
- "gpu_hours": 9.715,
+ "gpu_hours": 11.393,
  "steps": [
   {
    "file": "rq1/dev/provenance__whisper-base__decode.json",
@@ -50,10 +50,40 @@
    "seconds": 411.32462525367737
   },
   {
+   "file": "rq2/dev/provenance__halueval__Phi-4-mini-instruct__scores.json",
+   "step": "rq2 scores",
+   "gpu": "NVIDIA RTX 4000 Ada Generation",
+   "seconds": 798.2238609790802
+  },
+  {
+   "file": "rq2/dev/provenance__halueval__Qwen3-4B__scores.json",
+   "step": "rq2 scores",
+   "gpu": "NVIDIA RTX 4000 Ada Generation",
+   "seconds": 913.4180207252502
+  },
+  {
+   "file": "rq2/dev/provenance__ragtruth__Phi-4-mini-instruct__scores.json",
+   "step": "rq2 scores",
+   "gpu": "NVIDIA RTX 4000 Ada Generation",
+   "seconds": 1845.5448529720306
+  },
+  {
+   "file": "rq2/dev/provenance__ragtruth__Qwen3-4B__scores.json",
+   "step": "rq2 scores",
+   "gpu": "NVIDIA RTX 4000 Ada Generation",
+   "seconds": 2355.5781514644623
+  },
+  {
    "file": "sanity/provenance__audiomap.json",
    "step": "sanity audiomap",
    "gpu": "NVIDIA RTX 4000 Ada Generation",
    "seconds": 1521.6028788089752
+  },
+  {
+   "file": "sanity/provenance__randomise.json",
+   "step": "sanity randomise",
+   "gpu": "NVIDIA RTX 4000 Ada Generation",
+   "seconds": 127.48972725868225
   }
  ]
 }
