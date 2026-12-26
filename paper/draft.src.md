@@ -21,7 +21,7 @@ question or the answer so far.
 
 Erasing part of the input and watching the output change is a common way to ask what a neural model
 used [14], and it carries two traps. Removing a source is not neutral, because what replaces it is itself
-an input the model reacts to, and silence is a known trigger for Whisper [1]. Credit also depends on how
+an input the model reacts to, and silence is linked to the words Whisper invents [1]. Credit also depends on how
 sources are combined, because a source that carries the others tends to win a leave-one-out comparison.
 We address the first by fixing one removal operator per source and repeating every result under the
 others, and the second by reporting exact Shapley values and pairwise interactions next to the raw
