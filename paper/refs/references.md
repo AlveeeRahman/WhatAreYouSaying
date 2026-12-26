@@ -72,6 +72,8 @@ RePEc abstract of the 1999 paper (https://ideas.repec.org/a/spr/jogath/v28y1999i
 
 > "An axiomatization of the interaction between the players of any coalition is given. It is based on three axioms: linearity, dummy and symmetry. These interaction indices extend the Banzhaf and Shapley values when using in addition two equivalent recursive axioms."
 
+Third check, 2026-12-26 at 10:55: the 1998 working paper version (Université de Liège, GEMME 9818, 23 pages) is listed on RePEc with no download, so no open text of either version was found.
+
 Definition as restated by Grabisch, Marichal and Roubens 2000, Section 1, Eq. (5):
 
 > "The Shapley interaction index related to v, denoted I_Sh, is defined by I_Sh(S) := Σ_{T⊆N∖S} [(n − t − s)! t! / (n − s + 1)!] Σ_{L⊆S} (−1)^{s−l} v(L ∪ T), S ⊆ N." (transcribed from the PDF; lowercase letters are the sizes of the sets)
@@ -108,7 +110,7 @@ Definition as restated by Grabisch, Marichal and Roubens 2000, Section 1, Eq. (5
 
 **Canonical URL.** https://www.jstor.org/stable/4615733
 
-**Read.** Citation details only (web bibliographic sources; JSTOR full text not accessed, and a third-party copy returned HTTP 403). No DOI exists for this article.
+**Read.** Citation details only (web bibliographic sources; JSTOR full text not accessed, and a third-party copy returned HTTP 403). No DOI exists for this article. Checked again on 2026-12-26 at 10:55: the same third-party copy still returned HTTP 403 through a second fetcher, so the paper stays unread.
 
 **Status.** **Verified.** Volume 6, issue 2, pages 65–70, 1979, JSTOR stable ID 4615733, confirmed across several bibliographic sources.
 
