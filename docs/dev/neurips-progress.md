@@ -79,15 +79,19 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
   before any RQ2 score existed, with their test code (`tables_rq2.tests`, `family.py`), then frozen as above.
   hall-hunter pass on the draft: every claim checked against the code and the result files. One finding, section 7 promised
   the tests under every operator variant and the code ran the primary operators only. Fixed in `6c7ecd5`.
-- [ ] S2. RQ1 speech on the held-out split: whisper-tiny, base, small, large-v3 at pinned revisions, baselines (surprisal, entropy, average log-probability, no-speech probability, compression ratio), AUROC and AP per class with cluster-bootstrap 95% intervals over clips.
+- [x] S2. RQ1 speech on the held-out split: whisper-tiny, base, small, large-v3 at pinned revisions, baselines (surprisal, entropy, average log-probability, no-speech probability, compression ratio), AUROC and AP per class with cluster-bootstrap 95% intervals over clips.
   Test decodes `4577dda`, test scores tiny `0b89844`, base `42f3d96`, small `a88e051`, all from clean commits after the freeze.
-  whisper-large-v3 test scoring running (started 07:44 on 26 Dec from clean `2286364`).
-- [ ] S3. RQ2 text: three-source design on RAG answers, RAGTruth only if its licence allows, one more dataset, two open model families, no gated access.
+  whisper-large-v3 test scores `959d4d7` (from clean `2286364`, 07:44 to 14:45 on 26 Dec, `code_dirty` false, no replay
+  mismatches, 7.02 GPU hours). Tables, AUROC and AP with 95% cluster-bootstrap intervals over recordings, in
+  `paper/results/rq1/test/tables.md` and `tables.json`, tests in `tests.json`, figures `paper/figures/rq1_*__test.*` (`0752ba0`).
+  whisper-base and whisper-small have invented words in fewer than 5 test recordings, so their invented tests are not testable,
+  as the prereg says. Largest source wins (leave-one-out) gives earlier words for most spoken and invented words alike.
+- [x] S3. RQ2 text: three-source design on RAG answers, RAGTruth only if its licence allows, one more dataset, two open model families, no gated access.
   Dev runs done for Qwen3-4B and Phi-4-mini on RAGTruth and HaluEval, all from clean commits (`f4af030`, `8752fe6`, `d8e8c96`,
   `f4468af`). Dev tables, strata and covariate models in `paper/results/rq2/dev/`. On HaluEval, log length alone gives AUROC 0.981 on dev.
   Test split scored once, all four runs from clean commits after the freeze (`6ab92dd`, `559d254`, `2286364`, `bc4b2e1`). Tables and
   the eight raw test p-values in `1a59653`. Every difference is positive with its interval above zero, under every operator. Entropy,
-  not in the prereg, matches the passage support with the same covariates (exploratory). Holm waits for RQ1.
+  not in the prereg, matches the passage support with the same covariates (exploratory). Holm in `0752ba0`, see S5.
 - [x] S4. Deletion and insertion curves, model-randomisation sanity check (Adebayo et al. 2018, read first).
   Code `paper/study/sanity.py` (randomise, textmap, audiomap on whisper-base and dev data) and `paper/study/sanity_tables.py`
   (`2c36630`). The pass rule (Spearman below 0.5 once the whole decoder is re-initialised) was committed in `2c36630`, before
@@ -99,6 +103,9 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
   0.412 nats [0.214, 0.613], WAYS patch map 2.464 [2.250, 2.674], insertion areas negative with intervals below 0.
   Both reruns byte-identical to the first runs, and every sanity provenance now records its wall time (`509765e`, `e50258c`).
 - [ ] S5. Holm correction across the pre-registered tests, every result reported, exploratory work labelled.
+  Holm over the one family of RQ1 and RQ2 in `paper/results/tests__test.json` (`0752ba0`): 26 of 38 tested hold at 0.05, six
+  RQ1 tests not testable. Per variant: noise 20 of 30 hold with 1 conclusion changed, other 22 of 38 with 4 changed, filler and
+  mask 26 of 38 with none changed. Ticked when the draft reports every one of them.
 - [ ] S6. `paper/reproduce.sh` regenerates every table and figure from committed raw results, provenance on every result file, total GPU hours recorded.
   Mechanism in place (`537a76f`): `paper/reproduce.sh` rebuilds every table, `--check` compares with HEAD byte for byte, and
   `paper/reproduce_clean.sh` runs that in a fresh venv of `paper/requirements.txt`. First check on the dev tables: byte-identical.
