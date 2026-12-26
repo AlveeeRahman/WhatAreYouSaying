@@ -2,10 +2,15 @@
 # The anonymised supplementary archive: the code and the committed results needed to rebuild every table
 # and figure, with identifying strings replaced, then scanned. Nothing is uploaded.
 # Usage: sh paper/make_anon_zip.sh [out.zip]   (from the repository root, on a clean tree)
-# Writes the archive (default: dist/supplementary-anon.zip) and paper/results/anon_scan.log. Third-party addresses (the
-# dependencies' own repositories) are kept, and only this project's own names, addresses and accounts are replaced.
+# Writes the archive (default: dist/supplementary-anon.zip) and paper/results/anon_scan.log. Personal strings to
+# scan for (people, accounts, email domains, machine and course names) are read from ANON_PATTERNS (default
+# logs/anon-patterns.txt, not committed) so that the repository does not name them, and the log numbers them.
+# Third-party addresses (the dependencies' own repositories) are kept, and only this project's own names,
+# addresses and accounts are replaced.
 set -eu
 OUT=${1:-dist/supplementary-anon.zip}
+PRIVATE=${ANON_PATTERNS:-logs/anon-patterns.txt}
+[ -s "$PRIVATE" ] || { echo "no private pattern file at $PRIVATE (one pattern per line, kept out of the repository)"; exit 1; }
 STAGE=$(mktemp -d)
 trap 'rm -rf "$STAGE"' EXIT
 mkdir -p "$STAGE/supplement" "$(dirname "$OUT")"
@@ -51,11 +56,18 @@ mkdir -p "$SCAN" && (cd "$SCAN" && unzip -q "$OUT_ABS")
 find "$SCAN" -name '*.gz' | while read -r f; do gzip -dc "$f" > "$f.scan.txt"; done
 echo "gzip members decompressed for the scan: $(find "$SCAN" -name '*.gz' | wc -l)" >> "$LOG"
 FOUND=0
-for pat in alveee rahman pirate buildforpeople whatareyousaying icloud cppesl '/home/' 'desktop/' e2eml milestone hamza clinhallu; do
-  n=$(grep -rIil -- "$pat" "$SCAN" | wc -l)
-  echo "  $pat: $n files" >> "$LOG"
-  [ "$n" -eq 0 ] || { FOUND=1; grep -rIil -- "$pat" "$SCAN" | sed "s#$SCAN/#    #" >> "$LOG"; }
-done
+scan() {
+  n=$(grep -rIil -- "$1" "$SCAN" | wc -l)
+  echo "  $2: $n files" >> "$LOG"
+  [ "$n" -eq 0 ] || { FOUND=1; grep -rIil -- "$1" "$SCAN" | sed "s#$SCAN/#    #" >> "$LOG"; }
+}
+for pat in alveee rahman pirate buildforpeople whatareyousaying '/home/' 'desktop/'; do scan "$pat" "$pat"; done
+i=0
+while IFS= read -r pat; do
+  [ -n "$pat" ] || continue
+  i=$((i + 1))
+  scan "$pat" "private pattern $i"
+done < "$PRIVATE"
 if [ "$FOUND" -eq 0 ]; then echo "result: clean" >> "$LOG"; else echo "result: NOT clean" >> "$LOG"; fi
 cat "$LOG"
 [ "$FOUND" -eq 0 ]
