@@ -18,11 +18,13 @@ CONSTANTS = {
     "common": ("SR", "SEEDS", "REVISIONS", "WHISPERS"),
     "rq1": ("K_SPOKEN",),
     "tables": ("CLASSES", "MARGIN", "PRIMARY"),
+    "stats": (),
     "text": ("K_WORDS", "SIZES"),
     "tables_rq2": ("DATASETS", "MODELS", "N_STRATA"),
     "sanity": ("MODEL", "FRACTIONS", "AUDIO_FRACTIONS", "N_RANDOM", "INIT"),
     "sanity_tables": ("RHO_PASS",),
 }
+DEFAULTS = {"stats": {"interval": ("level",)}, "tables": {"tests": ("min_recordings",)}}
 
 
 def _literal(node):
@@ -40,11 +42,17 @@ def constants():
             if isinstance(node, ast.Assign) and len(node.targets) == 1 and getattr(node.targets[0], "id", None) in names:
                 value = _literal(node.value)
                 if isinstance(value, dict):
-                    value = {"|".join(k) if isinstance(k, tuple) else k: v for k, v in value.items()}
+                    value = {"/".join(k) if isinstance(k, tuple) else k: v for k, v in value.items()}
                 found[node.targets[0].id] = list(value) if isinstance(value, tuple) else value
         missing = set(names) - set(found)
         if missing:
             raise KeyError(f"{module}: {sorted(missing)}")
+        for fn, args in DEFAULTS.get(module, {}).items():
+            node = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == fn)
+            pos = node.args.args[len(node.args.args) - len(node.args.defaults):]
+            for a, d in zip(pos, node.args.defaults, strict=True):
+                if a.arg in args:
+                    found[f"{fn}_{a.arg}"] = ast.literal_eval(d)
         out[module] = found
     return out
 

@@ -52,15 +52,19 @@
     "copy"
    ],
    "MARGIN": 0.02,
-   "PRIMARY": "neg_d_A"
+   "PRIMARY": "neg_d_A",
+   "tests_min_recordings": 5
+  },
+  "stats": {
+   "interval_level": 0.95
   },
   "text": {
    "K_WORDS": 40,
    "SIZES": {
-    "ragtruth|dev": 100,
-    "ragtruth|test": 160,
-    "halueval|dev": 300,
-    "halueval|test": 1000
+    "ragtruth/dev": 100,
+    "ragtruth/test": 160,
+    "halueval/dev": 300,
+    "halueval/test": 1000
    }
   },
   "tables_rq2": {

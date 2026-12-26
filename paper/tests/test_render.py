@@ -33,3 +33,10 @@ def test_a_typed_number_is_reported_and_a_bad_citation_stops(tmp_paper):
     (tmp_paper / "draft.src.md").write_text("{{t.json:models.x.auroc|.3f}}\n")
     with pytest.raises(KeyError):
         render.render()
+
+
+def test_maths_and_the_reference_list_are_not_typed_numbers(tmp_paper):
+    (tmp_paper / "draft.src.md").write_text("Shapley weights $|T|!(2-|T|)!/3!$ for Qwen3-4B.\n\n$$\nI_{ij} = 1/2\n$$\n\n"
+                                            "## References\n\n[1] Shapley, L. S. 1953. pp. 307-317.\n")
+    _, stray = render.render()
+    assert not stray

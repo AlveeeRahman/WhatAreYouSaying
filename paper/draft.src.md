@@ -1,0 +1,157 @@
+# Where does a word come from? Three-source attribution of hallucinated words in speech recognition and retrieval-augmented generation
+
+Draft. This file is the source: every number is a citation that `paper/study/render.py` fills in from a
+committed result file, and `paper/claims_ledger.md` lists each one. Sections still to be written say so.
+
+## Abstract
+
+To be written last, from the test-split results.
+
+## 1 Introduction
+
+To be written with the results.
+
+## 2 Method
+
+### 2.1 Three sources of a word
+
+An autoregressive model writes each word from what it is given and what it has already written. For a
+long-form speech recogniser the word has three sources: the audio of the current window (A), the text of
+the earlier windows that the decoder reads as a prompt (B), and the window's own transcript before the
+word (C). For a retrieval-augmented language model the same three are the retrieved passages (A), the
+question or task (B) and the answer before the word (C).
+
+We score a word $w$ under teacher forcing. $S_w(T)$ is its surprisal in nats, the sum over its tokens
+of the full-vocabulary negative log-probability, when only the sources in $T \subseteq N = \{A, B, C\}$
+are present. The value of a coalition is the surprisal it removes,
+
+$$
+v(T) = S_w(\emptyset) - S_w(T), \qquad v(\emptyset) = 0 .
+$$
+
+All eight coalitions of a word are scored by the same forward pass, so their values are comparable.
+
+### 2.2 Leave-one-out, Shapley values and interactions
+
+The leave-one-out rise of source $i$ is $d_i = S_w(N \setminus \{i\}) - S_w(N)$. Leave-one-out favours
+whichever source carries the others: taking away C removes the whole left context, and with it the
+sentence and the timestamps that tie the word to the audio. We therefore also report the exact Shapley
+value of each source [4],
+
+$$
+\phi_i = \sum_{T \subseteq N \setminus \{i\}} \frac{|T|!\,(|N| - |T| - 1)!}{|N|!} \bigl[v(T \cup \{i\}) - v(T)\bigr],
+$$
+
+which shares $v(N)$ among the three sources, and the pairwise Shapley interaction index [8, 3],
+
+$$
+I_{ij} = \tfrac{1}{2}\bigl[\Delta_{ij}(\emptyset) + \Delta_{ij}(\{k\})\bigr], \qquad
+\Delta_{ij}(T) = v(T \cup \{i, j\}) - v(T \cup \{i\}) - v(T \cup \{j\}) + v(T),
+$$
+
+with $k$ the third source. A large $I_{AC}$ means the audio and the earlier words support the word only
+together. A source that a word does not have (no earlier text, or the first word of a window) is a null
+player with value zero.
+
+### 2.3 Taking a source away
+
+Removal is part of the definition of an erasure attribution, so we fix one operator per source as
+primary and vary each in a sensitivity analysis.
+
+* Text sources. The primary operator deletes the tokens. Because the decoder has learned positions,
+  deletion shifts every later position, so we also replace the tokens with the same number of a neutral
+  filler token (a single space), keeping positions, and hide them with the attention mask, keeping both
+  positions and tokens.
+* Audio. The primary operator replaces the window with digital silence. Long stretches without speech are
+  associated with Whisper hallucinations [1], so silence is not a neutral reference. We also replace the
+  window with pink noise at the level of its own speech, and with audio of another speaker from the same
+  split, both from fixed seeds.
+
+### 2.4 Scores for a word
+
+The primary score is $-d_A$, minus the rise in surprisal when the audio alone is taken away, which is the
+measurement our released tool reports. A low value means the word does not need the audio. We report
+$-\phi_A$, $\phi_B$, $\phi_C$ and $-I_{AC}$ next to it.
+
+## 3 Setup
+
+### 3.1 A speech benchmark with known references
+
+We build recordings from LibriSpeech test-clean [7], released under CC BY 4.0. A seeded draw (seed
+{{facts.json:constants.common.SEEDS.split|d}}) puts {{facts.json:bench.dev.female|d}} female and
+{{facts.json:bench.dev.male|d}} male speakers in the development split and the other
+{{facts.json:bench.test.speakers|d}} speakers in the test split. The two splits share
+{{facts.json:bench.speaker_overlap|d}} speakers. Each speaker's chapters are cut into
+blocks of consecutive utterances of about {{facts.json:constants.bench.BLOCK_S|.0f}} s of speech, and
+each block becomes one recording with one long pause after its middle utterance. The pause lasts
+{{facts.json:constants.bench.PAUSES.0|.0f}}, {{facts.json:constants.bench.PAUSES.1|.0f}} or
+{{facts.json:constants.bench.PAUSES.2|.0f}} s and holds digital silence, room tone, louder pink noise or
+room tone with noise bursts, dealt in a balanced design from a seed. The development split has
+{{facts.json:bench.dev.recordings|d}} recordings ({{facts.json:bench.dev.audio_hours|.2f}} h of audio,
+{{facts.json:bench.dev.speech_hours|.2f}} h of speech) and the test split
+{{facts.json:bench.test.recordings|d}} ({{facts.json:bench.test.audio_hours|.2f}} h,
+{{facts.json:bench.test.speech_hours|.2f}} h). Every input and output is recorded by its SHA-256, and
+the build gives the same bytes on every run.
+
+### 3.2 Decoding and word labels
+
+Each recording is transcribed by whisper-tiny, base, small and large-v3 [6] at pinned revisions, with
+long-form greedy decoding, timestamps, conditioning on the previous window's text and no temperature
+fallback. We replay the decoder to keep each window's encoder input and full token sequence, so every
+score is computed on what the model saw. Hypothesis words are aligned to the reference after text
+normalisation and labelled spoken (aligned to a reference word), copied (an inserted word inside a word
+four-gram the reference also holds), invented (an inserted run with mostly distinct words and no
+reference four-gram), looped (an inserted run in which fewer than half the words are distinct) or other.
+The rules were fixed before any result of this study was seen. Every non-spoken word is scored, with up
+to {{facts.json:constants.rq1.K_SPOKEN|d}} spoken words per window drawn with a fixed seed.
+
+### 3.3 Baselines
+
+Per word we report the surprisal $S_w(N)$ and the mean full-vocabulary entropy over its tokens. Per window
+we compute Whisper's own hallucination signals as the reference implementation does: the average
+log-probability (the sum of the decoded tokens' log-probabilities over the number of tokens plus one), the
+probability of the no-speech token at the start of the transcript, and the compression ratio of the
+window's text [6]. Each word takes its window's value.
+
+### 3.4 Text
+
+To be written after the development runs of RQ2.
+
+### 3.5 Statistics
+
+We report the AUROC and average precision of each score for each class against spoken words, with
+{{facts.json:constants.stats.interval_level|.0%}} intervals from a bootstrap that resamples recordings,
+so words of one recording stay together. The pre-registered tests and their Holm correction [5] are in
+`paper/prereg.md`, committed before the test split was decoded. A class enters the tests for a model only
+when at least {{facts.json:constants.tables.tests_min_recordings|d}} test recordings hold it. Results
+outside the pre-registration are marked exploratory.
+
+## 4 Results
+
+To be written from the test-split tables.
+
+## 5 Limitations
+
+To be written with the results.
+
+## 6 Broader impact
+
+To be written with the results.
+
+## References
+
+[1] A. Koenecke, A. S. G. Choi, K. X. Mei, H. Schellmann and M. Sloane. Careless Whisper: speech-to-text hallucination harms. FAccT 2024, pp. 1672-1681.
+
+[2] J. Adebayo, J. Gilmer, M. Muelly, I. Goodfellow, M. Hardt and B. Kim. Sanity checks for saliency maps. NeurIPS 2018, pp. 9505-9515.
+
+[3] M. Grabisch and M. Roubens. An axiomatic approach to the concept of interaction among players in cooperative games. International Journal of Game Theory 28(4):547-565, 1999.
+
+[4] L. S. Shapley. A value for n-person games. Contributions to the Theory of Games II, pp. 307-317, 1953.
+
+[5] S. Holm. A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics 6, 1979.
+
+[6] A. Radford, J. W. Kim, T. Xu, G. Brockman, C. McLeavey and I. Sutskever. Robust speech recognition via large-scale weak supervision. ICML 2023.
+
+[7] V. Panayotov, G. Chen, D. Povey and S. Khudanpur. LibriSpeech: an ASR corpus based on public domain audio books. ICASSP 2015, pp. 5206-5210.
+
+[8] T. Murofushi and S. Soneda. Techniques for reading fuzzy measures (III): interaction index. 9th Fuzzy System Symposium, pp. 693-696, Sapporo, 1993. In Japanese.

@@ -368,3 +368,11 @@ Related sentences on the same page:
 - 10.52202/079017-3035
 
 All seven resolve in Crossref with matching titles and authors (checked with the research-hound `verify_citations.py` script and direct Crossref queries; the script's "failed" entries were the same DOIs picked up with a trailing full stop or comma from the prose). Report: `paper/refs/references_citation_report.json`.
+
+## 16. Murofushi and Soneda 1993, the pairwise interaction index
+
+**Citation.** T. Murofushi, S. Soneda. Techniques for reading fuzzy measures (III): interaction index. *9th Fuzzy System Symposium*, pp. 693–696, Sapporo, Japan, May 1993. In Japanese.
+
+**Read.** **Not read.** A symposium paper in Japanese with no copy found. The entry is copied from reference [15] of Grabisch, Marichal and Roubens, *Mathematics of Operations Research* 25(2), 2000 (author copy linked in section 3), read on 2026-12-25, which also states: "The origin of the idea is due to Murofushi and Soneda [15], who proposed an interaction index among a pair of criteria, based on multiattribute utility theory."
+
+**Status.** **Cited second-hand.** Cited only for the origin of the pairwise index, together with Grabisch and Roubens 1999 for its axiomatisation.

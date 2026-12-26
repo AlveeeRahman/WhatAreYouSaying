@@ -4,8 +4,8 @@
 path into its JSON (list items by index), and a Python format spec. This script replaces each citation with
 the value, writes `paper/draft.md`, and writes `paper/claims_ledger.md` with one row per citation: where it
 appears in the draft, the value, the file, the path and the line of the file that holds it. A citation that
-does not resolve stops the render. A digit in the source outside a citation, a code span, a heading number
-or a reference is reported, so a typed number cannot slip in.
+does not resolve stops the render. A digit in the source outside a citation, a code span, maths, a heading
+number, a model name or the reference list is reported, so a typed number cannot slip in.
 
 Usage: python -m paper.study.render
 """
@@ -17,7 +17,8 @@ import re
 from paper.study.common import PAPER, RESULTS
 
 CITE = re.compile(r"\{\{([^:}]+):([^|}]+)\|([^}]*)\}\}")
-ALLOWED = re.compile(r"`[^`]*`|\{\{[^}]*\}\}|\[\d+\]|^#+ .*$|^\s*\d+\.\s|https?://\S+|RQ\d|H\d|[A-Za-z]+-?\d+[A-Za-z0-9.-]*", re.M)
+ALLOWED = re.compile(r"`[^`]*`|\$[^$]+\$|\{\{[^}]*\}\}|\[\d+(?:,\s*\d+)*\]|CC BY(?:-[A-Z]+)* \d\.\d|"
+                     r"^#+ .*$|^\s*\d+\.\s|https?://\S+|RQ\d|H\d|[A-Za-z]+-?\d+[A-Za-z0-9.-]*", re.M)
 
 
 def resolve(file, path):
@@ -34,6 +35,7 @@ def line_of(file, path):
     i = 0
     for part in path.split("."):
         if part.isdigit():
+            i = min(i + int(part) + 1, len(lines) - 1)
             continue
         pat = f'"{part}":'
         while i < len(lines) and pat not in lines[i]:
@@ -54,10 +56,15 @@ def render():
             rows.append(dict(draft_line=n, text=text, file=f"paper/results/{file}", path=path, file_line=line_of(file, path)))
             return text
         out_lines.append(CITE.sub(sub, line))
-    stray = []
+    stray, in_math = [], False
     for n, line in enumerate(src.splitlines(), 1):
+        if line.strip().lower() == "## references":
+            break
+        if line.strip() == "$$":
+            in_math = not in_math
+            continue
         bare = ALLOWED.sub("", line)
-        if re.search(r"\d", bare):
+        if not in_math and re.search(r"\d", bare):
             stray.append((n, line.strip()[:100]))
     (PAPER / "draft.md").write_text("\n".join(out_lines) + "\n")
     ledger = ["# Claims ledger", "", "Every number in `paper/draft.md`, where it comes from. Written by `paper/study/render.py`.", "",
