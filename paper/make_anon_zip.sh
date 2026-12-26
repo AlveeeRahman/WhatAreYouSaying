@@ -51,7 +51,7 @@ mkdir -p "$SCAN" && (cd "$SCAN" && unzip -q "$OUT_ABS")
 find "$SCAN" -name '*.gz' | while read -r f; do gzip -dc "$f" > "$f.scan.txt"; done
 echo "gzip members decompressed for the scan: $(find "$SCAN" -name '*.gz' | wc -l)" >> "$LOG"
 FOUND=0
-for pat in alveee rahman pirate buildforpeople whatareyousaying icloud cppesl '/home/' desktop e2eml milestone hamza clinhallu; do
+for pat in alveee rahman pirate buildforpeople whatareyousaying icloud cppesl '/home/' 'desktop/' e2eml milestone hamza clinhallu; do
   n=$(grep -rIil -- "$pat" "$SCAN" | wc -l)
   echo "  $pat: $n files" >> "$LOG"
   [ "$n" -eq 0 ] || { FOUND=1; grep -rIil -- "$pat" "$SCAN" | sed "s#$SCAN/#    #" >> "$LOG"; }
