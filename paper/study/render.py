@@ -36,7 +36,7 @@ def line_of(file, path):
     None when the file is not in that form."""
     text = (RESULTS / file).read_text()
     data = json.loads(text)
-    if json.dumps(data, indent=1, default=float) + "\n" != text:
+    if json.dumps(data, indent=1, default=float) != text.rstrip("\n"):
         return None
     parts = path.split(".")
     node = data
