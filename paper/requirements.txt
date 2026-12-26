@@ -1,0 +1,8 @@
+# What paper/reproduce.sh needs to rebuild every table and figure from the committed results (no model run).
+numpy==2.5.2
+pandas==3.0.3
+scipy==1.18.0
+scikit-learn==1.9.1
+joblib==1.6.0
+threadpoolctl==3.8.0
+matplotlib==3.11.2

@@ -24,7 +24,6 @@ import math
 import zlib
 
 import numpy as np
-import torch
 
 SOURCES = ("A", "B", "C")
 COALITIONS = tuple(frozenset(c) for r in range(4) for c in itertools.combinations(SOURCES, r))
@@ -71,10 +70,17 @@ def coalition_input(ids, keep, n_prompt, toks, has_b, has_c, op, filler=FILLER):
     return tok[kept], new[t] - 1, hide[kept]
 
 
-@torch.no_grad()
 def score(model, enc, items, eot, batch=8, entropy=False):
     """items: (seq, positions, hidden) triples. Returns, per item, the surprisal at the positions (and the
-    full-vocabulary entropy there when entropy=True), float32, eager attention."""
+    full-vocabulary entropy there when entropy=True), float32, eager attention. torch is imported here, so
+    the analysis code that only needs shapley() runs without it."""
+    import torch
+
+    with torch.no_grad():
+        return _score(torch, model, enc, items, eot, batch, entropy)
+
+
+def _score(torch, model, enc, items, eot, batch, entropy):
     out = [None] * len(items)
     order = sorted(range(len(items)), key=lambda i: len(items[i][0]))
     dev = enc.device
