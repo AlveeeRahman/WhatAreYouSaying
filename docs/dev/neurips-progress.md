@@ -75,6 +75,9 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
 - [ ] S4. Deletion and insertion curves, model-randomisation sanity check (Adebayo et al. 2018, read first).
 - [ ] S5. Holm correction across the pre-registered tests, every result reported, exploratory work labelled.
 - [ ] S6. `paper/reproduce.sh` regenerates every table and figure from committed raw results, provenance on every result file, total GPU hours recorded.
+  Mechanism in place (`537a76f`): `paper/reproduce.sh` rebuilds every table, `--check` compares with HEAD byte for byte, and
+  `paper/reproduce_clean.sh` runs that in a fresh venv of `paper/requirements.txt`. First check on the dev tables: byte-identical.
+  Ticked when it passes on the final results.
 
 ## NeurIPS readiness
 
@@ -82,6 +85,7 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
 - [ ] N2. `paper/draft.md` with a claims ledger covering every number.
 - [ ] N3. Every reference checked at its primary source and marked read in full or in part.
 - [ ] N4. `paper/make_anon_zip.sh`, the zip scanned for names, URLs, accounts and sites, scan log committed, nothing uploaded.
+  Script in place (`bd00e35`), first scan clean (70 files). Ticked when the final archive is built and its scan log committed.
 
 ## Done gate
 
