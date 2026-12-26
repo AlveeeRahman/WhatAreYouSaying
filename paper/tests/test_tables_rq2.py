@@ -39,7 +39,8 @@ def test_rq2_tests_and_family(tmp_path, monkeypatch):
         _scores(rng, 60, 10, "answer").to_csv(tmp_path / "rq2" / split / "scores__halueval__m.csv.gz", index=False)
     tables_rq2.fit_dev()
     rows = tables_rq2.tests("test", n_boot=200)
-    assert [r["id"] for r in rows] == ["ragtruth/m/H4", "ragtruth/m/H5", "ragtruth/m/H6", "halueval/m/H6"]
+    assert [r["id"] for r in rows if r["variant"] == "primary"] == ["ragtruth/m/H4", "ragtruth/m/H5", "ragtruth/m/H6", "halueval/m/H6"]
+    assert len(rows) == 16 and {r["variant"] for r in rows} == {"primary", "filler", "mask", "other"}
     for r in rows:
         assert r["statistic"] > 0.1 and r["p"] < 0.05 and r["ci"][0] > 0
     (tmp_path / "rq1" / "test").mkdir(parents=True)
@@ -48,5 +49,16 @@ def test_rq2_tests_and_family(tmp_path, monkeypatch):
         dict(model="w", cls="copy", test="H1", status="not testable")])))
     out = family.family("test")
     assert out["n_tested"] == 5 and out["n_holds"] == 4
+    assert out["sensitivity"]["filler"] == dict(n_tested=4, n_holds=4, changed=[])
     held = {r["id"]: r.get("holds") for r in out["tests"]}
     assert held["rq1/w/loop/H1"] is False and held["rq1/w/copy/H1"] is None and held["rq2/halueval/m/H6"] is True
+
+
+def test_family_flags_a_conclusion_that_changes_under_a_variant(tmp_path, monkeypatch):
+    monkeypatch.setattr(family, "RESULTS", tmp_path)
+    (tmp_path / "rq1" / "test").mkdir(parents=True)
+    rows = [dict(model="w", cls="loop", test="H1", variant="primary", status="tested", statistic=0.1, ci=[0, 0.2], p=0.001),
+            dict(model="w", cls="loop", test="H1", variant="noise", status="tested", statistic=0.0, ci=[-0.1, 0.1], p=0.4)]
+    (tmp_path / "rq1" / "test" / "tests.json").write_text(json.dumps(dict(tests=rows)))
+    out = family.family("test")
+    assert out["n_holds"] == 1 and out["sensitivity"]["noise"]["changed"] == ["rq1/w/loop/H1@noise"]

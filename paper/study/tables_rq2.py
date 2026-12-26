@@ -32,12 +32,14 @@ WORD_SCORES = {
     "neg_d_A_other": lambda d: -d["d_A_other"],
     "phi_C": lambda d: d["phi_C_primary"],
 }
+VARIANTS = ("primary", "filler", "mask", "other")
+WORD_SCORES |= {f"neg_d_A@{v}": (lambda d, v=v: -d[f"d_A_{v}"]) for v in VARIANTS[1:]}
 N_STRATA = 3
 
 
 def load(split, dataset, model):
     d = pd.read_csv(RESULTS / "rq2" / split / f"scores__{dataset}__{model}.csv.gz")
-    d = stats.add_game(d, ["primary", "filler", "mask", "other"])
+    d = stats.add_game(d, list(VARIANTS))
     d["rel_pos"] = d.word_index / d.n_words.clip(lower=1)
     d["log_len"] = np.log(d.n_words.clip(lower=1))
     return d
@@ -160,9 +162,13 @@ def tables(split, n_boot=2000):
 
 
 PRIMARY = "neg_d_A"
-TESTS = (("H4", "word", f"cov+{PRIMARY}", "covariates"),
-         ("H5", "word", f"cov+{PRIMARY}", "cov+surprisal"),
-         ("H6", "answer", f"cov+mean_{PRIMARY}", "covariates"))
+
+
+def _tests(v):
+    p = PRIMARY if v == "primary" else f"{PRIMARY}@{v}"
+    return (("H4", "word", f"cov+{p}", "covariates"),
+            ("H5", "word", f"cov+{p}", "cov+surprisal"),
+            ("H6", "answer", f"cov+mean_{p}", "covariates"))
 
 
 def _cov_score(frame, level, name, m):
@@ -177,8 +183,10 @@ def _cov_score(frame, level, name, m):
 def tests(split, n_boot=10000):
     """The pre-registered RQ2 tests (paper/prereg.md): with the dev-fitted covariate models, H4 the primary
     score adds to length and position at word level, H5 it beats surprisal with the same covariates, H6 its
-    answer mean adds to length at answer level. One-sided bootstrap p-values over sources or questions,
-    raw; Holm runs over both questions in paper.study.family. Writes paper/results/rq2/<split>/tests.json."""
+    answer mean adds to length at answer level. Each is run with the primary operator and again with the
+    filler, mask and other variants (paper/prereg.md, section 7), on the same resamples. One-sided bootstrap
+    p-values over sources or questions, raw. Holm runs in paper.study.family. Writes
+    paper/results/rq2/<split>/tests.json."""
     cov = json.loads((RESULTS / "rq2" / "dev" / "covariates.json").read_text())
     rows = []
     for ds in DATASETS:
@@ -188,22 +196,21 @@ def tests(split, n_boot=10000):
             except FileNotFoundError:
                 continue
             a = answers(d)
-            frames = {"answer": (a, a.y_answer.to_numpy(bool))}
-            if ds == "ragtruth":
-                frames["word"] = (d, d.y.to_numpy(bool))
-            for h, level, top, ref in TESTS:
-                if level not in frames:
-                    continue
-                frame, y = frames[level]
+            frames = {"word": (d, d.y.to_numpy(bool))} if ds == "ragtruth" else {}
+            frames["answer"] = (a, a.y_answer.to_numpy(bool))
+            for level, (frame, y) in frames.items():
                 m = cov[f"{ds}/{model}"][level]
-                scores = {top: _cov_score(frame, level, top, m), ref: _cov_score(frame, level, ref, m)}
+                todo = [(v, *t) for v in VARIANTS for t in _tests(v) if t[1] == level]
+                names = sorted({t[3] for t in todo} | {t[4] for t in todo})
+                scores = {k: _cov_score(frame, level, k, m) for k in names}
                 boot = _fast_boot(frame.group.to_numpy(), y, scores, n_boot, SEEDS["bootstrap"])
-                dist = boot[top] - boot[ref]
                 point = {k: stats.auroc(s, y) for k, s in scores.items()}
-                rows.append(dict(id=f"{ds}/{model}/{h}", test=h, dataset=ds, model=model, level=level, score=top, reference=ref,
-                                 n=int(len(y)), n_positive=int(y.sum()), n_groups=int(frame.group.nunique()),
-                                 auroc=point[top], auroc_reference=point[ref], statistic=point[top] - point[ref],
-                                 ci=stats.interval(dist), p=stats.one_sided_p(dist)))
+                for v, h, _, top, ref in todo:
+                    dist = boot[top] - boot[ref]
+                    rows.append(dict(id=f"{ds}/{model}/{h}" + ("" if v == "primary" else f"@{v}"), test=h, variant=v, dataset=ds, model=model,
+                                     level=level, score=top, reference=ref, n=int(len(y)), n_positive=int(y.sum()),
+                                     n_groups=int(frame.group.nunique()), auroc=point[top], auroc_reference=point[ref],
+                                     statistic=point[top] - point[ref], ci=stats.interval(dist), p=stats.one_sided_p(dist)))
     write_json(RESULTS / "rq2" / split / "tests.json", dict(split=split, primary=PRIMARY, n_boot=n_boot, seed=SEEDS["bootstrap"], tests=rows))
     return rows
 

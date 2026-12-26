@@ -113,16 +113,21 @@ MARGIN = 0.02
 PRIMARY = "neg_d_A"
 
 
-def _features(d, names):
-    X = np.column_stack([BASELINES[k](d, "primary").to_numpy(np.float64) if k in BASELINES else SOURCE_SCORES[k](d, "primary").to_numpy(np.float64)
+def _features(d, names, variant="primary"):
+    X = np.column_stack([BASELINES[k](d, variant).to_numpy(np.float64) if k in BASELINES else SOURCE_SCORES[k](d, variant).to_numpy(np.float64)
                          for k in names])
     return X
 
 
+def _tag(variant):
+    return "baselines+primary" if variant == "primary" else f"baselines+primary@{variant}"
+
+
 def fit_combined(split="dev"):
-    """For each model and class, two logistic models fitted on the dev split: the five baselines, and the
-    five baselines with the primary score. Features are standardised with the dev means and deviations.
-    The coefficients are written to paper/results/rq1/<split>/combined.json and frozen before the test split."""
+    """For each model and class, logistic models fitted on the dev split: the five baselines, and the five
+    baselines with the primary score, once for each operator variant (paper/prereg.md, section 7). Features
+    are standardised with the dev means and deviations. The coefficients are written to
+    paper/results/rq1/<split>/combined.json and frozen before the test split."""
     from sklearn.linear_model import LogisticRegression
 
     out = {}
@@ -139,29 +144,32 @@ def fit_combined(split="dev"):
             if y.sum() == 0:
                 continue
             entry = {}
-            for tag, names in (("baselines", list(BASELINES)), ("baselines+primary", list(BASELINES) + [PRIMARY])):
-                X = _features(sub, names)
+            fits = [("baselines", list(BASELINES), "primary")] + [(_tag(v), list(BASELINES) + [PRIMARY], v) for v in game.VARIANTS]
+            for tag, names, v in fits:
+                X = _features(sub, names, v)
                 mu, sd = X.mean(0), X.std(0) + 1e-12
                 lr = LogisticRegression(C=1.0, max_iter=2000, class_weight="balanced").fit((X - mu) / sd, y)
-                entry[tag] = dict(features=names, mean=mu.tolist(), sd=sd.tolist(), coef=lr.coef_[0].tolist(), intercept=float(lr.intercept_[0]))
+                entry[tag] = dict(features=names, variant=v, mean=mu.tolist(), sd=sd.tolist(), coef=lr.coef_[0].tolist(),
+                                  intercept=float(lr.intercept_[0]))
             out[name][cls] = entry
     write_json(RESULTS / "rq1" / split / "combined.json", dict(fitted_on=split, models=out))
     return out
 
 
 def _combined_score(d, m):
-    X = _features(d, m["features"])
+    X = _features(d, m["features"], m.get("variant", "primary"))
     return ((X - np.asarray(m["mean"])) / np.asarray(m["sd"])) @ np.asarray(m["coef"]) + m["intercept"]
 
 
 def tests(split, combined_from="dev", n_boot=2000, min_recordings=5):
     """The pre-registered RQ1 tests on a split (paper/prereg.md): H1 primary score above surprisal, H2 not
     worse than the best of the five baselines by more than MARGIN (the best is taken inside every resample),
-    H3 the dev-fitted combined model with the primary score above the one without it. One-sided bootstrap
-    p-values over recordings, raw, for every test that has at least min_recordings recordings with the
-    class. Holm runs over both questions in paper.study.family. Writes paper/results/rq1/<split>/tests.json."""
+    H3 the dev-fitted combined model with the primary score above the one without it. Each is run with the
+    primary operators and again with every other operator variant (section 7), on the same resamples.
+    One-sided bootstrap p-values over recordings, raw, for every test that has at least min_recordings
+    recordings with the class. Holm runs in paper.study.family. Writes paper/results/rq1/<split>/tests.json."""
     comb = json.loads((RESULTS / "rq1" / combined_from / "combined.json").read_text())["models"]
-    rows, pvals = [], {}
+    rows = []
     for model in WHISPERS:
         name = model.split("/")[-1]
         try:
@@ -174,25 +182,28 @@ def tests(split, combined_from="dev", n_boot=2000, min_recordings=5):
             n_rec = int(sub[y].recording.nunique())
             base = dict(model=name, cls=cls, n_positive=int(y.sum()), n_recordings_with=n_rec)
             if n_rec < min_recordings or cls not in comb.get(name, {}):
-                for h in ("H1", "H2", "H3"):
-                    rows.append(dict(base, test=h, status="not testable"))
+                for v in game.VARIANTS:
+                    for h in ("H1", "H2", "H3"):
+                        rows.append(dict(base, test=h, variant=v, status="not testable"))
                 continue
             scores = {k: f(sub, "primary").to_numpy(np.float64) for k, f in BASELINES.items()}
-            scores[PRIMARY] = SOURCE_SCORES[PRIMARY](sub, "primary").to_numpy(np.float64)
             scores["comb_without"] = _combined_score(sub, comb[name][cls]["baselines"])
-            scores["comb_with"] = _combined_score(sub, comb[name][cls]["baselines+primary"])
+            for v in game.VARIANTS:
+                scores[f"{PRIMARY}@{v}"] = SOURCE_SCORES[PRIMARY](sub, v).to_numpy(np.float64)
+                scores[f"comb_with@{v}"] = _combined_score(sub, comb[name][cls][_tag(v)])
             boot = _fast_boot(sub.recording.to_numpy(), y, scores, n_boot, SEEDS["bootstrap"])
             point = {k: stats.auroc(s, y) for k, s in scores.items()}
             best_boot = np.max(np.column_stack([boot[k] for k in BASELINES]), axis=1)
             best_point = max(point[k] for k in BASELINES)
-            for h, diff, dist in (("H1", point[PRIMARY] - point["surprisal"], boot[PRIMARY] - boot["surprisal"]),
-                                  ("H2", point[PRIMARY] - best_point + MARGIN, boot[PRIMARY] - best_boot + MARGIN),
-                                  ("H3", point["comb_with"] - point["comb_without"], boot["comb_with"] - boot["comb_without"])):
-                key = f"{name}/{cls}/{h}"
-                pvals[key] = stats.one_sided_p(dist)
-                rows.append(dict(base, test=h, status="tested", statistic=float(diff), ci=stats.interval(dist), p=pvals[key],
-                                 auroc_primary=point[PRIMARY], auroc_surprisal=point["surprisal"], best_baseline=max(BASELINES, key=lambda k: point[k]),
-                                 auroc_best_baseline=best_point, auroc_comb_with=point["comb_with"], auroc_comb_without=point["comb_without"]))
+            for v in game.VARIANTS:
+                pk, ck = f"{PRIMARY}@{v}", f"comb_with@{v}"
+                for h, diff, dist in (("H1", point[pk] - point["surprisal"], boot[pk] - boot["surprisal"]),
+                                      ("H2", point[pk] - best_point + MARGIN, boot[pk] - best_boot + MARGIN),
+                                      ("H3", point[ck] - point["comb_without"], boot[ck] - boot["comb_without"])):
+                    rows.append(dict(base, test=h, variant=v, status="tested", statistic=float(diff), ci=stats.interval(dist),
+                                     p=stats.one_sided_p(dist), auroc_primary=point[pk], auroc_surprisal=point["surprisal"],
+                                     best_baseline=max(BASELINES, key=lambda k: point[k]), auroc_best_baseline=best_point,
+                                     auroc_comb_with=point[ck], auroc_comb_without=point["comb_without"]))
     write_json(RESULTS / "rq1" / split / "tests.json", dict(split=split, combined_from=combined_from, margin=MARGIN, primary=PRIMARY,
                                                            n_boot=n_boot, seed=SEEDS["bootstrap"], min_recordings=min_recordings, tests=rows))
     return rows

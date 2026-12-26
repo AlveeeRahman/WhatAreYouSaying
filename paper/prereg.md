@@ -81,10 +81,14 @@ separate spoken from invented words, and that is reported whatever the test spli
 
 ## 7. Sensitivity
 
-Every tested statistic is recomputed under the noise, other, filler and mask variants
-(`paper/design.md`, section 3). A conclusion "changes" when a hypothesis that holds under the primary
-operators does not hold under a variant, or the reverse, after the same Holm correction within that
-variant.
+Every tested hypothesis of sections 5 and 9 is run again under each other operator variant
+(`paper/design.md`, section 3): noise, other, filler and mask for RQ1, and filler, mask and other for
+RQ2. The models of H3 and of RQ2 that include the score are fitted on dev with the variant's score and
+frozen like the primary ones (`paper/results/rq1/dev/combined.json`, `paper/results/rq2/dev/covariates.json`).
+The tests under one variant form one Holm family at α = 0.05, adjusted like the primary family by
+`paper/study/family.py`. A conclusion changes when a hypothesis holds under the primary operators and not
+under a variant, or the reverse. Every change is reported. The pre-registered decision on each hypothesis
+is the one of the primary family.
 
 ## 8. RQ2: data, models and scores
 
