@@ -77,9 +77,14 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
   hall-hunter pass on the draft: every claim checked against the code and the result files. One finding, section 7 promised
   the tests under every operator variant and the code ran the primary operators only. Fixed in `6c7ecd5`.
 - [ ] S2. RQ1 speech on the held-out split: whisper-tiny, base, small, large-v3 at pinned revisions, baselines (surprisal, entropy, average log-probability, no-speech probability, compression ratio), AUROC and AP per class with cluster-bootstrap 95% intervals over clips.
+  Test decodes `4577dda`, test scores tiny `0b89844`, base `42f3d96`, small `a88e051`, all from clean commits after the freeze.
+  whisper-large-v3 test scoring running (started 07:44 on 26 Dec from clean `2286364`).
 - [ ] S3. RQ2 text: three-source design on RAG answers, RAGTruth only if its licence allows, one more dataset, two open model families, no gated access.
   Dev runs done for Qwen3-4B and Phi-4-mini on RAGTruth and HaluEval, all from clean commits (`f4af030`, `8752fe6`, `d8e8c96`,
   `f4468af`). Dev tables, strata and covariate models in `paper/results/rq2/dev/`. On HaluEval, log length alone gives AUROC 0.981 on dev.
+  Test split scored once, all four runs from clean commits after the freeze (`6ab92dd`, `559d254`, `2286364`, `bc4b2e1`). Tables and
+  the eight raw test p-values in `1a59653`. Every difference is positive with its interval above zero, under every operator. Entropy,
+  not in the prereg, matches the passage support with the same covariates (exploratory). Holm waits for RQ1.
 - [ ] S4. Deletion and insertion curves, model-randomisation sanity check (Adebayo et al. 2018, read first).
   Code `paper/study/sanity.py` (randomise, textmap, audiomap on whisper-base and dev data) and `paper/study/sanity_tables.py`
   (`2c36630`). The pass rule (Spearman below 0.5 once the whole decoder is re-initialised) was committed in `2c36630`, before
