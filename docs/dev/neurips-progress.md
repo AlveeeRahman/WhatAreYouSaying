@@ -70,6 +70,8 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
 ## Study, pre-registered
 
 - [ ] S1. `paper/prereg.md` written, hall-hunter run, committed, commit and file hash recorded before any test-split run.
+  RQ1 sections drafted on dev. RQ2 sections (8 and 9), the joint Holm family (10) and the sanity rule (11) drafted and committed
+  before any RQ2 score existed, with their test code (`tables_rq2.tests`, `family.py`). Not frozen yet.
 - [ ] S2. RQ1 speech on the held-out split: whisper-tiny, base, small, large-v3 at pinned revisions, baselines (surprisal, entropy, average log-probability, no-speech probability, compression ratio), AUROC and AP per class with cluster-bootstrap 95% intervals over clips.
 - [ ] S3. RQ2 text: three-source design on RAG answers, RAGTruth only if its licence allows, one more dataset, two open model families, no gated access.
 - [ ] S4. Deletion and insertion curves, model-randomisation sanity check (Adebayo et al. 2018, read first).
@@ -122,4 +124,8 @@ Choices and their reasons, in order.
 11. The draft is rendered from `paper/draft.src.md`. Each number is a citation into a committed result file, and the renderer
     refuses a citation it cannot resolve and lists any digit typed outside one. Setup numbers come from `paper/results/facts.json`,
     which reads the constants from the study code itself, so the draft cannot drift from the code.
-
+12. The tests of both questions form one Holm family (44 tests if every RQ1 pair is testable), not one per question. The brief asks for
+    Holm across the pre-registered tests, and one family is the stricter reading. The RQ2 hypotheses and their code were committed
+    before any RQ2 score existed, so the dev runs cannot have shaped them. `paper/design.md` had planned a likelihood-ratio test
+    for the covariate gain. It was dropped for the held-out AUROC difference, because frozen dev-fitted models leave no nested fit to
+    compare on the test split.

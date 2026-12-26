@@ -158,8 +158,8 @@ def tests(split, combined_from="dev", n_boot=2000, min_recordings=5):
     """The pre-registered RQ1 tests on a split (paper/prereg.md): H1 primary score above surprisal, H2 not
     worse than the best of the five baselines by more than MARGIN (the best is taken inside every resample),
     H3 the dev-fitted combined model with the primary score above the one without it. One-sided bootstrap
-    p-values over recordings, Holm across every test that has at least min_recordings recordings with the
-    class. Writes paper/results/rq1/<split>/tests.json."""
+    p-values over recordings, raw, for every test that has at least min_recordings recordings with the
+    class. Holm runs over both questions in paper.study.family. Writes paper/results/rq1/<split>/tests.json."""
     comb = json.loads((RESULTS / "rq1" / combined_from / "combined.json").read_text())["models"]
     rows, pvals = [], {}
     for model in WHISPERS:
@@ -193,12 +193,6 @@ def tests(split, combined_from="dev", n_boot=2000, min_recordings=5):
                 rows.append(dict(base, test=h, status="tested", statistic=float(diff), ci=stats.interval(dist), p=pvals[key],
                                  auroc_primary=point[PRIMARY], auroc_surprisal=point["surprisal"], best_baseline=max(BASELINES, key=lambda k: point[k]),
                                  auroc_best_baseline=best_point, auroc_comb_with=point["comb_with"], auroc_comb_without=point["comb_without"]))
-    adj = stats.holm(pvals)
-    for r in rows:
-        key = f"{r['model']}/{r['cls']}/{r['test']}"
-        if key in adj:
-            r["p_holm"] = adj[key]
-            r["holds"] = bool(adj[key] < 0.05)
     write_json(RESULTS / "rq1" / split / "tests.json", dict(split=split, combined_from=combined_from, margin=MARGIN, primary=PRIMARY,
                                                            n_boot=n_boot, seed=SEEDS["bootstrap"], min_recordings=min_recordings, tests=rows))
     return rows

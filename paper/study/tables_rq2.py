@@ -159,11 +159,65 @@ def tables(split, n_boot=2000):
     print("\n".join(lines))
 
 
+PRIMARY = "neg_d_A"
+TESTS = (("H4", "word", f"cov+{PRIMARY}", "covariates"),
+         ("H5", "word", f"cov+{PRIMARY}", "cov+surprisal"),
+         ("H6", "answer", f"cov+mean_{PRIMARY}", "covariates"))
+
+
+def _cov_score(frame, level, name, m):
+    base = _covariates(frame, level)
+    if name == "covariates":
+        return _logit_score(base, m["covariates"])
+    k = name.removeprefix("cov+")
+    s = (WORD_SCORES[k](frame) if level == "word" else frame[k]).to_numpy(np.float64)
+    return _logit_score(np.column_stack([base, s]), m[k])
+
+
+def tests(split, n_boot=10000):
+    """The pre-registered RQ2 tests (paper/prereg.md): with the dev-fitted covariate models, H4 the primary
+    score adds to length and position at word level, H5 it beats surprisal with the same covariates, H6 its
+    answer mean adds to length at answer level. One-sided bootstrap p-values over sources or questions,
+    raw; Holm runs over both questions in paper.study.family. Writes paper/results/rq2/<split>/tests.json."""
+    cov = json.loads((RESULTS / "rq2" / "dev" / "covariates.json").read_text())
+    rows = []
+    for ds in DATASETS:
+        for model in MODELS:
+            try:
+                d = load(split, ds, model)
+            except FileNotFoundError:
+                continue
+            a = answers(d)
+            frames = {"answer": (a, a.y_answer.to_numpy(bool))}
+            if ds == "ragtruth":
+                frames["word"] = (d, d.y.to_numpy(bool))
+            for h, level, top, ref in TESTS:
+                if level not in frames:
+                    continue
+                frame, y = frames[level]
+                m = cov[f"{ds}/{model}"][level]
+                scores = {top: _cov_score(frame, level, top, m), ref: _cov_score(frame, level, ref, m)}
+                boot = _fast_boot(frame.group.to_numpy(), y, scores, n_boot, SEEDS["bootstrap"])
+                dist = boot[top] - boot[ref]
+                point = {k: stats.auroc(s, y) for k, s in scores.items()}
+                rows.append(dict(id=f"{ds}/{model}/{h}", test=h, dataset=ds, model=model, level=level, score=top, reference=ref,
+                                 n=int(len(y)), n_positive=int(y.sum()), n_groups=int(frame.group.nunique()),
+                                 auroc=point[top], auroc_reference=point[ref], statistic=point[top] - point[ref],
+                                 ci=stats.interval(dist), p=stats.one_sided_p(dist)))
+    write_json(RESULTS / "rq2" / split / "tests.json", dict(split=split, primary=PRIMARY, n_boot=n_boot, seed=SEEDS["bootstrap"], tests=rows))
+    return rows
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("split")
     ap.add_argument("--boot", type=int, default=2000)
+    ap.add_argument("--tests", action="store_true", help="run the pre-registered tests only")
     a = ap.parse_args()
-    if a.split == "dev":
-        fit_dev()
-    tables(a.split, a.boot)
+    if a.tests:
+        for r in tests(a.split, a.boot):
+            print(r)
+    else:
+        if a.split == "dev":
+            fit_dev()
+        tables(a.split, a.boot)

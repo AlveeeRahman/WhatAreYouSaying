@@ -153,11 +153,14 @@ recorded before use.
 **Source C** (fix 6) is the answer's own earlier tokens, taken away with the same three operators as
 speech, so both studies run one method.
 
-**Length and position** (fix 5). Token-level results are reported within strata of token position in
-the answer, and answer-level results within strata of answer length, with the strata fixed on dev.
-A logistic model with log length, relative position and their interaction as covariates is fitted with
-and without the source scores, and the gain is reported as the likelihood-ratio test and the AUROC
-difference on the held-out split.
+**Length and position** (fix 5). Word-level results are reported within strata of relative word
+position and answer length, and answer-level results within strata of answer length, with the strata
+fixed on dev. A logistic model with log length, relative position and their interaction as covariates
+is fitted on dev with and without each source score, and the gain is reported as the AUROC difference
+on the held-out split with a cluster-bootstrap interval. A likelihood-ratio test was planned here and
+dropped before any RQ2 score existed: the models are fitted on dev and frozen, so on the test split
+there is no nested fit for it to compare, and the held-out AUROC difference is the comparison a reader
+can check.
 
 **Splits.** RAGTruth's own train and test split: dev is a seeded sample of its train part, test is its
 test part. HaluEval QA: a seeded split by question.

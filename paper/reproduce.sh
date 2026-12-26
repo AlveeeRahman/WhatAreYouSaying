@@ -37,7 +37,9 @@ if has "paper/results/rq2/dev/scores__*.csv.gz"; then
 fi
 if has "paper/results/rq2/test/scores__*.csv.gz"; then
   $PY -m paper.study.tables_rq2 test --boot 2000 > /dev/null
+  $PY -m paper.study.tables_rq2 test --tests --boot 10000 > /dev/null
 fi
+if has "paper/results/rq*/test/tests.json"; then $PY -m paper.study.family test; fi
 if [ -f paper/study/sanity_tables.py ]; then $PY -m paper.study.sanity_tables; fi
 if [ -f paper/study/figures.py ]; then $PY -m paper.study.figures; fi
 $PY -m paper.study.facts
