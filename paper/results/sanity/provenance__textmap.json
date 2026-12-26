@@ -1,5 +1,5 @@
 {
- "code_commit": "4914af307908a67fa3a1e82e2b07ec313e6e7bac",
+ "code_commit": "58bf84c1b768fcc2d55e7a5cdc415afccf20fd38",
  "code_dirty": false,
  "python": "3.12.3",
  "platform": "Linux-6.14.0-35-generic-x86_64-with-glibc2.39",
@@ -122,5 +122,6 @@
  ],
  "runtime_multiplier": 2.88,
  "step": "sanity textmap",
- "n": 20
+ "n": 20,
+ "wall_seconds": 96.12497138977051
 }
