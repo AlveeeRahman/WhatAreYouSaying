@@ -66,7 +66,7 @@ Status key: **Verified** means the citation details and the claim both hold. **V
 
 **Canonical URL.** https://doi.org/10.1007/s001820050125 (Crossref record confirms authors, title, journal, volume 28, issue 4, pages 547–565, year 1999)
 
-**Read.** **Not read** (the primary text). The Springer page returned HTTP 503 during this check and the article is paywalled; no open copy was found. Read instead: the RePEc abstract of the article, and Section 1 of a later paper by the same two authors with Marichal, which restates the definition and attributes its axiomatisation to Grabisch and Roubens 1999: M. Grabisch, J.-L. Marichal, M. Roubens, "Equivalent representations of set functions", *Mathematics of Operations Research* 25(2):157–178, 2000 (author copy: https://ikojadin.perso.univ-pau.fr/kappalab/pub/GraMarRouMOR2000.pdf).
+**Read.** **Not read** (the primary text). The Springer page returned HTTP 503 during this check and the article is paywalled; no open copy was found. Checked again on 2026-12-26: Springer still answered 503, and Unpaywall lists the article as closed with no repository copy. The draft therefore cites the definition from Grabisch, Marichal and Roubens 2000 (section 17), which was read, and names this paper only as the axiomatisation. Read instead: the RePEc abstract of the article, and Section 1 of a later paper by the same two authors with Marichal, which restates the definition and attributes its axiomatisation to Grabisch and Roubens 1999: M. Grabisch, J.-L. Marichal, M. Roubens, "Equivalent representations of set functions", *Mathematics of Operations Research* 25(2):157–178, 2000 (author copy: https://ikojadin.perso.univ-pau.fr/kappalab/pub/GraMarRouMOR2000.pdf).
 
 RePEc abstract of the 1999 paper (https://ideas.repec.org/a/spr/jogath/v28y1999i4p547-565.html):
 
@@ -92,7 +92,9 @@ Definition as restated by Grabisch, Marichal and Roubens 2000, Section 1, Eq. (5
 
 **Canonical URL.** https://doi.org/10.1515/9781400881970-018
 
-**Read.** Citation details only (Crossref record and bibliographic sources; the chapter text was not read, as no claim beyond the citation was requested).
+**Read.** **Read in full**, as RAND paper P-295 (L. S. Shapley, "A Value for n-Person Games", 18 March 1952, 15 pages, the report the 1953 chapter was published from), from RAND's own PDF (https://www.rand.org/content/dam/rand/pubs/papers/2021/P295.pdf, linked as `citation_pdf_url` from https://www.rand.org/pubs/papers/P295.html), read on 2026-12-26. The 1953 chapter text itself was not read, and its page range is from Crossref.
+
+**Claim checked.** The draft's formula, φ_i = Σ_{T⊆N∖{i}} |T|!(|N|−|T|−1)!/|N|! [v(T∪{i}) − v(T)], is Shapley's Eq. (13), φ_i[v] = Σ_{S⊆N} γ_n(s)[v(S) − v(S−(i))] with γ_n(s) = (s−1)!(n−s)!/n! (Eq. (12); the extracted text drops the last "!", Eq. (11) shows it), after writing S = T ∪ {i}. The value is fixed by three axioms, symmetry, efficiency ("Σ_N φ_i[v] = v(N)") and additivity, and Lemma 1 gives φ_i = 0 for a player outside a carrier, which is the draft's null player. Shapley defines games as superadditive, but says the property is used once: "Only in this corollary have our results made use of the superadditive nature of the functions v" (Section 4, Corollary 1), so the formula and the axioms hold for the study's value function, which need not be superadditive.
 
 **Status.** **Verified.** Crossref gives "17. A Value for n-Person Games", *Contributions to the Theory of Games (AM-28), Volume II*, Princeton University Press, 1953.
 
@@ -344,8 +346,8 @@ Related sentences on the same page:
 | 1 | Koenecke et al. 2024, Careless Whisper | Verified | Association only; API-based, sentence-level audio |
 | 2 | Adebayo et al. 2018, Sanity Checks | Verified (read in full) | No numeric pass threshold; Guided Backprop wording differs between NeurIPS and arXiv v3 |
 | 3 | Grabisch & Roubens 1999 | Verified with discrepancy | Primary text not read (paywall, Springer 503); formula confirmed from the same authors' 2000 paper; pairwise index originates with Murofushi & Soneda 1993 |
-| 4 | Shapley 1953 | Verified | Pages 307–317 (Crossref says 307–318) |
-| 5 | Holm 1979 | Verified | No DOI; JSTOR 4615733 |
+| 4 | Shapley 1953 | Verified (read in full as RAND P-295) | Formula is Eq. (13); superadditivity used only in Corollary 1; pages 307–317 (Crossref says 307–318) |
+| 5 | Holm 1979 | Verified (citation details only) | No DOI; JSTOR 4615733; no open copy reachable on 2026-12-26 (a third-party copy returned 403) |
 | 6 | Radford et al. 2023, Whisper | Verified with discrepancy | Section 4.5/Table 7 is arXiv v1 numbering; ICML version uses Appendix A.1/Table 5 |
 | 7 | Panayotov et al. 2015 + licence | Verified | CC BY 4.0 on openslr.org/12 |
 | 8 | Niu et al. 2024, RAGTruth + licence | Verified with discrepancy | LICENSE: MIT; README BibTeX has the wrong author order and year |
@@ -356,6 +358,8 @@ Related sentences on the same page:
 | 13 | Qwen3 / Phi-4-mini | Verified with discrepancy | Both `gated: false`; Apache-2.0 and MIT; Phi report has a longer full title |
 | 14 | NeurIPS checklist | Found: NeurIPS 2026 | No NeurIPS 2027 call yet |
 | 15 | NeurIPS 2025 LLM policy | Verified | Sentence quoted |
+| 16 | Murofushi & Soneda 1993 | Not read | Japanese symposium paper; cited second-hand from entry 17 |
+| 17 | Grabisch, Marichal & Roubens 2000 | Verified (read in part) | Source of the interaction index as the draft states it |
 
 ## DOIs for automated checking
 
@@ -376,3 +380,13 @@ All seven resolve in Crossref with matching titles and authors (checked with the
 **Read.** **Not read.** A symposium paper in Japanese with no copy found. The entry is copied from reference [15] of Grabisch, Marichal and Roubens, *Mathematics of Operations Research* 25(2), 2000 (author copy linked in section 3), read on 2026-12-25, which also states: "The origin of the idea is due to Murofushi and Soneda [15], who proposed an interaction index among a pair of criteria, based on multiattribute utility theory."
 
 **Status.** **Cited second-hand.** Cited only for the origin of the pairwise index, together with Grabisch and Roubens 1999 for its axiomatisation.
+
+---
+
+## 17. Grabisch, Marichal and Roubens 2000, the source of the interaction index as the draft states it
+
+**Citation.** Michel Grabisch, Jean-Luc Marichal, Marc Roubens. Equivalent representations of set functions. *Mathematics of Operations Research* 25(2):157–178, 2000.
+
+**Read.** In part: Section 1 (the definitions of the Shapley and Banzhaf interaction indices and their history) and the reference list, from the author copy linked in section 3, read on 2026-12-25.
+
+**Claims it supports.** The pairwise Shapley interaction index of the draft (Section 1, Eq. (5) with S = {i, j}; derivation in section 3 above). "The origin of the idea is due to Murofushi and Soneda [15], who proposed an interaction index among a pair of criteria" and "the interaction indices I_B and I_Sh were axiomatically characterized by Grabisch and Roubens [9]" (Section 1). The draft cites it as [13] for the definition and names [8] and [3] as the origin and the axiomatisation it reports.

@@ -42,7 +42,8 @@ $$
 \phi_i = \sum_{T \subseteq N \setminus \{i\}} \frac{|T|!\,(|N| - |T| - 1)!}{|N|!} \bigl[v(T \cup \{i\}) - v(T)\bigr],
 $$
 
-which shares $v(N)$ among the three sources, and the pairwise Shapley interaction index [8, 3],
+which shares $v(N)$ among the three sources, and the pairwise Shapley interaction index in the form given
+by Grabisch, Marichal and Roubens [13], who trace it to [8] and its axioms to [3],
 
 $$
 I_{ij} = \tfrac{1}{2}\bigl[\Delta_{ij}(\emptyset) + \Delta_{ij}(\{k\})\bigr], \qquad
@@ -201,3 +202,5 @@ machine, so a user's recordings stay with them.
 [11] Qwen Team. Qwen3 technical report. arXiv:2505.09388, 2025.
 
 [12] Microsoft. Phi-4-Mini technical report: compact yet powerful multimodal language models via Mixture-of-LoRAs. arXiv:2503.01743, 2025.
+
+[13] M. Grabisch, J.-L. Marichal and M. Roubens. Equivalent representations of set functions. Mathematics of Operations Research 25(2):157-178, 2000.
