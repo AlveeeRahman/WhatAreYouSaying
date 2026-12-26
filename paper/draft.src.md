@@ -5,7 +5,22 @@ committed result file, and `paper/claims_ledger.md` lists each one. Sections sti
 
 ## Abstract
 
-To be written last, from the test-split results.
+A speech recogniser or a retrieval-augmented model sometimes writes words its input does not support. We
+ask where each word comes from. Three sources can support a word: the input (the audio, or the retrieved
+passages), the prompt (the earlier text, or the question) and the model's own earlier words. For every
+word we take each source away, score the fixed output again under teacher forcing, and report the
+leave-one-out rise in surprisal, exact Shapley values over the three sources and their pairwise
+interactions, under several ways of taking a source away. We test the measure on a benchmark of read
+speech with inserted pauses and noise, split by speaker, with every word labelled against the known
+reference, and on RAGTruth and HaluEval, under a pre-registration committed before the test split was
+decoded. The audio's leave-one-out support separated looped and copied words from spoken words in all four
+Whisper models and beat token surprisal, with AUROCs of {{rq1/test/tables.json:models.whisper-large-v3.classes.loop.scores.neg_d_A.auroc|.3f}} and
+{{rq1/test/tables.json:models.whisper-large-v3.classes.copy.scores.neg_d_A.auroc|.3f}} for whisper-large-v3. For invented words it fell below surprisal
+({{rq1/test/tables.json:models.whisper-large-v3.classes.invented.scores.neg_d_A.auroc|.3f}} against {{rq1/test/tables.json:models.whisper-large-v3.classes.invented.scores.surprisal.auroc|.3f}}), though it
+still added to a model of the five baselines. Taking the source with the largest leave-one-out rise as the source of
+a word did not separate the classes. On RAGTruth the passage support added to answer length and word
+position, though entropy, in an exploratory comparison, added as much. Of the {{tests__test.json:n_tested|d}} pre-registered tests that the data allowed,
+{{tests__test.json:n_holds|d}} held after Holm correction.
 
 ## 1 Introduction
 
