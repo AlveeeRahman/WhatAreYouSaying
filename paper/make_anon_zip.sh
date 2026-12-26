@@ -26,7 +26,7 @@ root = Path(sys.argv[1])
 subs = [
     (r"(?i)(https?://)?github\.com/AlveeeRahman/[A-Za-z0-9_.-]+", "https://anonymous.example/repository"),
     (r"(Copyright \(c\) \d{4}) .+", r"\1 Anonymous authors"),
-    (r"https?://(www\.)?buildforpeople\.dev\S*", "https://anonymous.example/site"),
+    (r"https?://(www\.)?buildforpeople\.dev[^\s\"'<>)\]]*", "https://anonymous.example/site"),
     (r"WhatAreYouSaying", "ANONYMOUS-TOOL"),
     (r"whatareyousaying", "anonymous-tool"),
     (r"Mr Pirate", "Anonymous"),
@@ -42,6 +42,7 @@ for p in root.rglob("*"):
             p.write_text(n)
 EOF
 (cd "$STAGE" && rm -f out.zip && zip -q -X -r out.zip supplement)
+python3 -c "import sys, tomllib; tomllib.load(open(sys.argv[1], 'rb'))" "$STAGE/supplement/pyproject.toml"
 cp "$STAGE/out.zip" "$OUT"
 OUT_ABS="$(cd "$(dirname "$OUT")" && pwd)/$(basename "$OUT")"
 LOG=paper/results/anon_scan.log
