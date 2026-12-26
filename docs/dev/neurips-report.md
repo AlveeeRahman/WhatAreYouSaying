@@ -108,4 +108,51 @@ The sixteen choices of the progress file's log apply here, each with its choice 
 
 ## Compared with the brief
 
-PENDING: line by line, after the last step.
+Each point of the brief, in its order, with what was done. Anything not done as written says why.
+
+Section 0, how each loop runs. Done: the progress file lists every step of sections 2 to 6, each result is logged
+with its commit, every commit is by Mr Pirate and pushed, and the loop ended only in a state the brief allows.
+
+Section 1, Pirate's decisions.
+- Frozen clock, package unchanged, every byte compared: done (A1).
+- "Largest source wins" kept as the pre-registered reading, reported as not separating spoken from invented
+  words, nothing tuned on the three recordings: done. It failed again on the test split (section 4.1 of the draft).
+- Fix 3 ships as an opt-in measurement, described as one: done (A2).
+
+Section 2, Phase A.
+- A1 to A4 and A6: done. In A4, two hall-hunter findings were kept on purpose, as the steps table says.
+- A5: done by another route. `git clone` is blocked here, so the fresh copy of main came from `git archive`. The
+  merge commit carries the name of the account that ran `gh`, because GitHub writes merges under that account.
+
+Section 3, Phase B: B1 and B2 done, no other branch created, `docs/social-preview` untouched.
+
+Section 4, method fixes: M1 to M6 done. In M4 the brief lists dropped words with the four classes. Here
+"dropped" means words the decoder wrote and the long-form logic then cut, as the design fixed before the study.
+They are labelled but not tested, because the pre-registered tests compare invented, looped and copied words with
+spoken ones.
+
+Section 5, the study.
+- S1: done, the pre-registration was committed 24 minutes before the first test result.
+- S2: done. Average precision came without an interval until the hall-hunter pass found it. The interval was
+  added from the same committed scores, with the same resamples, and no test-split model run was repeated.
+- S3: done. RAGTruth's licence file says MIT, HaluEval's says MIT, both models are open and not gated, and nothing
+  needed a sign-in, so nothing was skipped.
+- S4 and S5: done. Every pre-registered test is in Appendix A of the draft, failures included.
+- S6: PENDING the last clean run.
+
+Section 6, NeurIPS readiness.
+- N1: done on the 2026 checklist. The 2027 call is not out (checked 2026-12-26).
+- N2: done.
+- N3: done in part. Three cited sources could not be read (see the steps table).
+- N4: PENDING the final build.
+
+Section 7, done gate: see the gate printed at the end of the loop.
+
+Section 8, stop rules. None was hit. No step needed a token, key, sign-in or terms. The default path matched main
+byte for byte. The package's default output did not change. No other process needed the GPU, and only our own runs
+held it. No test-split result was run again after it was seen. The AP intervals and the table fixes after the audit
+recompute summaries from the committed test scores and run no model.
+
+Section 9, rules. Kept: one author on every commit, only the two named branches, one change to main, no Actions,
+no token read or logged, one GPU run at a time, public docs in plain English with no em dashes or semicolons, the
+9 ms erasure bug untouched, the two users not named, Hermes not touched.
