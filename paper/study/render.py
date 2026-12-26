@@ -16,6 +16,7 @@ import re
 
 from paper.study.common import PAPER, RESULTS
 
+MARK = "\u0000cited value\u0000"
 CITE = re.compile(r"\{\{([^:}]+):([^|}]+)\|([^}]*)\}\}")
 ALLOWED = re.compile(r"`[^`]*`|\$[^$]+\$|\{\{[^}]*\}\}|\[\d+(?:,\s*\d+)*\]|CC BY(?:-[A-Z]+)* \d\.\d|"
                      r"^#+ .*$|^\s*\d+\.\s|https?://\S+|RQ\d|H\d|[A-Za-z]+-?\d+[A-Za-z0-9.-]*", re.M)
@@ -30,19 +31,20 @@ def resolve(file, path):
 
 
 def line_of(file, path):
-    """The line of the file where the path's last key (or list item) is written, following the keys in order."""
-    lines = (RESULTS / file).read_text().splitlines()
-    i = 0
-    for part in path.split("."):
-        if part.isdigit():
-            i = min(i + int(part) + 1, len(lines) - 1)
-            continue
-        pat = f'"{part}":'
-        while i < len(lines) and pat not in lines[i]:
-            i += 1
-        if i == len(lines):
-            return None
-    return i + 1
+    """The line of the file where the value at the path starts. Every result file is written by common.write_json, so
+    the value is swapped for a marker, the data is dumped the same way, and the marker's line is the value's line.
+    None when the file is not in that form."""
+    text = (RESULTS / file).read_text()
+    data = json.loads(text)
+    if json.dumps(data, indent=1, default=float) + "\n" != text:
+        return None
+    parts = path.split(".")
+    node = data
+    for part in parts[:-1]:
+        node = node[int(part)] if isinstance(node, list) else node[part]
+    node[int(parts[-1]) if isinstance(node, list) else parts[-1]] = MARK
+    lines = json.dumps(data, indent=1, default=float).splitlines()
+    return next(n for n, line in enumerate(lines, 1) if json.dumps(MARK) in line)
 
 
 def render():
