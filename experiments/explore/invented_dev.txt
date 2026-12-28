@@ -1,0 +1,95 @@
+Exploratory run of experiments/explore/invented_dev.py on 2026-12-27, dev split only. The test split was not read.
+
+whisper-large-v3 dev: 283 invented words in 27 recordings, 10229 spoken
+  single  surprisal: 0.918
+  single    entropy: 0.928
+  single        d_A: 0.894
+  single    share_A: 0.885
+  single        d_B: 0.630
+  single    share_B: 0.714
+    LR surprisal+entropy: 0.903
+    LR + Whisper signals: 0.964
+      LR + three sources: 0.971
+                  LR all: 0.979
+      GB Whisper signals: 0.933
+                  GB all: 0.983
+whisper-small dev: 120 invented words in 12 recordings, 10709 spoken
+  single  surprisal: 0.898
+  single    entropy: 0.929
+  single        d_A: 0.940
+  single    share_A: 0.910
+  single        d_B: 0.669
+  single    share_B: 0.742
+    LR surprisal+entropy: 0.906
+    LR + Whisper signals: 0.974
+      LR + three sources: 0.975
+                  LR all: 0.973
+      GB Whisper signals: 0.945
+                  GB all: 0.949
+whisper-tiny dev: 175 invented words in 7 recordings, 10715 spoken
+  single  surprisal: 0.696
+  single    entropy: 0.740
+  single        d_A: 0.968
+  single    share_A: 0.953
+  single        d_B: 0.606
+  single    share_B: 0.688
+    LR surprisal+entropy: 0.576
+    LR + Whisper signals: 0.967
+      LR + three sources: 0.975
+                  LR all: 0.962
+      GB Whisper signals: 0.914
+                  GB all: 0.968
+whisper-base dev: 174 invented words in 7 recordings, 10952 spoken
+  single  surprisal: 0.760
+  single    entropy: 0.818
+  single        d_A: 0.976
+  single    share_A: 0.967
+  single        d_B: 0.458
+  single    share_B: 0.571
+    LR surprisal+entropy: 0.808
+    LR + Whisper signals: 0.990
+      LR + three sources: 0.977
+                  LR all: 0.982
+      GB Whisper signals: 0.919
+                  GB all: 0.937
+
+whisper-large-v3 dev, only windows that hold an invented word: 283 invented, 631 spoken
+  single  surprisal: 0.910
+  single    entropy: 0.923
+  single        d_A: 0.832
+  single    share_A: 0.818
+  single    share_B: 0.625
+  single    rel_pos: 0.619
+    LR surprisal+entropy: 0.885
+      LR + three sources: 0.939
+       LR all word-level: 0.942
+whisper-small dev, only windows that hold an invented word: 120 invented, 195 spoken
+  single  surprisal: 0.793
+  single    entropy: 0.808
+  single        d_A: 0.770
+  single    share_A: 0.754
+  single    share_B: 0.680
+  single    rel_pos: 0.343
+    LR surprisal+entropy: 0.750
+      LR + three sources: 0.829
+       LR all word-level: 0.800
+whisper-tiny dev, only windows that hold an invented word: 175 invented, 151 spoken
+  single  surprisal: 0.627
+  single    entropy: 0.645
+  single        d_A: 0.721
+  single    share_A: 0.706
+  single    share_B: 0.615
+  single    rel_pos: 0.374
+    LR surprisal+entropy: 0.511
+      LR + three sources: 0.741
+       LR all word-level: 0.690
+whisper-base dev, only windows that hold an invented word: 174 invented, 181 spoken
+  single  surprisal: 0.634
+  single    entropy: 0.662
+  single        d_A: 0.673
+  single    share_A: 0.676
+  single    share_B: 0.521
+  single    rel_pos: 0.468
+    LR surprisal+entropy: 0.541
+      LR + three sources: 0.701
+       LR all word-level: 0.658
