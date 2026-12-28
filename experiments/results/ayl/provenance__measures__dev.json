@@ -1,5 +1,5 @@
 {
- "code_commit": "2e7a68cc6883d10d4807b0956ce805160ffd4aef",
+ "code_commit": "9bc1f90646ef373e63ddfc8fdb21694f3159ef1f",
  "code_dirty": false,
  "python": "3.12.3",
  "platform": "Linux-6.14.0-35-generic-x86_64-with-glibc2.39",
@@ -91,5 +91,5 @@
  "split": "dev",
  "n_items": 12,
  "silero_vad": "6.3",
- "wall_s": 22.8
+ "wall_s": 22.9
 }
