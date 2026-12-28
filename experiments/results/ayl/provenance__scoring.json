@@ -1,0 +1,58 @@
+{
+ "code_commit": "5394d110820e5d985fbf929986f4e61b7ac92dd0",
+ "code_dirty": false,
+ "python": "3.12.3",
+ "platform": "Linux-6.14.0-35-generic-x86_64-with-glibc2.39",
+ "torch": "2.11.0+cu128",
+ "cuda": "12.8",
+ "gpu": "NVIDIA RTX 4000 Ada Generation",
+ "seeds": {
+  "rng": 303
+ },
+ "inputs": {},
+ "input_paths": {},
+ "models": {},
+ "claimed_dependencies": {
+  "numpy": "numpy==2.5.2",
+  "torch": "torch==2.11.0",
+  "transformers": "transformers==5.5.4",
+  "huggingface_hub": "huggingface_hub==1.27.0",
+  "soundfile": "soundfile==0.13.1",
+  "librosa": "librosa==0.11.0",
+  "jiwer": "jiwer==4.0.0",
+  "pandas": "pandas==3.0.3",
+  "scipy": "scipy==1.18.0",
+  "matplotlib": "matplotlib==3.11.2",
+  "aadd": "aadd @ git+https://github.com/gertelrina/aadd@c6a2debc706b55d940426dffcc4ac31c85e875be",
+  "openai": "openai==2.29.0",
+  "pytest": "pytest==8.4.2",
+  "ruff": "ruff==0.17.5",
+  "pillow": "pillow==12.2.0",
+  "playwright": "playwright==1.65.2"
+ },
+ "runtime_dependencies": {
+  "charset-normalizer": "3.5.2",
+  "cuda-bindings": "12.9.10",
+  "cuda-pathfinder": "1.9.1",
+  "numpy": "2.5.2",
+  "scipy": "1.18.0",
+  "setuptools": "81.0.0",
+  "torch": "2.11.0+cu128",
+  "tqdm": "4.70.1",
+  "typing_extensions": "4.16.0",
+  "ways": "0.4.1",
+  "whatareyousaying": "1.0.0"
+ },
+ "runtime_not_claimed": [
+  "charset-normalizer",
+  "cuda-bindings",
+  "cuda-pathfinder",
+  "setuptools",
+  "tqdm",
+  "typing_extensions",
+  "whatareyousaying"
+ ],
+ "runtime_multiplier": 0.62,
+ "script": "experiments/ayl/validate_scoring.py",
+ "wall_s": 203.7
+}
