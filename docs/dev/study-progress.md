@@ -148,6 +148,9 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
   pattern 0 files, clean, sha256 c7af0a8a5f01c50d39c27beef32a3558a2072a83bcddbd67c428f18489cffed4, in `dist/` (ignored), not
   uploaded. Scan log `paper/results/anon_scan.log`. `paper/reproduce.sh` run inside an extracted copy rebuilt every result
   file, figure and the draft byte-identical to the zip's own (`logs/study/anon-repro.log`, local).
+  Rebuilt on 2026-12-27 from `5f1b0b3` after the renames: every scanned name and replacement now comes from local files,
+  the old scan log is left out of the archive, 159 files, 13 patterns in 0 files, clean, sha256
+  e6ba3b4561ce2c71a5b2665e8973e0932723d07b39afaec610a65c95483844ac, not uploaded.
 
 ## Done gate
 
