@@ -48,3 +48,11 @@ def test_filled_pause_candidate():
 
 def test_semitones():
     assert m.semitones(200.0) == pytest.approx(12.0)
+
+
+def test_unvoiced_region_is_not_a_filled_pause():
+    rng = np.random.default_rng(5)
+    burst = rng.standard_normal(int(0.3 * SR)) * 0.05
+    x = synth.place([(0.6, burst), (1.4, synth.vowel(160.0, 0.45, SR))], 3.0, SR, 30, rng)
+    a = m.measure_answer(x, SR, question_time=0.3, regions=[(0.6, 0.9), (1.4, 1.85)])
+    assert a.filled_pause_candidates == 0

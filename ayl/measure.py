@@ -158,8 +158,8 @@ def measure_answer(x, sr, question_time=0.0, regions=None):
     for r in regs:
         if r is main or r[1] - r[0] < 0.15:
             continue
-        _, spread = pitch(x, sr, r[0], r[1])
-        if spread < 1.0:
+        f0, spread = pitch(x, sr, r[0], r[1])
+        if f0 == f0 and spread < 1.0:
             fp += 1
     f0, spread = pitch(x, sr, main[0], main[1])
     return Answer(

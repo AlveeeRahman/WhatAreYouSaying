@@ -6,6 +6,7 @@ is written only when the person asks for it.
 """
 
 import json
+import shutil
 import subprocess
 import sys
 import threading
@@ -29,6 +30,8 @@ class Microphone:
     """A live mono 16 kHz stream from arecord, held in memory. Sample positions are counted from the start."""
 
     def __init__(self, device=None, chunk=80, cmd=None):
+        if cmd is None and shutil.which("arecord") is None:
+            raise RuntimeError("AYL reads the microphone through arecord, which this system does not have. On Linux, install alsa-utils.")
         cmd = cmd or ["arecord", "-q", "-t", "raw", "-f", "S16_LE", "-r", str(SR), "-c", "1", "--buffer-time=40000", "--period-time=5000"]
         if device and cmd[0] == "arecord":
             cmd += ["-D", device]
@@ -124,7 +127,7 @@ def run_session(ask, capture, items=CARDS, rounds=20, seed=0, pick=None, do_expl
     return Report(trials, ranking, result, explanation, snr)
 
 
-def print_report(rep, out=None):
+def print_report(rep, out=None, saved=None):
     w = lambda s="": print(s, file=out or sys.stdout)
     w()
     w(f"Recording level: the voice sat about {rep.snr_db:.0f} dB above the background.")
@@ -148,7 +151,10 @@ def print_report(rep, out=None):
               f"pitch moved {e['after']['pitch']['latency']:+.2f}, noise added {e['after']['noise']['latency']:+.2f}")
             w(f"  pitch difference: as measured {e['before']['f0_st']:+.2f}, pitch moved {e['after']['pitch']['f0_st']:+.2f}")
     w()
-    w("Nothing from this session was saved.")
+    if saved:
+        w(f"Only the numbers you asked for are written, to {saved}. No audio and no transcript.")
+    else:
+        w("Nothing from this session was saved.")
 
 
 def summary_numbers(rep):
@@ -160,13 +166,13 @@ def summary_numbers(rep):
     return d
 
 
-def card_test(rounds=20, seed=None, device=None, do_explain=True, summary_out=None, items=CARDS, inp=input):
+def card_test(rounds=20, seed=None, device=None, do_explain=True, summary_out=None, items=CARDS, inp=input, mic_cmd=None, pause=(0.8, 1.5)):
     seed = int(time.time()) if seed is None else seed
     print("AYL card test. A research tool: it measures timing and voice, and it never says whether you lied.")
     print(f"Pick one of these in your head and keep it to yourself: {', '.join(items)}.")
     print("For every question, answer out loud with one word: no. Use a headset if you can. Nothing is saved.")
     inp("Press Enter when you have picked one. ")
-    mic = Microphone(device)
+    mic = Microphone(device, cmd=mic_cmd)
     try:
         time.sleep(1.0)
 
@@ -180,12 +186,11 @@ def card_test(rounds=20, seed=None, device=None, do_explain=True, summary_out=No
             c = inp("\nDone. Which one did you pick? Type it, or press Enter to skip: ").strip().lower()
             return c or None
 
-        rep = run_session(ask, mic.take, items=items, rounds=rounds, seed=seed, pick=pick, do_explain=do_explain)
+        rep = run_session(ask, mic.take, items=items, rounds=rounds, seed=seed, pick=pick, do_explain=do_explain, pause=pause)
     finally:
         mic.close()
-    print_report(rep)
+    print_report(rep, saved=summary_out)
     if summary_out:
         with open(summary_out, "w") as f:
             json.dump(summary_numbers(rep), f, indent=1, default=float)
-        print(f"Numbers only, written to {summary_out} because you asked.")
     return rep

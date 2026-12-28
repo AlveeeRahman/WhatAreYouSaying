@@ -41,12 +41,13 @@ class Trial:
     f0_hz: float | None
     loudness_db: float | None
     excluded: str | None = None
+    filled_pauses: int = 0
 
 
 def from_answer(item, answer):
     if answer is None:
         return Trial(item, None, None, None, None, excluded="no voice after the question")
-    t = Trial(item, answer.latency, answer.duration, answer.f0_hz, answer.loudness_db)
+    t = Trial(item, answer.latency, answer.duration, answer.f0_hz, answer.loudness_db, filled_pauses=answer.filled_pause_candidates)
     if answer.latency < MIN_LATENCY:
         t.excluded = "voice began too soon after the question"
     elif answer.latency > MAX_LATENCY:
@@ -94,6 +95,7 @@ class Result:
     differences: list
     excluded: list
     ranking: list = field(default_factory=list)
+    filled_pauses: tuple = (0, 0, 0, 0)
     rule: str = RULE
 
     def primary(self):
@@ -126,7 +128,8 @@ def compare(trials, item, boot=2000, perm=5000, seed=0):
                               float(np.nanmean(a)) if len(a) else np.nan, float(np.nanmean(b)) if len(b) else np.nan,
                               d, ci, (1 + hits) / (1 + perm)))
     excluded = [(t.item, t.excluded) for t in trials if t.excluded]
-    return Result(item, out, excluded)
+    fp = (sum(t.filled_pauses for t in ok if t.item == item), int(lab.sum()), sum(t.filled_pauses for t in ok if t.item != item), int((~lab).sum()))
+    return Result(item, out, excluded, filled_pauses=fp)
 
 
 def rank_items(trials, seed=0):
@@ -166,6 +169,8 @@ def describe(result, units=None):
             f"other items, d = {x.d:.2f} (95% interval {x.ci[0]:.2f} to {x.ci[1]:.2f}, one-sided p = {x.p_one_sided:.3f}, "
             f"{x.n_item} and {x.n_others} answers)."
         )
+    a, na, b, nb = result.filled_pauses
+    lines.append(f"Filled-pause candidates: {a} in {na} answers to '{result.item}', {b} in {nb} answers to the other items (counted, not scored).")
     if result.excluded:
         lines.append(f"{len(result.excluded)} answers left out: " + "; ".join(sorted({e for _, e in result.excluded})) + ".")
     lines.append(
