@@ -18,7 +18,8 @@ trap 'rm -rf "$STAGE"' EXIT
 mkdir -p "$STAGE/supplement" "$(dirname "$OUT")"
 git archive HEAD ways paper experiments/hallucination_case.py experiments/common.py requirements.txt pyproject.toml LICENSE \
     | tar -x -C "$STAGE/supplement"
-rm -f "$STAGE/supplement/paper/make_anon_zip.sh" "$STAGE/supplement/paper/refs/references.md"
+rm -f "$STAGE/supplement/paper/make_anon_zip.sh" "$STAGE/supplement/paper/refs/references.md" \
+    "$STAGE/supplement/paper/results/anon_scan.log"
 python3 - "$STAGE/supplement" "$SUBS" <<'EOF'
 import re
 import sys
