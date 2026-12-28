@@ -1,6 +1,6 @@
 {
- "code_commit": "2fdbcb6184fb59d74416781e1b60ff53d2618df6",
- "code_dirty": true,
+ "code_commit": "2e7a68cc6883d10d4807b0956ce805160ffd4aef",
+ "code_dirty": false,
  "python": "3.12.3",
  "platform": "Linux-6.14.0-35-generic-x86_64-with-glibc2.39",
  "torch": "2.11.0+cu128",
@@ -91,5 +91,5 @@
  "split": "dev",
  "n_items": 12,
  "silero_vad": "6.3",
- "wall_s": 24.3
+ "wall_s": 22.8
 }
