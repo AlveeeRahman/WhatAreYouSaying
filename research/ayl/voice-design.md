@@ -22,8 +22,8 @@ The concealed information test (CIT) works much better. A person is asked about 
 (the probe) among matched alternatives they do not (irrelevants), and each person is compared with themselves.
 With skin conductance, breathing, heart rate or EEG the effect sizes run from d = 0.89 to 1.89, and with key-press
 reaction times d = 1.05 over 114 studies after a bias correction (ayl-behaviour, section 4). Two limits come with
-it. It detects recognition of a detail, not lying in general. And key-press effects fall to d = 0.13 when people
-use countermeasures.
+it. It detects recognition of a detail, not lying in general. And a second meta-analysis of 17 studies found that
+reaction-time measures are susceptible to countermeasures.
 
 The spoken version is almost untested. One 2026 study had people pick a card and answer spoken questions about it.
 Mean response time was 1112 ms when revealing the card, 1930 ms when faking and 2134 ms when concealing, and the
