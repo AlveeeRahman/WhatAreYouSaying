@@ -35,6 +35,10 @@ def main():
     rise = [r["hum_noise_floor"] - r["noise_floor"] for r, c in zip(rows, clips, strict=True) if c["label"] == 1]
     out["hum_noise_floor_rise_db_median"] = float(np.nanmedian(rise))
     (a.OUT / "audit_diagnostics.json").write_text(json.dumps(out, indent=1) + "\n")
+    from ways.provenance import manifest, sha256
+
+    (a.OUT / "provenance__audit_diagnostics.json").write_text(json.dumps(manifest(extra=dict(script="experiments/ayl/audit_diagnostics.py",
+        dataset_zip_sha256=sha256(a.ZIP))), indent=1, default=str) + "\n")
     print(json.dumps(out, indent=1))
 
 
