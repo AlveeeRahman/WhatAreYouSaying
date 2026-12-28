@@ -84,7 +84,7 @@ it does, who it is for and how to get it.
 model, other languages and new tools. They are listed in [docs/help-wanted.md](docs/help-wanted.md),
 and [CONTRIBUTING.md](CONTRIBUTING.md) covers setup and tests.
 
-**Contents:** [Install and use](#install-and-use) · [Your own transcript and long recordings](#your-own-transcript-earlier-text-and-long-recordings) · [Word sources](#where-a-words-support-comes-from) · [On a small laptop](#on-a-small-laptop) · [How it works](#how-it-works) · [What I verified](#what-i-verified) · [100 VoxCeleb clips](#100-voxceleb-clips-three-models) · [Detector backbones](#does-the-detectors-backbone-matter) · [Noise on and off](#real-noise-that-comes-and-goes-voicebank-demand) · [Latent space](#noise-in-the-latent-space) · [The ambiguous clip in depth](docs/ambiguous-clip.md) · [The tool framework](#the-tool-framework-sound-token-aud-cam-and-cross-check) · [The figure](#the-figure-plug-and-play) · [Backends](#backends-local-weights-vllm-llamacpp) · [Reproducibility](#reproducibility) · [Limitations](#limitations-and-future-work) · [Status](#status) · [References](#references) · [Layout](#repository-layout) · [Credits and licence](#credits-and-licence)
+**Contents:** [Install and use](#install-and-use) · [Your own transcript and long recordings](#your-own-transcript-earlier-text-and-long-recordings) · [Word sources](#where-a-words-support-comes-from) · [On a small laptop](#on-a-small-laptop) · [AYL, a spoken card test](#ayl-a-spoken-card-test) · [How it works](#how-it-works) · [What I verified](#what-i-verified) · [100 VoxCeleb clips](#100-voxceleb-clips-three-models) · [Detector backbones](#does-the-detectors-backbone-matter) · [Noise on and off](#real-noise-that-comes-and-goes-voicebank-demand) · [Latent space](#noise-in-the-latent-space) · [The ambiguous clip in depth](docs/ambiguous-clip.md) · [The tool framework](#the-tool-framework-sound-token-aud-cam-and-cross-check) · [The figure](#the-figure-plug-and-play) · [Backends](#backends-local-weights-vllm-llamacpp) · [Reproducibility](#reproducibility) · [Limitations](#limitations-and-future-work) · [Status](#status) · [References](#references) · [Layout](#repository-layout) · [Credits and licence](#credits-and-licence)
 
 <details>
 <summary><b>Stats for nerds</b> (the grid, the cost, the data)</summary>
@@ -263,6 +263,23 @@ ways explain test.wav --light --figure --out out/
 ```python
 att = explain(load_backend("hf-whisper", "openai/whisper-tiny", device="cpu"), wav, patch_s=0.2, n_bands=4, batch=8)
 ```
+
+## AYL, a spoken card test
+
+AYL ("are you lying") asks one question: does a person's voice or timing change when they are asked about the one
+card they picked, compared with the cards they did not pick? Every answer is the same word, "no", so the words never
+change and any difference sits in the voice. AYL reports that difference with its uncertainty and never says
+whether anyone lied. It keeps audio in memory only and saves nothing.
+
+```sh
+pip install "whatareyousaying[ayl] @ git+https://github.com/AlveeeRahman/WhatAreYouSaying@waysV2"
+ayl card-test --rounds 20
+```
+
+The measures, the scoring and the explanations were checked on audio with a known answer, and a pre-registered
+audit of a public court dataset found that its classifiers rest on little more than chance. The details, the
+numbers and the limits are on the [AYL page](docs-src/ayl.md). AYL is a research tool and is not validated for
+decisions about people.
 
 ## How it works
 

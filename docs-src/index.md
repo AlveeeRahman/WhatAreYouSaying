@@ -69,6 +69,7 @@ Light mode <light-mode>
 Command line <cli>
 how-it-works
 Tools <tools>
+AYL card test <ayl>
 Backends <backends>
 Figure <figure>
 results

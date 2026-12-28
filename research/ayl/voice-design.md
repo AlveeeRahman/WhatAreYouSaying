@@ -104,10 +104,9 @@ distance and automatic gain control off. Phone mode keeps only pitch, timing and
 * It shows the base-rate arithmetic. At 70 percent sensitivity and specificity and one statement in ten a lie, only
   about 21 percent of flagged statements are lies.
 * It says what it measures (a reaction to one item against matched ones), not intent.
-* The law, from voice-deception section 4. Under the EU AI Act, polygraphs and similar tools are high-risk for law
-  enforcement and for migration and border control (Annex III, 6(b) and 7(a)), and emotion recognition is banned at
-  work and in schools (Article 5(1)(f)). The US Employee Polygraph Protection Act counts a voice stress analyser as
-  a lie detector for employers. AYL's docs call it a research tool that is not validated for decisions about people.
+* The law. The US Employee Polygraph Protection Act counts a voice stress analyser as a lie detector (29 U.S.C.
+  2001(3)) and limits how employers may use one. AYL's docs call it a research tool that is not validated for
+  decisions about people.
 * Recordings of people only with informed consent, and nothing identifiable goes into the repository.
 
 ## 7. The text side
