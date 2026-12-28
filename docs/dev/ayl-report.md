@@ -11,12 +11,12 @@ file.
 |---|---|---|---|
 | 6. Audit of the Real-life Trial set | done, and both pre-registered positive controls failed (see below) | prereg `7850e11`, script `cd30181`, results `852ef3f` | `audit.json`, `audit_sensitivity.json` and `audit_diagnostics.json` (both exploratory) |
 | 1. Package skeleton | done. `ayl` package and command, optional extra `[ayl]`. `make test` passed with 88 tests, and the default-path test passed 4 of 4 with the GPU visible, so the output of `ways` is unchanged | `aa2dca4` | local logs `ayl-step1-test.log`, `ayl-step1-default-path-gpu.log` |
-| 2. Measurement layer | done, validated on audio with known ground truth | `aa2dca4`, `5394d11`, `d686ed4` | `measures__dev.json` (settings chosen here), `measures__test.json` (run once to report) |
+| 2. Measurement layer | done, validated on audio with known ground truth | `aa2dca4`, `5394d11`, `d686ed4` | `measures__dev.json` (settings chosen here), `measures__test.json` (run once to report, then rebuilt twice from later commits as a reproducibility check, with the same result each time) |
 | 3. Protocol and scoring | done, calibrated on simulated sessions | `5394d11`, `2cc2020` | `scoring.json`, `tests/ayl/test_cit.py` |
 | 4. Explanation layer | done, positive controls pass | `2cc2020`, `852ef3f` | `explain.json` |
 | 5. Card-test runner | done, validated end to end on a simulated microphone. The live run is yours to do | `2cc2020`, `9a9d062` | `runner.json`, `tests/ayl/test_live.py` |
 | 7. Research checks | done. Four checks for the design, then the docs' citations checked at their primary sources | `2fdbcb6`, `6c5c074`, `24c6937` | `research/notes/`, `verified-citations.md` |
-| 8. Docs | done. Docs build with 0 problems over 25 pages. Fact-check result in the section below | `77cc20c` | `docs-src/ayl.md`, the README section |
+| 8. Docs | done. Docs build with 0 problems over 25 pages (local log `ayl-docs-build.log`). Fact-check result in the section below | `77cc20c` | `docs-src/ayl.md`, the README section |
 | 9. This report | done | this commit | this file |
 
 ## Results
@@ -46,7 +46,7 @@ Runner on a simulated microphone, 15 sessions of 20 rounds each:
 
 * A planted 150 ms delay is flagged in 13 of 15 sessions, and no effect in 0 of 15.
 * Median timing error is 3.4 ms, 95th percentile 4.2 ms.
-* The tests fail on any attempt to write a file or open a network connection.
+* No write guard runs in `validate_runner.py`. The privacy guard is in `tests/ayl/test_live.py`. It runs one session through the runner and the full card test through the microphone reader, fed by a fake audio process, and fails on a file write through `open`, NumPy, soundfile or wave, or on a network socket. A separate test checks that `--summary-out` writes only numbers.
 
 Audit (121 clips, 33 case groups), AUROC with 95 percent intervals from resampling cases:
 
@@ -60,8 +60,23 @@ Audit (121 clips, 33 case groups), AUROC with 95 percent intervals from resampli
   In the exploratory follow-up it reached 0.742 even with regularisation weakened 100 times, and 0.62 to 0.93
   within single folds. With about 100 training transcripts and thousands of word features, even a perfect planted
   cue does not dominate.
-* So the audit cannot rule out shortcuts it did not find. Its one positive reading is that the voice classifier's
-  small edge rests on pitch.
+* So the audit cannot rule out shortcuts it did not find. The voice classifier was not above chance, so there is no
+  edge to explain. Erasing absolute pitch moved its score the most, but absolute pitch differs between speakers and
+  with sex, so this reads as a speaker effect at most, not a vocal cue.
+
+## Fact-check
+
+hall-hunter ran on the docs page, the README section, this report and the design, against the code, the tests, the
+result files and git. Every number matched its result file. Twelve findings were fixed in `9bc1f90` and the commit
+after it:
+
+* Code. An unvoiced region could count as a filled pause. Filled pauses were measured but not reported. A missing
+  `arecord` gave a raw error. The runner printed "Nothing was saved" even when `--summary-out` wrote a file.
+* Tests. The privacy guard now covers the full card-test path and `--summary-out`.
+* Wording. The privacy claim now says what the tests cover. The audit no longer says the voice classifier rested
+  on pitch. The timing check now says which audio it used. The simulations now name their assumed answer times.
+  The reaction-time figure is described as pooled over all reaction-time tasks. The pre-registration has a dated
+  note for its departures. The design has a status note.
 
 ## Choices and their reasons
 
@@ -70,7 +85,8 @@ Audit (121 clips, 33 case groups), AUROC with 95 percent intervals from resampli
    and writes nothing to disk.
 3. The onset is refined on the waveform after Silero VAD. Whisper's word times run early, and VAD frames are 32 ms.
 4. Settings were chosen on the dev seed only. That changed one thing, the onset point, which moved from the start
-   of the energy window to its centre. The test seed was run once.
+   of the energy window to its centre. The test seed was scored once with those settings, and later rebuilt from newer
+   commits only to check that the result does not change.
 5. Validation reports the spread within a session as well as the absolute error. The test compares answers within
    one session, so a constant shift such as MP3's delay does not matter there.
 6. Explanations divide by the spread before the edit. Dividing by the spread after a timing reset, which is near
@@ -84,7 +100,8 @@ Audit (121 clips, 33 case groups), AUROC with 95 percent intervals from resampli
 
 * Steps 1 to 9 are done as listed above.
 * The privacy rules hold:
-  * Nothing is written by default, and the runner tests fail on any file write or network call.
+  * Nothing is written by default. The privacy tests cover the runner and the full card-test path, as described above.
+    The pitch library, librosa, may keep a compiled-code cache in its own install folder.
   * The trial set stays in an ignored cache, and its names are never stored.
   * No speaker-identity model is run.
 * The reproducibility rules hold:

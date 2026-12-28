@@ -1,6 +1,10 @@
 # AYL for the voice: a spoken concealed-information test with explanations per answer
 
-Research design for the maintainer's approval, written 2026-12-27 on `waysV2`. Nothing here is built yet. Every
+Research design written 2026-12-27 on `waysV2`. Status, later that day: the card test is built and validated, see
+`docs-src/ayl.md` and `docs/dev/ayl-report.md`. Not built from this design: forced alignment, filled pauses found
+through an empty transcript, voice-quality measures, the full and phone modes, and the audit by speaker with WAYS
+erasure (the audit used case groups and feature erasure). Stage 0 runs live, records nothing and needs no written
+card. The open choices in section 8 are decided. Every
 number comes from the notes in `research/notes/`, which give the primary source and how much of it was read:
 `ayl-behaviour.md` (psychology of deception cues), `ayl-neuro.md` (brain, speech production and voice physiology),
 `ayl-acoustics.md` (measures, tools, licences, open data) and `voice-deception.md` (datasets, machine results, law).
@@ -14,14 +18,15 @@ show the same changes (ayl-neuro, sections 6 and 7).
 * In real deception studies the timing cues are close to zero: response latency d = 0.02 over 32 estimates, silent
   pauses 0.01, filled pauses 0.00, speaking rate 0.07. Pitch rises by d = 0.21, and only when the liar is
   motivated (DePaulo et al. 2003, tables read, in ayl-behaviour). Luke 2019 argues even these are inflated.
-* Commercial voice stress analysers scored at chance in every independent test, and the 8 to 12 Hz
+* Commercial voice stress analysers scored at chance in every independent test found (several read as abstracts only), and the 8 to 12 Hz
   "microtremor" they rely on is unsupported at each step (ayl-neuro, section 4).
-* Machine models on audio alone score 51 to 54 percent across datasets (voice-deception, section 1).
+* Machine models on audio alone score 51 to 54 percent across datasets (voice-deception, section 1, read from a page
+  summary).
 
 The concealed information test (CIT) works much better. A person is asked about one detail they know
 (the probe) among matched alternatives they do not (irrelevants), and each person is compared with themselves.
-With skin conductance, breathing, heart rate or EEG the effect sizes run from d = 0.89 to 1.89, and with key-press
-reaction times d = 1.05 over 114 studies after a bias correction (ayl-behaviour, section 4). Two limits come with
+With skin conductance, breathing, heart rate or EEG the effect sizes run from d = 0.89 to 1.89, and across reaction-time
+tests of deception d = 1.05 over 114 studies after a bias correction (ayl-behaviour, section 4). Two limits come with
 it. It detects recognition of a detail, not lying in general. And a second meta-analysis of 17 studies found that
 reaction-time measures are susceptible to countermeasures.
 

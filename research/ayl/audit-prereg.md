@@ -46,3 +46,12 @@ Every AUROC gets a 95 percent interval from 2,000 bootstrap resamples of cases (
 All five answers are reported, including null ones. Nothing here is a lie detector. The question is what the
 decisions of such classifiers rest on, in a small set with known confounds: speakers repeat within cases, and
 truthful exoneree clips come from different sources.
+
+## Departures, noted on 2026-12-27 after scoring
+
+* One clip has no entry in the dataset's README, so it forms its own group, and there are 33 case groups, not 32.
+* Question 2 also erased a fourth voice group, the filled-pause share, next to pitch, timing and loudness. That
+  group was not named above, so its result is exploratory.
+* For the hum control, "its value without the hum" was computed as the channel classifier on high-passed audio
+  without the hum. Against the unfiltered value the comparison passes as well, and the control fails either way,
+  because the classifier with the hum did not reach 0.9.

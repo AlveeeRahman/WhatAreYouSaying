@@ -276,8 +276,10 @@ pip install "whatareyousaying[ayl] @ git+https://github.com/AlveeeRahman/WhatAre
 ayl card-test --rounds 20
 ```
 
-The measures, the scoring and the explanations were checked on audio with a known answer, and a pre-registered
-audit of a public court dataset found that its classifiers rest on little more than chance. The details, the
+The measures, the scoring and the explanations were checked on audio with a known answer. A pre-registered
+audit of a public court dataset found its voice classifier no better than chance and its words classifier a little
+better, and the audit's own controls show it could not rule out hidden shortcuts. AYL needs Linux with alsa-utils
+for the microphone. The details, the
 numbers and the limits are on the [AYL page](docs-src/ayl.md). AYL is a research tool and is not validated for
 decisions about people.
 
