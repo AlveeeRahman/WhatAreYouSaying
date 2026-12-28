@@ -1,6 +1,6 @@
 # Study design: where a word's support comes from, in speech and in text
 
-Working design for the study on `research/neurips`, written 2026-12-25 before any study code ran. It
+Working design for the study on `waysV2`, written 2026-12-25 before any study code ran. It
 fixes the six method problems found in the 1.0.0 report (section 4 of the brief) and says how each is
 measured. `paper/prereg.md` freezes the parts that touch the held-out split, after the dev split has
 been used to size the benchmark and check the code. Everything here may change on the dev split. Nothing

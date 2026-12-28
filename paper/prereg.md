@@ -2,8 +2,12 @@
 
 FROZEN. Drafts were committed while the dev runs went on, so the history shows what was fixed when.
 This version was committed before any test-split result existed, and its commit and SHA-256 are
-recorded in `docs/dev/neurips-progress.md`. Nothing in it changes after that commit. Everything here was
+recorded in `docs/dev/study-progress.md`. Nothing in it changes after that commit. Everything here was
 chosen on the dev split or before it. The design and its reasons are in `paper/design.md`.
+
+Amended on 2026-12-27: the progress file named above was renamed, and its name is the only change since the frozen
+commit `58bf84c`. The frozen text has SHA-256 `19aec650879afa253e1b20290b34aa01b3591217a48e43480717e99e3ea326d7` and
+can be read with `git show 58bf84c:paper/prereg.md`.
 
 ## 1. Research questions
 

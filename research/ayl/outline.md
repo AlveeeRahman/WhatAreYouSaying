@@ -1,6 +1,6 @@
 # `ayl` outline: which source each word of a language model's answer leans on
 
-Research outline for Pirate's approval. Branch `research/ayl`, written 2026-12-25. Nothing here is
+Research outline for the maintainer's approval. Branch `research/ayl`, written 2026-12-25. Nothing here is
 built into the `ways` package. Numbers from papers carry their reference in brackets, and numbers from
 this branch's own run are marked **pilot**. "Read in part" in the reference list means the parts named
 there, not the whole paper.
@@ -258,7 +258,7 @@ A backend for causal models is new code under `ways/backends/`.
 | HaluEval [46] | generated and human-annotated hallucinated samples | MIT (GitHub repository), Apache-2.0 on a Hugging Face mirror | a second answer-level set |
 | TruthfulQA [47] | questions that invite false answers | Apache-2.0 | factuality with no context, where `ayl` should report the prior only |
 | MASK [41] | beliefs elicited first, then pressure to contradict them | CC BY 4.0 (Hugging Face card) | the later lying mode, not the first release |
-| Liars' Bench [40] | seven lie types | gated on Hugging Face, terms not accepted | not used until Pirate accepts the terms |
+| Liars' Bench [40] | seven lie types | gated on Hugging Face, terms not accepted | not used until the maintainer accepts the terms |
 
 TriviaQA's Hugging Face card lists its licence as unknown, so it is left out until that is settled.
 
@@ -437,7 +437,7 @@ Read in part means the sections named. None of the papers was read in full.
 52. vLLM documentation, "Prompt token id logprobs". https://docs.vllm.ai/en/latest/training/rollout_artifacts/prompt_token_id_logprobs/ . Read in part.
 53. OpenAI API reference, chat completions, the `logprobs` and `top_logprobs` parameters. https://developers.openai.com/api/reference/python/resources/chat/subresources/completions . Read in part, through a search summary of the page.
 
-## 11. Open choices for Pirate
+## 11. Open choices for the maintainer
 
 1. **Scope of the first release.** Contextual hallucination only (this outline), or also a factuality
    score without context (semantic entropy or SelfCheckGPT as baselines inside `ayl`)?

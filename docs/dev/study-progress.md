@@ -1,4 +1,4 @@
-# NeurIPS brief: progress
+# Study brief: progress
 
 One line per step of the brief of 2026-12-25 (sections 2 to 6). A step is ticked only when its named
 check passed. Each ticked line gives the commit and the evidence file.
@@ -6,17 +6,17 @@ check passed. Each ticked line gives the commit and the evidence file.
 ## Phase A: close WAYS 1.0.0 (`release/v1.0.0`)
 
 - [x] A1. Frozen clock in `tests/test_default_path.py`, `make test-default-path` on CPU and GPU, white box and black box. Check: 4 of 4 pass with every byte compared.
-  Done at `b3db092`: `4 passed, 95 deselected in 633.46s`, every output file and stdout byte for byte, `seconds` included. Evidence: `logs/neurips/A1-test-default-path.log` (local, not committed).
+  Done at `b3db092`: `4 passed, 95 deselected in 633.46s`, every output file and stdout byte for byte, `seconds` included. Evidence: `logs/study/A1-test-default-path.log` (local, not committed).
 - [x] A2. README, CLI reference and PyPI long description say fix 3 measures, never that it detects a hallucination. Humanizer on every changed public paragraph.
-  Done at `b3db092`, no change needed: no public text says word sources detect or prove anything, and the README says the numbers describe what the model relied on, not whether a word was said. Evidence: `logs/neurips/A2-wording.txt` (local).
+  Done at `b3db092`, no change needed: no public text says word sources detect or prove anything, and the README says the numbers describe what the model relied on, not whether a word was said. Evidence: `logs/study/A2-wording.txt` (local).
 - [x] A3. Full check list at one head: lint, `make test`, `make test-gpu`, `make test-default-path`, both clean-environment runs, the lowest-versions run, the wheel check, the docs build.
   Done at `cea2a9a` (clean tree), 13:06 to 13:25: lint passed, `make test` 85 passed, `make test-gpu` 10 passed, `make test-default-path` 4 passed (every byte),
   clean environment CPU 85 passed (16 claimed, 61 loaded, 84 versions), cu128 95 passed (64 loaded, 103 versions), lowest versions 95 passed and 4 skipped
   (no git history and no CUDA there), wheel: twine strict passed, the wheel alone 85 passed, no AADD, docs: 24 pages, 44 links, 0 problems.
-  Evidence: `logs/neurips/checks-A3/` (local). The run rewrote the two clean-environment logs (test time only) and the docs bundle, committed next.
+  Evidence: `logs/study/checks-A3/` (local). The run rewrote the two clean-environment logs (test time only) and the docs bundle, committed next.
 - [x] A4. README in main's style: header and badges, Contents line, a section per new feature (paragraph, centred figure with caption, commands, Python), the word sources figure from a committed script, "What I verified" part on the reproduction, PyPI claim fixed and install from GitHub, word sources in Status. Flags checked against `ways --help` and `ways explain --help`, humanizer, hall-hunter, `sh docs-src/build.sh`. Check: 0 docs problems, nothing left from hall-hunter.
   Done at `374e7e9` and the commit after it. Figures by `experiments/readme_figures.py` (word sources from the result file, same bytes twice, light run with
-  whisper-tiny pinned, provenance `code_dirty` false). Every README flag is in the CLI help (`logs/neurips/A4-flagcheck.txt`). Docs build 0 problems.
+  whisper-tiny pinned, provenance `code_dirty` false). Every README flag is in the CLI help (`logs/study/A4-flagcheck.txt`). Docs build 0 problems.
   hall-hunter on the README (an independent agent): 1 major, 6 minor, all fixed in `374e7e9` except two kept on purpose: Limitations ("three small
   English models and 260 short clips") stays as it is under the standing rule, and the CI badge and sentence stay because the header stays and
   they mean test CI. Found on the way: the light-mode guide's own `--light --figure` stopped with a LayoutError, fixed behind `--light` (`999fadd`).
@@ -28,19 +28,19 @@ check passed. Each ticked line gives the commit and the evidence file.
   PyPI wording to switch to after the upload. The repo's own docs check on the PR passed. Merged with `gh pr merge 14 --merge`: main's head is the merge
   commit `d6c9171` (parents `a467fc8` and `61ac069`, same tree as `61ac069`). `make test` on main's committed tree: 86 passed, `ways` 1.0.0 imported
   from that tree. `git clone` is blocked in this session's auto mode, so the fresh copy is `git archive d6c9171` into an empty folder.
-  GitHub records the merge commit under the account that ran `gh`, not Mr Pirate. Evidence: `logs/neurips/checks-A5/`, `A5-main-test.log` (local).
+  GitHub records the merge commit under the account that ran `gh`, not the commit identity the brief set. Evidence: `logs/study/checks-A5/`, `A5-main-test.log` (local).
 - [x] A6. `release/v1.0.0` deleted once merged, wheel and sdist rebuilt from the merge commit and swapped into the draft release v1.0.0, merge commit and both sha256 values posted.
   Done. `release/v1.0.0` was fully in main and is deleted on GitHub and here. Wheel and sdist rebuilt from `d6c9171` (twine strict passed, the wheel
   alone 86 tests, no AADD): `whatareyousaying-1.0.0-py3-none-any.whl` sha256 `ac12086a20b5978e373fe86e425a4221b733afd971f52856767a89effe4e468d`
   (77,110 bytes), `whatareyousaying-1.0.0.tar.gz` sha256 `2ae0118e421c36e51ad1e4000061098f37846167e5296fd87af981f5112d6134` (112,372 bytes), swapped
   into the draft release v1.0.0 with new notes. The draft targeted the deleted branch, so it now targets `d6c9171`. Still a draft, no tag on GitHub.
   The README's install line, run in a new venv, installs `whatareyousaying` 1.0.0 from GitHub and `ways --help` runs.
-  Evidence: `logs/neurips/A6-wheel.log`, `A6-github-install.log` (local).
+  Evidence: `logs/study/A6-wheel.log`, `A6-github-install.log` (local).
 
-## Phase B setup (`research/neurips`)
+## Phase B setup (`waysV2`)
 
-- [x] B1. `research/neurips` from main after the merge, `research/ayl` merged into it with a merge commit, every ayl file checked, `research/ayl` deleted.
-  Done. `research/neurips` from main `d6c9171`, `research/ayl` (`93be026`) merged with a merge commit (`b56e120`). All 8 files that `research/ayl`
+- [x] B1. `waysV2` from main after the merge, `research/ayl` merged into it with a merge commit, every ayl file checked, `research/ayl` deleted.
+  Done. `waysV2` from main `d6c9171`, `research/ayl` (`93be026`) merged with a merge commit (`b56e120`). All 8 files that `research/ayl`
   added are here with the same blobs. This file came back from `ef8019c`.
 - [x] B2. Study code under `paper/` and `experiments/`, anything in `ways` behind an opt-in, frozen-clock default-path test still passes.
   Standing rule. Study code goes in `paper/study/`, its tests in `paper/tests/`, so the package's test counts do not move. Ticked when the first study
@@ -112,19 +112,18 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
   `paper/reproduce_clean.sh` runs that in a fresh venv of `paper/requirements.txt`. First check on the dev tables: byte-identical.
   Final results: clean checks at `fd0362f` and `d930b96` byte-identical, and at `daf67d3`, the last change to `paper/`, every file
   under `paper/results` and `paper/figures`, the draft and the ledger rebuilt byte-identical in a fresh Python 3.12.3 venv
-  (`logs/neurips/reproduce-clean-4.log`, local). `--check` now names the commit it archived (`0e5d9cf`). Every result file's
+  (`logs/study/reproduce-clean-4.log`, local). `--check` now names the commit it archived (`0e5d9cf`). Every result file's
   provenance has the code commit, `code_dirty` false, model revisions, seeds, versions, GPU and wall time. 23.1 GPU hours in
   `paper/results/compute.json`.
 
-## NeurIPS readiness
+## Paper readiness
 
-- [x] N1. `paper/checklist.md`: every item of the latest NeurIPS checklist answered with a pointer to its evidence.
-  Draft `paper/checklist.md`: all 16 items of the NeurIPS 2026 checklist answered with pointers, PENDING marks where a
+- [x] N1. `paper/checklist.md`: every item of the latest published conference checklist answered with a pointer to its evidence.
+  Draft `paper/checklist.md`: all 16 items of the 2026 checklist answered with pointers, PENDING marks where a
   final result or the draft is needed. Licences and gating of the six models read from the Hub at their pinned commits:
-  Whisper (four sizes) and Qwen3-4B Apache-2.0, Phi-4-mini-instruct MIT, none gated. No NeurIPS 2027 call yet.
+  Whisper (four sizes) and Qwen3-4B Apache-2.0, Phi-4-mini-instruct MIT, none gated. No newer call yet.
   Items 2, 6 and 10 updated to the written sections (`4914af3`, `1db5e56`). Items 1 and 8 wait for the final results.
-  Rechecked 2026-12-26 at 12:55: still no NeurIPS 2027 call. The NeurIPS Foundation post of 2026-12-15 ("Our Continued
-  Support for OpenReview", blog.neurips.cc) says the 2027 submission fee will be announced before the 2027 call.
+  Rechecked 2026-12-26 at 12:55: still no newer call.
   Items 1, 2 and 8 filled from the final results (`fd0362f`), no PENDING left, every file pointer checked to exist and
   every section pointer checked against `paper/draft.md`, `paper/prereg.md` and `paper/design.md`.
 - [x] N2. `paper/draft.md` with a claims ledger covering every number.
@@ -148,11 +147,11 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
   quote), fixed and now checked by the build (`f8a0362`). Final archive from `f8a0362`: 160 files, 24 gzip members, every
   pattern 0 files, clean, sha256 c7af0a8a5f01c50d39c27beef32a3558a2072a83bcddbd67c428f18489cffed4, in `dist/` (ignored), not
   uploaded. Scan log `paper/results/anon_scan.log`. `paper/reproduce.sh` run inside an extracted copy rebuilt every result
-  file, figure and the draft byte-identical to the zip's own (`logs/neurips/anon-repro.log`, local).
+  file, figure and the draft byte-identical to the zip's own (`logs/study/anon-repro.log`, local).
 
 ## Done gate
 
-- [x] G1. `docs/dev/neurips-report.md` on `research/neurips`, compared line by line with the brief, hall-hunter on the report and the draft.
+- [x] G1. `docs/dev/study-report.md` on `waysV2`, compared line by line with the brief, hall-hunter on the report and the draft.
   hall-hunter on `paper/draft.md` and the report at `1b846db`, run by a separate agent given the files and the result files,
   not my conclusions: about 237 claims, 20 findings (3 major, 17 minor), no wrong number. Major: the report's speech count
   was the two-study total, the abstract generalised large-v3's invented-word result, and filler and mask were framed as
@@ -169,13 +168,13 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
 Choices and their reasons, in order.
 
 1. This file sits on `release/v1.0.0` during Phase A, so it reaches main with the merge of PR #14, next to `docs/dev/v1.0-report.md`. Phase A is the only work allowed on that branch, and the brief asks for the file on the first iteration.
-2. Check logs stay out of the repository (they hold machine paths). They are kept in `logs/neurips/`, which git ignores, and each step here quotes the line that proves it.
+2. Check logs stay out of the repository (they hold machine paths). They are kept in `logs/study/`, which git ignores, and each step here quotes the line that proves it.
 3. The clock is frozen by a copy of the `time` module, handed to `ways.attribution` only, whose `time()` returns 0.0. Nothing else in the process sees it, so the mock server, torch and the CLI keep the real clock.
 4. The README audit found `--prev-text-auto` described as showing what Whisper had read before a stretch. Its text matched the long-form run's in 4 of 8
    windows of the repo's own results, so the docs now call it an approximation. The code is unchanged.
 5. The default (non-light) figure can still stop with a LayoutError on a crowded clip, as main does on its own black-box test clip. Changing that
    would change the original function's output, so it is a follow-up, like the 9 ms erasure bug.
-6. This file leaves `release/v1.0.0` before the final checks, so main does not carry the study's notes. It comes back on `research/neurips` with
+6. This file leaves `release/v1.0.0` before the final checks, so main does not carry the study's notes. It comes back on `waysV2` with
    its history.
 7. The draft release pointed at `release/v1.0.0`. With the branch gone GitHub refused to edit it, so it now targets the merge commit `d6c9171`, where
    the tag will be made on publish.

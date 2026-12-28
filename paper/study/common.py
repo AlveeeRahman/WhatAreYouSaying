@@ -5,7 +5,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 PAPER = REPO / "paper"
 RESULTS = PAPER / "results"
-CACHE = REPO / "experiments/cache/neurips"
+CACHE = REPO / "experiments/cache/study"
 LIBRISPEECH = REPO / "experiments/cache/librispeech/LibriSpeech"
 SR = 16000
 

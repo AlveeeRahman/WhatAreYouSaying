@@ -8,7 +8,7 @@ PAUSES x FILLS conditions within each split. All noise is seeded, so the build g
 time.
 
 Usage: python -m paper.study.bench build
-Writes experiments/cache/neurips/bench/<split>/<recording>.wav (not committed),
+Writes experiments/cache/study/bench/<split>/<recording>.wav (not committed),
 paper/results/bench/manifest.json and paper/results/bench/provenance__build.json.
 """
 import sys

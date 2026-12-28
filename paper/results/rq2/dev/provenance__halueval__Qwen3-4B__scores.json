@@ -14,7 +14,7 @@
   "halueval_qa": "89ed139ec5e3a3169a0b30e45569ac1283846f76f27f7bb5e908ee6deed57e88"
  },
  "input_paths": {
-  "halueval_qa": "experiments/cache/neurips/text/halueval/qa_data.json"
+  "halueval_qa": "experiments/cache/study/text/halueval/qa_data.json"
  },
  "models": {
   "Qwen/Qwen3-4B": "1cfa9a7208912126459214e8b04321603b3df60c"

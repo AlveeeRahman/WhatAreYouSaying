@@ -1,7 +1,7 @@
-# NeurIPS Paper Checklist
+# Paper checklist
 
-Answers to the 16 items of the NeurIPS 2026 checklist (`paper/refs/neurips-2026-checklist.md`, taken from
-`checklist.tex` of the NeurIPS 2026 style files on 2026-12-25). No NeurIPS 2027 call or checklist existed on
+Answers to the 16 items of the latest published conference paper checklist, the 2026 edition, taken from its
+style files on 2026-12-25 (the verbatim copy is kept locally, outside the repository). No newer checklist existed on
 that date, and none on 2026-12-26 either, so this is checked again when one appears. Every answer is
 filled from the final results, and every file and section it points to was checked on 2026-12-26.
 
@@ -63,7 +63,7 @@ filled from the final results, and every file and section it points to was check
    and that repeated and replaced runs are left out of the total.
 
 9. **Code of ethics.** Does the research conducted in the paper conform, in every respect, with the
-   NeurIPS Code of Ethics?
+   conference's Code of Ethics?
    Answer: [Yes]. The study uses public read-speech and public text datasets under their licences, involves
    no human subjects and releases no model.
 

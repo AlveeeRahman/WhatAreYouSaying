@@ -15,8 +15,8 @@
   "ragtruth_source_info": "0dffc26ea9f3c1c3d7c7e8336b56ef1646e3cec876edffcca3c9c624d12d578b"
  },
  "input_paths": {
-  "ragtruth_response": "experiments/cache/neurips/text/ragtruth/response.jsonl",
-  "ragtruth_source_info": "experiments/cache/neurips/text/ragtruth/source_info.jsonl"
+  "ragtruth_response": "experiments/cache/study/text/ragtruth/response.jsonl",
+  "ragtruth_source_info": "experiments/cache/study/text/ragtruth/source_info.jsonl"
  },
  "models": {
   "microsoft/Phi-4-mini-instruct": "cfbefacb99257ffa30c83adab238a50856ac3083"
