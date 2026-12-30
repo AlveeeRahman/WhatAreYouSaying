@@ -35,6 +35,10 @@ SHAM = np.uint8(1 << 7)
 XFADE = 160
 PAUSE_MIN_FRAMES = 13
 NUISANCE_OFF = {"pitch_shift": 0.0, "time_stretch": 0.0}
+RANGES = {
+    "train": dict(pause=(0.3, 1.5), pitch=(1.0, 4.0), slow=(0.75, 0.92), fast=(1.10, 1.35), louder=(3.0, 9.0)),
+    "wide": dict(pause=(0.15, 1.5), pitch=(0.5, 4.0), slow=(0.85, 0.95), fast=(1.05, 1.30), louder=(1.5, 9.0)),
+}
 
 
 @dataclass
@@ -169,7 +173,7 @@ def make_filler(seg: np.ndarray, period: int, n: int) -> np.ndarray:
 
 
 class CueSynth:
-    def __init__(self, seconds: float = 8.0, strength: dict | None = None, p_cues=(0.15, 0.35, 0.3, 0.2), p_sham: float = 0.35, nuisance=None,
+    def __init__(self, seconds: float = 8.0, ranges: str = "train", p_cues=(0.15, 0.35, 0.3, 0.2), p_sham: float = 0.35, nuisance=None,
                  p_nuisance: float = 0.6, boundary_ignore_frames: int = 2):
         self.n = int(seconds * SR)
         self.nf = self.n // FRAME
@@ -178,6 +182,7 @@ class CueSynth:
         self.nuisance = nuisance
         self.p_nuisance = p_nuisance
         self.bi = boundary_ignore_frames
+        self.r = RANGES[ranges]
 
     def _silence_points(self, x, lab):
         sil = silent_frames(x)
@@ -212,7 +217,7 @@ class CueSynth:
             x, lab = join(x[:p], x[p:], lab[:p], lab[p:])
             lab[max(0, p - FRAME) : p + FRAME] |= SHAM
             return x, lab, Edit("sham_splice", p, p)
-        d = int((rng.uniform(0.3, 1.5) if dur is None else dur) * SR)
+        d = int((rng.uniform(*self.r["pause"]) if dur is None else dur) * SR)
         fill = background(x, d + 2 * XFADE, rng)
         lf = np.zeros(len(fill), np.uint8)
         a, la = join(x[:p], fill, lab[:p], lf)
@@ -246,7 +251,7 @@ class CueSynth:
         if r is None:
             return x, lab, None
         s, e = r
-        st = float(rng.uniform(1.0, 4.0)) if st is None else float(st)
+        st = float(rng.uniform(*self.r["pitch"])) if st is None else float(st)
         m = XFADE * 10
         a, b = max(0, s - m), min(len(x), e + m)
         y = librosa.effects.pitch_shift(x[a:b], sr=SR, n_steps=st, n_fft=1024)[: b - a]
@@ -270,7 +275,7 @@ class CueSynth:
             return x, lab, None
         s, e = r
         if rt is None:
-            rt = float(rng.uniform(0.75, 0.92)) if rng.random() < 0.5 else float(rng.uniform(1.10, 1.35))
+            rt = float(rng.uniform(*self.r["slow"])) if rng.random() < 0.5 else float(rng.uniform(*self.r["fast"]))
         kind = "sham_rate" if sham else ("rate_slow" if rt < 1 else "rate_fast")
         z = librosa.effects.time_stretch(x[s:e], rate=rt, n_fft=1024).astype(np.float32)
         if sham:
@@ -285,7 +290,7 @@ class CueSynth:
         if r is None:
             return x, lab, None
         s, e = r
-        g = 10 ** ((float(rng.uniform(3.0, 9.0)) if db is None else float(db)) / 20)
+        g = 10 ** ((float(rng.uniform(*self.r["louder"])) if db is None else float(db)) / 20)
         w = np.ones(e - s, np.float32) * g
         ramp = np.linspace(1, g, 800, dtype=np.float32)
         w[:800], w[-800:] = ramp, ramp[::-1]

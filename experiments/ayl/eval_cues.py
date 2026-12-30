@@ -127,21 +127,24 @@ def main():
     ap.add_argument("--per-strength", type=int, default=150)
     ap.add_argument("--real-windows", type=int, default=300)
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--name", default="cues_test")
     a = ap.parse_args()
     t0 = time.time()
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     ck = torch.load(a.ckpt, map_location="cpu", weights_only=False)
-    model = build(pretrained=False)
+    backbone = ck["meta"].get("backbone")
+    ranges = ck["meta"].get("args", {}).get("ranges", "train")
+    model = build(pretrained=False, backbone=backbone)
     model.load_state_dict(ck["state_dict"])
     model.to(dev).eval()
     test = speech_index("test-clean")
     babble = [r[0] for r in test[:40]]
-    ds = CueWindows(test, SEED, a.windows, babble)
+    ds = CueWindows(test, SEED, a.windows, babble, ranges=ranges)
     X, Y, IG, SH = (torch.stack(t) for t in zip(*[ds[i] for i in range(a.windows)], strict=True))
     Y, IG, SH = Y.numpy(), IG.numpy(), SH.numpy()
     P = predict(model, X, dev)
     rng = np.random.default_rng(SEED)
-    res = dict(checkpoint_step=ck["meta"]["step"], checkpoint_val=ck["meta"]["val"], test_windows=a.windows,
+    res = dict(backbone=backbone, ranges=ranges, checkpoint_step=ck["meta"]["step"], checkpoint_val=ck["meta"]["val"], test_windows=a.windows,
                test_speakers=len({r[1] for r in test}))
     main_sc = frame_scores(P, Y, IG, SH)
     main_sc["auc_ci"] = {c: boot_auc(P, Y, IG, j, rng) for j, c in enumerate(CUES)}
@@ -168,12 +171,12 @@ def main():
     res["H1_rule_met"] = bool(h1)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "cues_test.json").write_text(json.dumps(res, indent=1) + "\n")
+    (out / f"{a.name}.json").write_text(json.dumps(res, indent=1) + "\n")
     from ways.provenance import manifest
 
     prov = manifest(inputs=dict(checkpoint=a.ckpt), seeds=dict(test=SEED, boot=SEED),
                     extra=dict(script="experiments/ayl/eval_cues.py", args=vars(a), wall_s=round(time.time() - t0, 1)))
-    (out / "provenance__cues_test.json").write_text(json.dumps(prov, indent=1, default=str) + "\n")
+    (out / f"provenance__{a.name}.json").write_text(json.dumps(prov, indent=1, default=str) + "\n")
     print(json.dumps(dict(test=main_sc["auc"], sham=main_sc["auc_vs_sham"], lowpass_60=res["filtered"]["lowpass_60"]["auc"],
                           real_pitch=res["real_pitch"]["auc"], H1=h1), indent=1))
 

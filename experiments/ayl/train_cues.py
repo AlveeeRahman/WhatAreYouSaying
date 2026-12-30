@@ -36,6 +36,7 @@ from cues import CUES, SR, CueSynth
 LS = HERE.parent / "cache/librispeech/LibriSpeech"
 OUT = HERE.parent / "results/ayl-cues"
 BACKBONE = "openai/whisper-small"
+RANGES = "train"
 SECONDS = 8.0
 SOURCE_S = 11.2
 
@@ -82,8 +83,9 @@ def nuisance(babble_paths, seed):
 
 
 class CueWindows(Dataset):
-    def __init__(self, index, seed, length, babble_paths, offset=0):
+    def __init__(self, index, seed, length, babble_paths, offset=0, ranges=None):
         self.index, self.seed, self.length, self.babble, self.offset = index, seed, length, babble_paths, offset
+        self.ranges = ranges or RANGES
         self.by_spk = {}
         for j, r in enumerate(index):
             self.by_spk.setdefault(r[1], []).append(j)
@@ -94,7 +96,7 @@ class CueWindows(Dataset):
 
     def __getitem__(self, i):
         if self.syn is None:
-            self.syn = CueSynth(seconds=SECONDS, nuisance=nuisance(self.babble, self.seed))
+            self.syn = CueSynth(seconds=SECONDS, ranges=self.ranges, nuisance=nuisance(self.babble, self.seed))
         rng = np.random.default_rng([self.seed, i + self.offset])
         x, y, ig, sham, _ = self.syn.make(source(self.index, rng, self.by_spk), rng)
         return torch.from_numpy(x), torch.from_numpy(y), torch.from_numpy(ig), torch.from_numpy(sham)
@@ -133,8 +135,8 @@ def frame_scores(p, y, ig, sham):
     return dict(macro_auc=float(np.mean(vals)) if vals else float("nan"), auc=per, auc_vs_sham=sham_auc, mean_p_on_sham=sham_p)
 
 
-def fixed_set(index, seed, n, babble_paths):
-    ds = CueWindows(index, seed, n, babble_paths)
+def fixed_set(index, seed, n, babble_paths, ranges=None):
+    ds = CueWindows(index, seed, n, babble_paths, ranges=ranges)
     xs, ys, igs, shs = zip(*[ds[i] for i in range(n)], strict=True)
     return torch.stack(xs), torch.stack(ys).numpy(), torch.stack(igs).numpy(), torch.stack(shs).numpy()
 
@@ -150,10 +152,10 @@ def predict(model, X, dev, bs=8):
     return np.concatenate(P)
 
 
-def build(pretrained=True):
+def build(pretrained=True, backbone=None):
     from aadd.v3.model import WhisperFrameModel
 
-    return WhisperFrameModel(backbone=BACKBONE, n_classes=len(CUES), seconds=SECONDS, pretrained=pretrained)
+    return WhisperFrameModel(backbone=backbone or BACKBONE, n_classes=len(CUES), seconds=SECONDS, pretrained=pretrained)
 
 
 def snapshot(repo):
@@ -178,6 +180,9 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--seed", type=int, default=9001)
     ap.add_argument("--tiny", action="store_true")
+    ap.add_argument("--backbone", default=BACKBONE)
+    ap.add_argument("--ranges", default=RANGES, choices=["train", "wide"])
+    ap.add_argument("--grad-checkpointing", action="store_true")
     ap.add_argument("--out", default=str(OUT))
     a = ap.parse_args()
     out = Path(a.out)
@@ -196,8 +201,10 @@ def main():
     babble = [train[i][0] for i in rng.choice(len(train), min(40, len(train)), replace=False)]
     print(f"train {len(train)} utterances, {len({r[1] for r in train})} speakers. validation {len(val)} utterances, "
           f"{len({r[1] for r in val})} speakers. device {dev}", flush=True)
-    vX, vY, vIG, vSH = fixed_set(val, a.seed + 1, a.val_windows, [v[0] for v in val[:40]])
-    model = build().to(dev)
+    vX, vY, vIG, vSH = fixed_set(val, a.seed + 1, a.val_windows, [v[0] for v in val[:40]], ranges=a.ranges)
+    model = build(backbone=a.backbone).to(dev)
+    if a.grad_checkpointing:
+        model.encoder.gradient_checkpointing_enable()
     backbone = [p for n_, p in model.named_parameters() if n_.startswith("encoder.") and p.requires_grad]
     head = [p for n_, p in model.named_parameters() if not n_.startswith("encoder.") and p.requires_grad]
     opt = torch.optim.AdamW([{"params": head, "lr": a.lr_head}, {"params": backbone, "lr": a.lr}], weight_decay=0.01)
@@ -210,10 +217,10 @@ def main():
         opt.load_state_dict(ck["opt"])
         start, hist, best = ck["step"], ck["hist"], ck["best"]
         print(f"resumed at step {start}, best validation macro AUC {best:.4f}", flush=True)
-    ds = CueWindows(train, a.seed, a.steps * a.bs, babble, offset=start * a.bs)
+    ds = CueWindows(train, a.seed, a.steps * a.bs, babble, offset=start * a.bs, ranges=a.ranges)
     dl = DataLoader(ds, batch_size=a.bs, num_workers=a.workers, pin_memory=dev.type == "cuda",
                     persistent_workers=a.workers > 0, shuffle=False)
-    meta = dict(args=vars(a), backbone=BACKBONE, backbone_snapshots=snapshot(BACKBONE), cues=CUES,
+    meta = dict(args=vars(a), backbone=a.backbone, backbone_snapshots=snapshot(a.backbone), cues=CUES,
                 train_utterances=len(train), val_utterances=len(val), torch=torch.__version__)
     t0, tl = time.time(), []
     model.train()
@@ -249,7 +256,7 @@ def main():
             break
     from ways.provenance import manifest
 
-    prov = manifest(seeds=dict(train=a.seed, validation=a.seed + 1), models=[BACKBONE],
+    prov = manifest(seeds=dict(train=a.seed, validation=a.seed + 1), models=[a.backbone],
                     extra=dict(script="experiments/ayl/train_cues.py", args=vars(a), steps_done=step, resumed_from=start,
                                best_val_macro_auc=best, wall_min_this_run=round((time.time() - t0) / 60, 1)))
     (out / "provenance__train.json").write_text(json.dumps(prov, indent=1, default=str) + "\n")
