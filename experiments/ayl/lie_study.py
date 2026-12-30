@@ -202,7 +202,7 @@ def words():
     path = ROOT / "lie_words.npz"
     clips = load()
     tok = AutoTokenizer.from_pretrained(LLM, revision=LLM_REV)
-    model = AutoModelForCausalLM.from_pretrained(LLM, revision=LLM_REV, dtype=torch.bfloat16, device_map="cuda").eval()
+    model = AutoModelForCausalLM.from_pretrained(LLM, revision=LLM_REV, dtype=torch.bfloat16).to("cuda").eval()
     ids = {lab: tok.encode(lab, add_special_tokens=False)[0] for lab in ("Truthful", "Deceptive")}
     scores = []
     for k, c in enumerate(clips):
