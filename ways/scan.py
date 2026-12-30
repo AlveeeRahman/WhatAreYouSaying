@@ -41,8 +41,9 @@ COLUMNS = ("rank", "window", "word", "start_s", "end_s", "score", "d_audio", "d_
 @dataclass
 class Scan:
     """ranked: the words in the transcript, highest score first, each with a rank. dropped: the words of
-    the output long-form decoding threw away. windows: one note per window (its span, temperature, how
-    it was replayed, or why it was not)."""
+    the output long-form decoding threw away. windows: one note per window (its span on the trace's time
+    line, temperature, how it was replayed, or why it was not). A word's start_s and end_s are the times
+    of the timestamp tokens around it, in seconds of the audio file given to the scan."""
     ranked: list[dict]
     dropped: list[dict]
     windows: list[dict]
@@ -72,7 +73,7 @@ def scan(backend, wav: np.ndarray, trace: Trace, log=None) -> Scan:
             continue
         n_in = how["prompt_tokens"]
         kept = w.extra.get("kept")
-        stamps = timestamp_tokens(backend, w, offset_s=start + trace.audio_start_s) if w.output_ids is not None else []
+        stamps = timestamp_tokens(backend, w, offset_s=start) if w.output_ids is not None else []
         segs = word_segments(tr, n_in, stamps)
         for word, (t0, t1) in zip(ws.words, segs, strict=True):
             last = int(tr.keep[word["toks"][-1]]) + 1 - n_in
@@ -82,7 +83,7 @@ def scan(backend, wav: np.ndarray, trace: Trace, log=None) -> Scan:
                              temperature=w.temperature, in_transcript=kept is None or last < int(kept)))
         notes.append(dict(note, scored=True, words=len(ws.words), earlier_text_tokens=int(tr.n_prompt), **how))
         if log:
-            log(f"  window {i}: {start + trace.audio_start_s:.2f} to {end + trace.audio_start_s:.2f} s, {len(ws.words)} words")
+            log(f"  window {i}: {start:.2f} to {end:.2f} s of the audio, {len(ws.words)} words")
     ranked = sorted((r for r in rows if r["in_transcript"]), key=lambda r: -r["score"])
     for k, r in enumerate(ranked, 1):
         r["rank"] = k

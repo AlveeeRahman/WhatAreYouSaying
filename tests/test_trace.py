@@ -348,3 +348,28 @@ def test_the_cli_replays_a_trace_window_and_scans_a_trace(tmp_path, monkeypatch,
             main(["explain", str(tmp_path / "long.wav"), *args, "--out", str(tmp_path / "x")])
     with pytest.raises(SystemExit, match="--fallback and --seed do not apply"):
         main(["scan", str(tmp_path / "long.wav"), "--trace", str(tmp_path / "t.json"), "--seed", "2"])
+
+
+def test_the_cli_replays_a_single_window_case_on_its_own_audio(tmp_path, monkeypatch):
+    import soundfile as sf
+
+    import ways
+    from ways.cli import main
+
+    be = _long_form_whisper()
+    monkeypatch.setattr(ways, "load_backend", lambda kind, model=None, **kw: be)
+    wav = _noise(9.996, seed=6)
+    sf.write(tmp_path / "case.wav", wav, 16000, subtype="FLOAT")
+    case = dict(window_in_session_s=[50.0, 60.0], temperature=1.0, prompt_ids=json.dumps([SOT_PREV, 11, 12] + START[:-1]),
+                output_ids=[TS, 21, 22, TS + 100, TS + 110, 23, TS + 300])
+    (tmp_path / "case.json").write_text(json.dumps(case))
+    main(["explain", str(tmp_path / "case.wav"), "--trace", str(tmp_path / "case.json"), "--patch", "1.0", "--bands", "1", "--word-sources",
+          "--out", str(tmp_path / "o")])
+    doc = json.loads((tmp_path / "o" / "case_window0.json").read_text())
+    r = doc["replay"]
+    assert r["format"] == "single-window case" and r["features"] == "window" and r["audio_start_s"] == 50.0 and r["temperature"] == 1.0
+    assert [s["s"] for s in r["timestamp_tokens"]] == [0.0, 2.0, 2.2, 6.0] and r["prompt_tokens"] == 6
+    assert doc["summary"]["end_s"] == pytest.approx(len(wav) / 16000) and [w["word"] for w in doc["word_sources"]] == ["t21", "t22", "t23"]
+    seq = [SOT_PREV, 11, 12] + START[:-1] + case["output_ids"]
+    tr, _ = window_transcript(be, from_case(case).window(0))
+    assert tr.ids.tolist() == seq and tr.token_ids().tolist() == [21, 22, 23] and tr.n_prompt == 3
