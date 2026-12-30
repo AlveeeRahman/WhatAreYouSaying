@@ -227,4 +227,32 @@ the chat template.
 
 ## Departures
 
-None yet.
+### Amendment of 2026-12-30, made before any model was scored on a deception label
+
+The maintainer asked for longer, stronger training and a final voice-only model. Everything below is added before
+any deception score exists, so it is confirmatory where marked. Nothing in sections 1 to 9 is removed.
+
+1. A second cue model, cue-large: the whisper-large-v3 encoder in the same AADD frame model, trained with the recipe
+   of section 3 for 100,000 steps with batch 12, learning rate 2e-5 for the encoder, and gradient checkpointing if
+   memory needs it. It trains on a wider range of cue sizes that reaches the small sizes reported for real lies:
+   pitch up 0.5 to 4 semitones, rate 0.85 to 0.95 and 1.05 to 1.30, louder 1.5 to 9 dB, pauses 0.15 to 1.5 s.
+   It is scored on test-clean by the same script and the same H1 rule. The whisper-small cue model of section 3
+   stays the model of H1 and H2.
+2. A fine-tuned voice lie model. The cue model's encoder, frozen, with low-rank adapters (rank 8, on the query and
+   value projections of every encoder layer), the cue model's layer weighting made trainable, attentive statistics
+   pooling and one output. Training windows are random 8 s crops of training clips, drawn so that every case is
+   equally likely (then a clip of that case, then a crop), with AADD's degradations on half of the windows. AdamW,
+   learning rate 2e-4, weight decay 0.05, 1,500 steps of batch 16, cosine decay, bf16. Three seeds per fold,
+   averaged. A clip's score is the mean over its 8 s windows with 1 s overlap. Nothing is tuned on a test fold.
+3. The final model, chosen without looking at the test folds. Four candidates: frozen whisper-small with logistic
+   regression (the H2 model), frozen whisper-large with logistic regression, the fine-tuned model on whisper-small,
+   and the fine-tuned model on whisper-large. Inside each outer training set, four inner folds grouped by case
+   (seed 21) score each candidate, and the candidate with the best inner AUROC is trained on the whole outer
+   training set and scores the outer test fold. The outer folds are those of section 4.
+   * H6 (added to the secondary family, which becomes six under Holm): the AUROC of this nested selection procedure
+     is above 0.5, by the H2 test without the permutation step, which would mean refitting every candidate 1,000
+     times. The candidate chosen in each outer fold is reported.
+   * This number, not the best of the four on the test folds, is the one reported as the final model's
+     performance. The four candidates' plain out-of-fold AUROCs are reported as exploratory.
+4. The final model sent to the maintainer is the H6 procedure's choice refitted on all 121 clips. Its expected
+   performance on new people is the H6 interval, and no other number is quoted for it.
