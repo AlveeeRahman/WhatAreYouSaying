@@ -247,6 +247,12 @@ def main():
             last.with_suffix(".tmp").replace(last)
         if step >= a.steps:
             break
+    from ways.provenance import manifest
+
+    prov = manifest(seeds=dict(train=a.seed, validation=a.seed + 1), models=[BACKBONE],
+                    extra=dict(script="experiments/ayl/train_cues.py", args=vars(a), steps_done=step, resumed_from=start,
+                               best_val_macro_auc=best, wall_min_this_run=round((time.time() - t0) / 60, 1)))
+    (out / "provenance__train.json").write_text(json.dumps(prov, indent=1, default=str) + "\n")
     print(f"done: best validation macro AUC {best:.4f} in {(time.time() - t0) / 60:.1f} min", flush=True)
 
 

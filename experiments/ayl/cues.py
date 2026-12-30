@@ -203,7 +203,7 @@ class CueSynth:
             return s, s + d
         return None
 
-    def insert_pause(self, x, lab, rng, sham=False):
+    def insert_pause(self, x, lab, rng, sham=False, dur=None):
         pts = self._silence_points(x, lab)
         if not pts:
             return x, lab, None
@@ -212,7 +212,7 @@ class CueSynth:
             x, lab = join(x[:p], x[p:], lab[:p], lab[p:])
             lab[max(0, p - FRAME) : p + FRAME] |= SHAM
             return x, lab, Edit("sham_splice", p, p)
-        d = int(rng.uniform(0.3, 1.5) * SR)
+        d = int((rng.uniform(0.3, 1.5) if dur is None else dur) * SR)
         fill = background(x, d + 2 * XFADE, rng)
         lf = np.zeros(len(fill), np.uint8)
         a, la = join(x[:p], fill, lab[:p], lf)
@@ -239,14 +239,14 @@ class CueSynth:
         x, lab = join(a, x[p:], la, lab[p:])
         return x, lab, Edit("filled_pause", p, p + len(piece), dict(period=period))
 
-    def pitch_up(self, x, lab, rng, sham=False):
+    def pitch_up(self, x, lab, rng, sham=False, st=None):
         import librosa
 
         r = self._free_region(x, lab, rng, 0.6, 2.5)
         if r is None:
             return x, lab, None
         s, e = r
-        st = float(rng.uniform(1.0, 4.0))
+        st = float(rng.uniform(1.0, 4.0)) if st is None else float(st)
         m = XFADE * 10
         a, b = max(0, s - m), min(len(x), e + m)
         y = librosa.effects.pitch_shift(x[a:b], sr=SR, n_steps=st, n_fft=1024)[: b - a]
@@ -262,14 +262,15 @@ class CueSynth:
         lab[s:e] |= SHAM if sham else BIT["pitch_up"]
         return out.astype(np.float32), lab, Edit("sham_pitch" if sham else "pitch_up", s, e, dict(semitones=0.0 if sham else st, processed=st))
 
-    def rate(self, x, lab, rng, sham=False):
+    def rate(self, x, lab, rng, sham=False, rt=None):
         import librosa
 
         r = self._free_region(x, lab, rng, 0.8, 3.0)
         if r is None:
             return x, lab, None
         s, e = r
-        rt = float(rng.uniform(0.75, 0.92)) if rng.random() < 0.5 else float(rng.uniform(1.10, 1.35))
+        if rt is None:
+            rt = float(rng.uniform(0.75, 0.92)) if rng.random() < 0.5 else float(rng.uniform(1.10, 1.35))
         kind = "sham_rate" if sham else ("rate_slow" if rt < 1 else "rate_fast")
         z = librosa.effects.time_stretch(x[s:e], rate=rt, n_fft=1024).astype(np.float32)
         if sham:
@@ -279,12 +280,12 @@ class CueSynth:
         x, lab = join(a, x[e:], la, lab[e:])
         return x, lab, Edit(kind, s, s + len(z), dict(rate=1.0 if sham else rt, processed=rt))
 
-    def louder(self, x, lab, rng):
+    def louder(self, x, lab, rng, db=None):
         r = self._free_region(x, lab, rng, 0.6, 2.5)
         if r is None:
             return x, lab, None
         s, e = r
-        g = 10 ** (float(rng.uniform(3.0, 9.0)) / 20)
+        g = 10 ** ((float(rng.uniform(3.0, 9.0)) if db is None else float(db)) / 20)
         w = np.ones(e - s, np.float32) * g
         ramp = np.linspace(1, g, 800, dtype=np.float32)
         w[:800], w[-800:] = ramp, ramp[::-1]
