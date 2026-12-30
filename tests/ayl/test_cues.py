@@ -84,3 +84,33 @@ def test_silence_detection_finds_the_gaps():
     found = [a * FRAME / SR for a, b in runs(sil) if b - a >= 3]
     for g in (1.0, 2.6, 4.1):
         assert any(abs(f - g) < 0.06 for f in found)
+
+
+@pytest.mark.parametrize("sham", [False, True])
+def test_matched_pitch_processes_the_whole_signal(sham):
+    cs = CueSynth(matched=True)
+    x = speechlike(11.2)
+    lab = np.zeros(len(x), np.uint8)
+    y, ly, ev = cs.pitch_up_matched(x, lab, np.random.default_rng(13), sham=sham)
+    assert ev is not None and len(y) == len(x)
+    outside = np.ones(len(x), bool)
+    outside[ev.start : ev.end] = False
+    assert np.abs(y - x)[outside].mean() > 1e-3
+    assert ((ly & BIT["pitch_up"]) != 0).any() != sham
+    assert ((ly & SHAM) != 0).any() == sham
+
+
+@pytest.mark.parametrize("sham", [False, True])
+def test_matched_rate_labels_the_region(sham):
+    cs = CueSynth(matched=True)
+    x = speechlike(11.2)
+    lab = np.zeros(len(x), np.uint8)
+    y, ly, ev = cs.rate_matched(x, lab, np.random.default_rng(17), sham=sham, rt=0.8)
+    assert ev is not None and len(y) == len(ly)
+    bit = SHAM if sham else BIT["rate_slow"]
+    inside = (ly[ev.start + 400 : ev.end - 400] & bit) != 0
+    assert inside.mean() > 0.95
+    if sham:
+        assert abs(len(y) - len(x)) < 0.02 * len(x)
+    else:
+        assert len(y) > len(x)

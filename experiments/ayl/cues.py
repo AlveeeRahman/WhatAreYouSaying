@@ -174,7 +174,7 @@ def make_filler(seg: np.ndarray, period: int, n: int) -> np.ndarray:
 
 class CueSynth:
     def __init__(self, seconds: float = 8.0, ranges: str = "train", p_cues=(0.15, 0.35, 0.3, 0.2), p_sham: float = 0.35, nuisance=None,
-                 p_nuisance: float = 0.6, boundary_ignore_frames: int = 2):
+                 p_nuisance: float = 0.6, boundary_ignore_frames: int = 2, matched: bool = False):
         self.n = int(seconds * SR)
         self.nf = self.n // FRAME
         self.p_cues = np.asarray(p_cues) / np.sum(p_cues)
@@ -183,6 +183,7 @@ class CueSynth:
         self.p_nuisance = p_nuisance
         self.bi = boundary_ignore_frames
         self.r = RANGES[ranges]
+        self.matched = matched
 
     def _silence_points(self, x, lab):
         sil = silent_frames(x)
@@ -285,6 +286,67 @@ class CueSynth:
         x, lab = join(a, x[e:], la, lab[e:])
         return x, lab, Edit(kind, s, s + len(z), dict(rate=1.0 if sham else rt, processed=rt))
 
+    def pitch_up_matched(self, x, lab, rng, sham=False, st=None):
+        """Matched processing: the whole signal is shifted up by a random step and back down, so every sample passes
+        through the vocoder twice. Inside the cue region the second pass leaves a net rise. A sham is the same with
+        no net rise, so the editing leaves the same trace with or without the cue."""
+        import librosa
+
+        r = self._free_region(x, lab, rng, 0.6, 2.5)
+        if r is None:
+            return x, lab, None
+        s, e = r
+        st = float(rng.uniform(*self.r["pitch"])) if st is None else float(st)
+        step = float(rng.uniform(1.0, 4.0)) * float(rng.choice([-1.0, 1.0]))
+        up = librosa.effects.pitch_shift(x, sr=SR, n_steps=step, n_fft=1024)[: len(x)]
+        out = librosa.effects.pitch_shift(up, sr=SR, n_steps=-step, n_fft=1024)[: len(x)].astype(np.float32)
+        if not sham:
+            cue = librosa.effects.pitch_shift(up, sr=SR, n_steps=-step + st, n_fft=1024)[: len(x)]
+            w = np.zeros(len(x), np.float32)
+            w[s:e] = 1.0
+            ramp = np.linspace(0, 1, XFADE, dtype=np.float32)
+            w[s : s + XFADE] = ramp
+            w[e - XFADE : e] = ramp[::-1]
+            out = (out * (1 - w) + cue * w).astype(np.float32)
+        lab[s:e] |= SHAM if sham else BIT["pitch_up"]
+        return out, lab, Edit("sham_pitch" if sham else "pitch_up", s, e, dict(semitones=0.0 if sham else st, processed=step))
+
+    def rate_matched(self, x, lab, rng, sham=False, rt=None):
+        """Matched processing: the signal is cut in three at the region edges and each piece is stretched by a random
+        factor and then stretched back, with a net change only inside the region. A sham makes the same cuts and
+        passes with no net change."""
+        import librosa
+
+        r = self._free_region(x, lab, rng, 0.8, 3.0)
+        if r is None:
+            return x, lab, None
+        s, e = r
+        if rt is None:
+            rt = float(rng.uniform(*self.r["slow"])) if rng.random() < 0.5 else float(rng.uniform(*self.r["fast"]))
+        kind = "sham_rate" if sham else ("rate_slow" if rt < 1 else "rate_fast")
+        r1 = float(rng.uniform(0.75, 0.92)) if rng.random() < 0.5 else float(rng.uniform(1.10, 1.35))
+        pieces = []
+        for (a, b), net in (((0, s), 1.0), ((s, e), 1.0 if sham else rt), ((e, len(x)), 1.0)):
+            seg = x[a:b]
+            if len(seg) < 2048:
+                pieces.append((seg.astype(np.float32), lab[a:b].copy()))
+                continue
+            z = librosa.effects.time_stretch(librosa.effects.time_stretch(seg, rate=r1, n_fft=1024), rate=net / r1, n_fft=1024)
+            z = z.astype(np.float32)
+            idx = np.minimum((np.arange(len(z)) * (len(seg) / len(z))).astype(int), len(seg) - 1)
+            lz = lab[a:b][idx]
+            if (a, b) == (s, e):
+                lz = lz | (SHAM if sham else BIT[kind])
+            pieces.append((z, lz))
+        out, lo = pieces[0]
+        start = len(out)
+        for k, (z, lz) in enumerate(pieces[1:]):
+            out, lo = join(out, z, lo, lz)
+            if k == 0:
+                start = len(out) - len(z)
+        end = start + len(pieces[1][0])
+        return out, lo, Edit(kind, start, end, dict(rate=1.0 if sham else rt, processed=r1))
+
     def louder(self, x, lab, rng, db=None):
         r = self._free_region(x, lab, rng, 0.6, 2.5)
         if r is None:
@@ -308,9 +370,11 @@ class CueSynth:
         shams = [s for s in ("sham_splice", "sham_pitch", "sham_rate") if rng.random() < self.p_sham]
         order = [kinds[i] for i in rng.permutation(len(kinds))] + shams
         edits = []
-        table = {"pause": (self.insert_pause, {}), "filled_pause": (self.insert_filler, {}), "pitch_up": (self.pitch_up, {}),
-                 "rate": (self.rate, {}), "louder": (self.louder, {}), "sham_splice": (self.insert_pause, {"sham": True}),
-                 "sham_pitch": (self.pitch_up, {"sham": True}), "sham_rate": (self.rate, {"sham": True})}
+        pitch = self.pitch_up_matched if self.matched else self.pitch_up
+        rate = self.rate_matched if self.matched else self.rate
+        table = {"pause": (self.insert_pause, {}), "filled_pause": (self.insert_filler, {}), "pitch_up": (pitch, {}),
+                 "rate": (rate, {}), "louder": (self.louder, {}), "sham_splice": (self.insert_pause, {"sham": True}),
+                 "sham_pitch": (pitch, {"sham": True}), "sham_rate": (rate, {"sham": True})}
         for kind in order:
             fn, kw = table[kind]
             x, lab, ev = fn(x, lab, rng, **kw)
