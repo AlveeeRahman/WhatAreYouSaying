@@ -256,3 +256,13 @@ any deception score exists, so it is confirmatory where marked. Nothing in secti
      performance. The four candidates' plain out-of-fold AUROCs are reported as exploratory.
 4. The final model sent to the maintainer is the H6 procedure's choice refitted on all 121 clips. Its expected
    performance on new people is the H6 interval, and no other number is quoted for it.
+
+### Departure of 2026-12-30, before cue-large was trained and before any deception score
+
+The section 5 check on real speech found that the whisper-small cue model's pitch-up output barely tracks natural
+pitch rises of 2 semitones or more in unedited test-clean speech (frame AUROC 0.534, interval 0.519 to 0.549), while it
+finds planted rises of 0.5 semitones almost perfectly (0.999). The likely reason is that a planted rise passed through
+the vocoder once while the round-trip sham passed twice, so the editing trace differed. cue-large therefore trains with
+matched processing (`--matched` in `experiments/ayl/train_cues.py`): the whole window passes the vocoder twice for every
+pitch or rate edit, with a net change only inside the cue region and none for a sham. Everything else in item 1 of
+the amendment holds. The whisper-small result stands as measured and is reported with this check.

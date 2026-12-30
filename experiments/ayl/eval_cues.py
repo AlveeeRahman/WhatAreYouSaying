@@ -52,9 +52,9 @@ def filtered(X, kind):
     return torch.from_numpy(sosfiltfilt(sos, X.numpy(), axis=-1).astype(np.float32).copy())
 
 
-def strength_windows(index, cue, value, n, seed):
+def strength_windows(index, cue, value, n, seed, matched=False):
     """n clean windows, each with exactly one planted cue of the given size placed inside the window."""
-    cs = CueSynth()
+    cs = CueSynth(matched=matched)
     xs, ys, igs = [], [], []
     rng = np.random.default_rng(seed)
     tries = 0
@@ -68,9 +68,9 @@ def strength_windows(index, cue, value, n, seed):
         x = src[o : o + cs.n + SR // 2].astype(np.float32)
         lab = np.zeros(len(x), np.uint8)
         if cue == "pitch_up":
-            x, lab, ev = cs.pitch_up(x, lab, rng, st=value)
+            x, lab, ev = (cs.pitch_up_matched if matched else cs.pitch_up)(x, lab, rng, st=value)
         elif cue in ("rate_slow", "rate_fast"):
-            x, lab, ev = cs.rate(x, lab, rng, rt=value)
+            x, lab, ev = (cs.rate_matched if matched else cs.rate)(x, lab, rng, rt=value)
         elif cue == "louder":
             x, lab, ev = cs.louder(x, lab, rng, db=value)
         else:
@@ -134,17 +134,18 @@ def main():
     ck = torch.load(a.ckpt, map_location="cpu", weights_only=False)
     backbone = ck["meta"].get("backbone")
     ranges = ck["meta"].get("args", {}).get("ranges", "train")
+    matched = bool(ck["meta"].get("args", {}).get("matched", False))
     model = build(pretrained=False, backbone=backbone)
     model.load_state_dict(ck["state_dict"])
     model.to(dev).eval()
     test = speech_index("test-clean")
     babble = [r[0] for r in test[:40]]
-    ds = CueWindows(test, SEED, a.windows, babble, ranges=ranges)
+    ds = CueWindows(test, SEED, a.windows, babble, ranges=ranges, matched=matched)
     X, Y, IG, SH = (torch.stack(t) for t in zip(*[ds[i] for i in range(a.windows)], strict=True))
     Y, IG, SH = Y.numpy(), IG.numpy(), SH.numpy()
     P = predict(model, X, dev)
     rng = np.random.default_rng(SEED)
-    res = dict(backbone=backbone, ranges=ranges, checkpoint_step=ck["meta"]["step"], checkpoint_val=ck["meta"]["val"], test_windows=a.windows,
+    res = dict(backbone=backbone, ranges=ranges, matched=matched, checkpoint_step=ck["meta"]["step"], checkpoint_val=ck["meta"]["val"], test_windows=a.windows,
                test_speakers=len({r[1] for r in test}))
     main_sc = frame_scores(P, Y, IG, SH)
     main_sc["auc_ci"] = {c: boot_auc(P, Y, IG, j, rng) for j, c in enumerate(CUES)}
@@ -155,7 +156,7 @@ def main():
         j = CUES.index(cue)
         curves[cue] = []
         for k, v in enumerate(vals):
-            Xs, Ys, IGs = strength_windows(test, cue, v, a.per_strength, SEED + 100 * (j + 1) + k)
+            Xs, Ys, IGs = strength_windows(test, cue, v, a.per_strength, SEED + 100 * (j + 1) + k, matched)
             Ps = predict(model, Xs, dev)
             m = ~IGs[..., j]
             curves[cue].append(dict(value=v, windows=len(Xs), auc=auc(Ps[..., j][m], Ys[..., j][m]),
