@@ -1,5 +1,34 @@
 # Changelog
 
+### Unreleased
+
+Three additions for long recordings, from issue #15.
+
+- **Temperature fallback in long-form decoding.** `WhisperBackend.transcribe_long(wav,
+  temperature_fallback=True, seed=0)` and `decode_windows` decode with Whisper's rule: temperatures
+  0.0, 0.2, 0.4, 0.6, 0.8 and 1.0 in turn, a window decoded again at the next one while its compression
+  ratio is above 2.4 or its average log-probability below -1.0, and skipped as silence when its
+  no-speech probability is above 0.6 with a log-probability below -1.0. `decode_windows` reports every
+  window: its start and end, the temperature it was kept at, the compression ratio, average
+  log-probability and no-speech probability, every attempt, the prompt ids and the output ids. The
+  decoding is transformers' long-form generate. The compression ratio is the one of OpenAI's whisper
+  (zlib over the text), on which the 2.4 threshold is defined. A seed makes the sampling repeatable.
+  `ways decode file.wav --fallback --seed 0 --trace-out trace.json` writes the report as a trace. The
+  fallback is off by default, and `transcribe_long` without it is unchanged.
+- **Exact window replay.** `ways explain file.wav --trace trace.json --window N` scores window N of a
+  decoding trace under teacher forcing: the decoder input is the trace's prompt ids followed by its
+  output ids, the audio is the window's span, and only the output's text tokens are scored. Timestamp
+  tokens stay in the sequence and are listed in the output. The trace schema is `ways-trace/1`
+  (`ways/trace.py`), and a single-window case format is read through an adapter. A window given only
+  as text is tokenised, and the output says so. A trace that WAYS made itself is replayed on the
+  features long-form decoding gave the encoder, cut from the whole file.
+- **A whole-file scan.** `ways scan file.wav` (or `--trace trace.json`) runs word sources on every
+  long-form window with its earlier text and writes `<file>_scan.csv` and `<file>_scan.json`: the
+  words ranked by `d_prev_text - d_audio`. It is a reference-free ranking of words to check, not a
+  hallucination detector. On a constructed recording where the earlier text plants an 8-word sentence
+  over pink noise, the 8 planted words take the first 8 ranks with whisper-tiny and with whisper-base
+  (`tests/test_long_form_models.py`).
+
 ## 1.0.0
 
 Users asked for four things: to score a transcript they give, to pass in the text Whisper read before
