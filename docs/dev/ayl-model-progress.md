@@ -38,3 +38,7 @@ is checked only with evidence (a commit, a result file or a log).
   adapters, and a nested choice of the final model (H6) so its reported score never helped choose it. The code was
   checked on shuffled labels only (`3701e03`). `experiments/ayl/run_model_study.sh` now runs every GPU step in the
   pre-registered order behind the whisper-small run, which reached a dev-clean macro AUROC of 0.998 at step 26,000.
+* 2026-12-30. The whisper-small cue model finished 60,000 steps in 114.5 minutes, best dev-clean macro frame AUROC
+  0.9991 (`experiments/results/ayl-cues/train_log.json`). The run started from `0d286a8`. Its provenance records the
+  commit at the end, `735e3c8`, because the commits in between only added options whose defaults leave the training
+  windows byte-identical (checked) and documents. Weights stay in the ignored results folder.
