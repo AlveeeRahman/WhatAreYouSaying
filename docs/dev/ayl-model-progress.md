@@ -29,3 +29,6 @@ is checked only with evidence (a commit, a result file or a log).
   averages), and the pre-registration with one primary hypothesis, five secondary ones under Holm, the smallest effect
   of interest, power, controls sized to be seen, and what counts as a null. The README count confirms 32 named cases
   plus one unnamed clip, one case with 32 clips.
+* 2026-12-30. Step 1 started: LibriSpeech train-clean-100 and dev-clean downloaded and checked against the published
+  md5 sums. The 60,000-step cue-model run started from commit `0d286a8` on the GPU (about 525 steps a minute). At
+  step 2,000 the dev-clean macro frame AUROC was 0.995. The test-clean score waits for the end of training.
