@@ -7,7 +7,7 @@ Data:
   test        LibriSpeech test-clean (40 other speakers), scored only by eval_cues.py after training
 
 Usage:
-  python experiments/ayl/train_cues.py --steps 30000          resumes from results/ayl-cues/last.pt if present
+  python experiments/ayl/train_cues.py --steps 60000          resumes from results/ayl-cues/last.pt if present
   python experiments/ayl/train_cues.py --steps 40 --tiny      a short check of the whole loop
 
 Checkpoints (best.pt by validation macro AUC, last.pt every --save-every steps with optimiser state) go to
@@ -167,12 +167,12 @@ def snapshot(repo):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--steps", type=int, default=30000)
+    ap.add_argument("--steps", type=int, default=60000)
     ap.add_argument("--bs", type=int, default=12)
     ap.add_argument("--lr", type=float, default=3e-5)
     ap.add_argument("--lr-head", type=float, default=1e-3)
-    ap.add_argument("--warmup", type=int, default=500)
-    ap.add_argument("--eval-every", type=int, default=1000)
+    ap.add_argument("--warmup", type=int, default=1000)
+    ap.add_argument("--eval-every", type=int, default=2000)
     ap.add_argument("--save-every", type=int, default=500)
     ap.add_argument("--val-windows", type=int, default=400)
     ap.add_argument("--workers", type=int, default=4)

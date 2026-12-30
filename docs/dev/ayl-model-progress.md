@@ -6,7 +6,8 @@ is checked only with evidence (a commit, a result file or a log).
 
 - [x] R1. Deep research on speech behaviour during lying, and what voice, ASR and TTS work can detect. Five research
   notes in `research/notes/ayl-model/` and the synthesis in `research/notes/ayl-model-deep-research.md`
-- [ ] R2. Research finalised and the design pre-registered before any model is scored on deception labels
+- [x] R2. Research finalised and the design pre-registered before any model is scored on deception labels:
+  `research/ayl/model-prereg.md`
 - [ ] 1. Cue model trained on planted cues with exact frame labels, validated on held-out speakers and test-clean
 - [ ] 2. Lie model on the Real-life Trial set, folds grouped by case, with controls
 - [ ] 3. WAYS erasure and AADD checks on the lie model
@@ -23,3 +24,8 @@ is checked only with evidence (a commit, a result file or a log).
   A 300-step check on test-clean speakers trained and resumed correctly. The round-trip sham edits replaced zero-strength
   edits, which left the audio unchanged (61 dB signal to difference). A unit test caught inserted pauses filled with
   quiet speech, now fixed.
+* 2026-12-30. R2 done: critical appraisal (eight threats with a countermeasure each), the load-bearing citations
+  checked at the source (the split-by-speaker results and the speaker count on this set, the cross-dataset audio
+  averages), and the pre-registration with one primary hypothesis, five secondary ones under Holm, the smallest effect
+  of interest, power, controls sized to be seen, and what counts as a null. The README count confirms 32 named cases
+  plus one unnamed clip, one case with 32 clips.
