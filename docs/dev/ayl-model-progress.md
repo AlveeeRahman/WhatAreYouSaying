@@ -32,3 +32,9 @@ is checked only with evidence (a commit, a result file or a log).
 * 2026-12-30. Step 1 started: LibriSpeech train-clean-100 and dev-clean downloaded and checked against the published
   md5 sums. The 60,000-step cue-model run started from commit `0d286a8` on the GPU (about 525 steps a minute). At
   step 2,000 the dev-clean macro frame AUROC was 0.995. The test-clean score waits for the end of training.
+* 2026-12-30. At the maintainer's request for longer and stronger training, a dated amendment to the
+  pre-registration (`013f7ae`) was committed before any deception score: a whisper-large-v3 cue model trained for
+  100,000 steps on cue sizes that reach the small sizes reported for real lies, a fine-tuned voice lie model with
+  adapters, and a nested choice of the final model (H6) so its reported score never helped choose it. The code was
+  checked on shuffled labels only (`3701e03`). `experiments/ayl/run_model_study.sh` now runs every GPU step in the
+  pre-registered order behind the whisper-small run, which reached a dev-clean macro AUROC of 0.998 at step 26,000.
