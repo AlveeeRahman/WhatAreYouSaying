@@ -256,7 +256,7 @@ def case_boot(y, scores, g, rng, n=BOOT):
 def summarise(y, s, g, rng):
     b = case_boot(y, {"s": s}, g, rng)["s"]
     return dict(auroc=auroc(y, s), ci95=[float(np.percentile(b, 2.5)), float(np.percentile(b, 97.5))],
-                lower_one_sided_95=float(np.percentile(b, 5)))
+                lower_one_sided_95=float(np.percentile(b, 5)), p_boot_one_sided=float((b <= 0.5).mean()))
 
 
 def paired(y, s1, s0, g, rng):
@@ -347,6 +347,12 @@ def analyze():
         res["H1_rule_met"] = ct.get("H1_rule_met")
     fam = dict(H1=h1, H1r=res["H1r_fillers"]["p_one_sided"], H3=res["H3_cue_training"]["p_one_sided"],
                H4=res["H4_zero_shot_pitch_up"]["permutation"]["p"], H5=res.get("H5_words", {}).get("permutation", {}).get("p"))
+    fpath = OUT / "lie_finetune.json"
+    if fpath.exists():
+        ft = json.loads(fpath.read_text())
+        fam["H6"] = ft["H6_nested"]["p_boot_one_sided"]
+        res["H6_nested"] = ft["H6_nested"]
+        res["H6_chosen"] = ft["chosen"]
     keys = [k for k, v in fam.items() if v is not None]
     ps = [fam[k] for k in keys]
     order = np.argsort(ps)
