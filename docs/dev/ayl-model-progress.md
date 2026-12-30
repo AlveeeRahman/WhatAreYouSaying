@@ -11,7 +11,7 @@ is checked only with evidence (a commit, a result file or a log).
 - [ ] 1. Cue model trained on planted cues with exact frame labels, validated on held-out speakers and test-clean
 - [ ] 2. Lie model on the Real-life Trial set, folds grouped by case, with controls
 - [ ] 3. WAYS erasure and AADD checks on the lie model
-- [ ] 4. LLM on the transcripts: voice alone, words alone and both
+- [x] 4. LLM on the transcripts: voice alone, words alone and both (`experiments/results/ayl/lie_study.json`)
 - [ ] 5. More data: what DOLOS and the Columbia CSC set need from the maintainer
 - [ ] 6. Test on data the model never saw
 - [ ] 7. Report with every number traced, and a fact-check
@@ -42,3 +42,16 @@ is checked only with evidence (a commit, a result file or a log).
   0.9991 (`experiments/results/ayl-cues/train_log.json`). The run started from `0d286a8`. Its provenance records the
   commit at the end, `735e3c8`, because the commits in between only added options whose defaults leave the training
   windows byte-identical (checked) and documents. Weights stay in the ignored results folder.
+* 2026-12-30. The pre-registered analysis ran once (`experiments/results/ayl/lie_study.json`). Failures first:
+  * H2 failed. The voice lie model's AUROC is 0.454 (0.322 to 0.672), permutation p 0.755, and 0.458 to 0.501 over
+    four more fold seeds. It did not beat the median-pitch baseline (difference -0.197) or the background-only model.
+  * H1r failed. The filled-pause output correlates -0.106 with the transcript's fillers.
+  * H3 failed (cue training against the raw encoder, -0.069) and H4 failed (zero-shot pitch-up, 0.548, p 0.18).
+  * The pitch positive control reached 1.0, but pitch normalisation did not remove it (0.989), which fits the cue
+    model reading the vocoder's trace rather than pitch. The hum control's manipulation check failed: AADD flagged
+    hum on 12 percent of the controlled frames against 90 percent required, so that control is uninterpretable.
+  * H1 passed on planted cues. H5 passed: the words model's AUROC is 0.645 (0.545 to 0.791), p 0.005, Holm 0.020,
+    while it called 90 percent of clips deceptive. The fused model reached 0.555 (exploratory).
+  * Exploratory: median pitch alone reached 0.651 (0.497 to 0.762), the size of the words result.
+  * Section 6 erasure was not run, as pre-registered, because H2 failed. AADD's flagged share separates the labels at
+    0.572 and the voice score's Spearman correlation with it is 0.02.
