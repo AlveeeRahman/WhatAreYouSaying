@@ -280,7 +280,7 @@ def test_the_single_window_case_adapter():
     assert t.span(0, 30.0) == (0.0, pytest.approx(30.0)) and t.decoding == dict(beam_size=5)
     assert t.span(0, 29.995)[1] == 29.995
     text_only = from_case(dict(earlier_text="before", output_text="one three"))
-    assert text_only.window(0).prompt_text == "before" and text_only.window(0).end_s == 30.0
+    assert text_only.window(0).prompt_text == "before" and text_only.window(0).end_s == 30.0 and text_only.span(0, 24.0) == (0.0, 24.0)
     with pytest.raises(TraceError, match="does not hold a JSON list"):
         from_case(dict(output_ids="[1, 2"))
     with pytest.raises(TraceError, match="not \\[start, end\\]"):
@@ -341,6 +341,15 @@ def test_the_cli_replays_a_trace_window_and_scans_a_trace(tmp_path, monkeypatch,
     main(["decode", str(tmp_path / "long.wav"), "--fallback", "--seed", "1", "--logprob-threshold", "0", "--trace-out", str(tmp_path / "f.json")])
     f = load(tmp_path / "f.json")
     assert f.decoding["temperature_fallback"] and all(x.temperature > 0 for x in f.windows)
+    from ways.trace import audio_hash
+
+    assert f.audio_sha256 == audio_hash(wav) and f.audio == "long.wav"
+    capsys.readouterr()
+    main(["decode", str(tmp_path / "long.wav"), "--trace", str(tmp_path / "f.json")])
+    assert capsys.readouterr().out.strip().splitlines()[-1] == "text: " + be.decode_windows(wav, temperature_fallback=True, seed=1, logprob_threshold=0.0).text
+    sf.write(tmp_path / "other.wav", _noise(40.0, seed=5), 16000, subtype="FLOAT")
+    with pytest.raises(SystemExit, match="not the file the trace was decoded from"):
+        main(["explain", str(tmp_path / "other.wav"), "--trace", str(tmp_path / "f.json"), "--window", "0", "--out", str(tmp_path / "x")])
     for args, message in ((["--window", "0"], "--window needs --trace"), (["--trace", str(tmp_path / "t.json"), "--start", "3"], "cannot be used with --start"),
                           (["--trace", str(tmp_path / "t.json")], "Choose one with --window"),
                           (["--trace", str(tmp_path / "t.json"), "--window", "9"], "window 9 is not in this trace")):

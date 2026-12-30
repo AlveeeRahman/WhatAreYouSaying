@@ -84,6 +84,7 @@ the schema `ways-trace/1`:
 |---|---|
 | `schema` | always `ways-trace/1`. Another value is refused |
 | `model`, `audio`, `decoding` | optional notes: the model that decoded, the file, the settings |
+| `audio_sha256` | optional: the SHA-256 of the file's 16 kHz float32 samples, which `ways decode` and `ways scan` record. When it is there, a replay on other audio is refused |
 | `audio_start_s` | where the audio file given to WAYS starts on the trace's time line, default 0 |
 | `features` | `file`: the window's log-mel input is cut from the whole file's, as transformers' long-form decoding computes it (traces WAYS writes). `window`, the default: the window's audio alone, padded with silence to 30 s |
 | `windows[].start_s`, `end_s` | the audio the window covers, at most 30 s |
@@ -103,7 +104,7 @@ A single-window case file is also read. It holds one window: top-level `prompt_i
 (JSON lists, or strings that hold a JSON list), optional `window_in_session_s` `[start, end]`,
 `temperature`, `model` and `decoding`, and `earlier_text` or `output_text` when there are no ids. Its
 audio file is the window itself. The adapter reads it as a `window` mode trace of one window that
-starts where the audio starts.
+starts where the audio starts and ends where the audio ends.
 
 ## ways decode
 

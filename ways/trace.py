@@ -7,6 +7,8 @@ A trace is a JSON file in the schema "ways-trace/1":
     "schema": "ways-trace/1",
     "model": "openai/whisper-base",          optional, the model that decoded
     "audio": "dictation.wav",                optional, the file it decoded
+    "audio_sha256": "...",                   optional, SHA-256 of the file's 16 kHz float32 samples. When it
+                                             is there, a replay on other audio is refused
     "audio_start_s": 0.0,                    optional, where the audio file given to WAYS starts in the
                                              trace's time line (default 0)
     "features": "file",                      optional, "file" or "window" (default "window"), see below
@@ -92,6 +94,13 @@ class Trace:
     features: str = "window"
     decoding: dict | None = None
     source_format: str = SCHEMA
+    audio_sha256: str | None = None
+
+    def check_audio(self, wav: np.ndarray) -> None:
+        """Refuse audio that is not the one the trace was made from, when the trace records its hash."""
+        if self.audio_sha256 is not None and audio_hash(wav) != self.audio_sha256:
+            raise TraceError("this audio is not the file the trace was decoded from (its audio_sha256 differs). "
+                             "Give the same file, or remove audio_sha256 from the trace to score it anyway.")
 
     def window(self, n: int) -> Window:
         if not 0 <= n < len(self.windows):
@@ -101,9 +110,12 @@ class Trace:
     def span(self, n: int, duration_s: float) -> tuple[float, float]:
         """Window n's start and end in the audio file given to WAYS, in seconds. A window may run past the
         end of the audio by up to EDGE_S and is then cut there (in "file" mode at the file's last full
-        10 ms frame, where long-form decoding ends)."""
+        10 ms frame, where long-form decoding ends). The window of a single-window case ends where its
+        own audio ends."""
         w = self.window(n)
         a, b = w.start_s - self.audio_start_s, w.end_s - self.audio_start_s
+        if self.source_format == CASE_FORMAT:
+            b = min(b, duration_s)
         if a < -1e-9 or a >= duration_s:
             raise TraceError(f"window {n} starts at {w.start_s:g} s, which is not inside the audio ({self.audio_start_s:g} to "
                              f"{self.audio_start_s + duration_s:g} s on the trace's time line). Give the file the trace was made from, "
@@ -120,6 +132,8 @@ class Trace:
         for k in ("model", "audio"):
             if getattr(self, k) is not None:
                 d[k] = getattr(self, k)
+        if self.audio_sha256 is not None:
+            d["audio_sha256"] = self.audio_sha256
         d.update(audio_start_s=self.audio_start_s, features=self.features)
         if self.decoding is not None:
             d["decoding"] = self.decoding
@@ -194,13 +208,14 @@ def from_dict(d: dict) -> Trace:
     features = d.get("features", "window")
     if features not in ("file", "window"):
         raise TraceError(f"features is {features!r}, not \"file\" or \"window\"")
-    for k in ("model", "audio"):
+    for k in ("model", "audio", "audio_sha256"):
         if d.get(k) is not None and not isinstance(d[k], str):
             raise TraceError(f"{k} is not a string")
     if d.get("decoding") is not None and not isinstance(d["decoding"], dict):
         raise TraceError("decoding is not a JSON object")
     return Trace(windows=[_window(w, i) for i, w in enumerate(ws)], model=d.get("model"), audio=d.get("audio"),
-                 audio_start_s=_number(d.get("audio_start_s", 0.0), "audio_start_s"), features=features, decoding=d.get("decoding"))
+                 audio_start_s=_number(d.get("audio_start_s", 0.0), "audio_start_s"), features=features, decoding=d.get("decoding"),
+                 audio_sha256=d.get("audio_sha256"))
 
 
 def _listish(value, key):
@@ -250,15 +265,24 @@ def load(path) -> Trace:
     return from_dict(d)
 
 
-def from_long_form(lf, model: str | None = None, audio: str | None = None) -> Trace:
-    """The trace of a WAYS long-form decode (WhisperBackend.decode_windows), in features "file" mode."""
+def audio_hash(wav: np.ndarray) -> str:
+    """SHA-256 of the 16 kHz float32 samples, as WAYS reads the file."""
+    import hashlib
+
+    return hashlib.sha256(np.ascontiguousarray(wav, np.float32).tobytes()).hexdigest()
+
+
+def from_long_form(lf, model: str | None = None, audio: str | None = None, wav: np.ndarray | None = None) -> Trace:
+    """The trace of a WAYS long-form decode (WhisperBackend.decode_windows), in features "file" mode. With
+    `wav`, the trace records audio_sha256, and a replay on other audio is refused."""
     ws = []
     for w in lf.windows:
         extra = dict(compression_ratio=w.compression_ratio, avg_logprob=w.avg_logprob, no_speech_prob=w.no_speech_prob, kept=w.kept,
                      skipped=w.skipped, segments=w.segments, attempts=w.attempts)
         ws.append(Window(start_s=w.start_s, end_s=w.end_s, prompt_ids=list(w.prompt_ids), output_ids=list(w.output_ids),
                          temperature=w.temperature, extra=extra))
-    return Trace(windows=ws, model=model, audio=audio, features="file", decoding=dict(lf.settings))
+    return Trace(windows=ws, model=model, audio=audio, features="file", decoding=dict(lf.settings),
+                 audio_sha256=None if wav is None else audio_hash(wav))
 
 
 def window_transcript(backend, window: Window, wav: np.ndarray | None = None):
@@ -322,6 +346,7 @@ def replay_features(backend, trace: Trace, wav: np.ndarray, start_s: float, end_
     as long-form decoding computed them (FileFeatures). In "window" mode, the backend's own features."""
     from contextlib import nullcontext
 
+    trace.check_audio(wav)
     if trace.features != "file":
         return nullcontext()
     if not hasattr(backend, "span_features"):

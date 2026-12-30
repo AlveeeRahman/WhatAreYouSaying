@@ -232,7 +232,7 @@ def _long_form_trace(a, be, wav):
             raise SystemExit(f"ways {a.cmd}: --trace gives the windows, so --fallback and --seed do not apply")
         return load(a.trace)
     lf = be.decode_windows(wav, **_fallback_args(a))
-    return from_long_form(lf, model=be.model_id, audio=Path(a.audio).name)
+    return from_long_form(lf, model=be.model_id, audio=Path(a.audio).name, wav=wav)
 
 
 def _window_table(trace):
@@ -250,16 +250,25 @@ def _window_table(trace):
 def cmd_decode(a):
     """Long-form decoding of a whole file, with or without temperature fallback, and its trace."""
     from . import load_backend
+    from .trace import TraceError
 
     wav = _load(a.audio)
     be = load_backend("hf-whisper", a.model, **(dict(revision=a.revision) if a.revision else {}))
-    trace = _long_form_trace(a, be, wav)
+    try:
+        trace = _long_form_trace(a, be, wav)
+    except TraceError as e:
+        raise SystemExit(f"ways decode: {e}") from None
     if a.trace_out:
         trace.save(a.trace_out)
     _window_table(trace)
     tok = be.proc.tokenizer
-    kept = [t for w in trace.windows if not w.extra.get("skipped") for t in w.output_ids[:w.extra.get("kept", len(w.output_ids))]]
-    print("text:", tok.decode(kept, skip_special_tokens=True).strip())
+    used = [w for w in trace.windows if not w.extra.get("skipped")]
+    if all(w.output_ids is not None for w in used):
+        ids = [t for w in used for t in (w.output_ids if w.extra.get("kept") is None else w.output_ids[:w.extra["kept"]])]
+        text = tok.decode(ids, skip_special_tokens=True).strip()
+    else:
+        text = " ".join(w.output_text.strip() if w.output_ids is None else tok.decode(w.output_ids, skip_special_tokens=True).strip() for w in used)
+    print("text:", text)
 
 
 def cmd_scan(a):
