@@ -156,7 +156,7 @@ def predict(model, X, dev, bs=8):
 def build(pretrained=True, backbone=None):
     from aadd.v3.model import WhisperFrameModel
 
-    return WhisperFrameModel(backbone=backbone or BACKBONE, n_classes=len(CUES), seconds=SECONDS, pretrained=pretrained)
+    return WhisperFrameModel(backbone=backbone or BACKBONE, n_classes=len(CUES), seconds=SECONDS, pretrained=pretrained).float()
 
 
 def snapshot(repo):

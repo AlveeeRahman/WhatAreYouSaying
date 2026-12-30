@@ -55,3 +55,8 @@ is checked only with evidence (a commit, a result file or a log).
   * Exploratory: median pitch alone reached 0.651 (0.497 to 0.762), the size of the words result.
   * Section 6 erasure was not run, as pre-registered, because H2 failed. AADD's flagged share separates the labels at
     0.572 and the voice score's Spearman correlation with it is 0.02.
+* 2026-12-30. The first cue-large run gave a NaN loss from the start. transformers loads whisper-large-v3 in its
+  stored float16, so the optimiser stepped half-precision weights. The frame model is now cast to float32 after it
+  is built, which changes nothing for whisper-small (stored in float32). A 300-step check then trained normally (loss
+  0.47 to 0.068, dev macro AUROC 0.887 on the harder matched and wide cues) at about 70 steps a minute, so the
+  100,000-step run takes about a day. The NaN run's outputs were deleted, and the queue restarts at cue-large.
