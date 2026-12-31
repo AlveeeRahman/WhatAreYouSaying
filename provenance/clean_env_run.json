@@ -1,7 +1,7 @@
 {
  "python": "3.12.3",
  "n_claimed": 16,
- "n_runtime": 61,
+ "n_runtime": 60,
  "runtime_not_claimed": [
   "annotated-types",
   "anyio",
@@ -52,8 +52,8 @@
  ],
  "runtime": {
   "aadd": "3.1.0",
-  "annotated-types": "0.8.0",
-  "anyio": "4.16.0",
+  "annotated-types": "0.9.0",
+  "anyio": "4.17.0",
   "certifi": "2026.11.20",
   "cffi": "2.1.1",
   "charset-normalizer": "3.5.3",
@@ -92,7 +92,7 @@
   "python-dateutil": "4.0.0",
   "PyYAML": "6.0.5",
   "RapidFuzz": "4.0.1",
-  "regex": "2026.12.23",
+  "regex": "2026.12.32",
   "rich": "15.0.0",
   "safetensors": "0.8.0",
   "scikit-learn": "1.10.0",
@@ -110,7 +110,6 @@
   "transformers": "5.5.4",
   "typing-inspection": "0.4.5",
   "typing_extensions": "4.16.0",
-  "ways": "0.4.1",
-  "whatareyousaying": "1.0.0"
+  "whatareyousaying": "1.1.0"
  }
 }
