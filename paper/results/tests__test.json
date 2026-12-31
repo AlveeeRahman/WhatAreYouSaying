@@ -1,0 +1,2857 @@
+{
+ "split": "test",
+ "alpha": 0.05,
+ "n_tested": 38,
+ "n_holds": 26,
+ "tests": [
+  {
+   "id": "rq1/whisper-tiny/invented/H1",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.18880406828010432,
+   "ci": [
+    0.013874792934412043,
+    0.29290940460137216
+   ],
+   "p": 0.0123,
+   "p_holm": 0.11068893110688931,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-tiny/invented/H2",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.17797619776318438,
+   "ci": [
+    0.013498383741602515,
+    0.22441552559776926
+   ],
+   "p": 0.0084,
+   "p_holm": 0.08399999999999999,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-tiny/invented/H3",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.0023221220503463202,
+   "ci": [
+    0.0003154505111149786,
+    0.007410832697050213
+   ],
+   "p": 0.0043,
+   "p_holm": 0.0516,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-tiny/loop/H1",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.3918354652242553,
+   "ci": [
+    0.22569990387554897,
+    0.45397573799697744
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-tiny/loop/H2",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.015639338458210843,
+   "ci": [
+    0.011967359167141284,
+    0.018729433580707184
+   ],
+   "p": 0.00019998000199980003,
+   "p_holm": 0.004399560043995601,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-tiny/loop/H3",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.0003112771567582717,
+   "ci": [
+    1.3111656250292052e-05,
+    0.0010515628660864719
+   ],
+   "p": 0.020097990200979902,
+   "p_holm": 0.1406859314068593,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-tiny/copy/H1",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.35100483890369916,
+   "ci": [
+    0.24265326048564984,
+    0.450116725594923
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-tiny/copy/H2",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.04554962218412005,
+   "ci": [
+    -0.10817712527290038,
+    0.21708168319305324
+   ],
+   "p": 0.2705729427057294,
+   "p_holm": 1.0,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-tiny/copy/H3",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.07119158765821787,
+   "ci": [
+    0.008601481902598667,
+    0.20066414554085396
+   ],
+   "p": 0.0017998200179982,
+   "p_holm": 0.0251974802519748,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-base/invented/H1",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-base/invented/H2",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-base/invented/H3",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-base/loop/H1",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.34517417152275,
+   "ci": [
+    0.23852476629265154,
+    0.4570459453851354
+   ],
+   "p": 0.00029997000299970003,
+   "p_holm": 0.0059994000599940004,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-base/loop/H2",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.017930307846253362,
+   "ci": [
+    0.009854553284328467,
+    0.028479175296305653
+   ],
+   "p": 0.0012998700129987,
+   "p_holm": 0.0207979202079792,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-base/loop/H3",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.005341103066690223,
+   "ci": [
+    0.00147233118111111,
+    0.015869524553743488
+   ],
+   "p": 0.0007999200079992001,
+   "p_holm": 0.015198480151984802,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-base/copy/H1",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.29934770089188656,
+   "ci": [
+    0.21439112472049032,
+    0.36483742831431387
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-base/copy/H2",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": -0.0006271512959463883,
+   "ci": [
+    -0.09593888170484223,
+    0.09944265854298123
+   ],
+   "p": 0.47285271472852713,
+   "p_holm": 1.0,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-base/copy/H3",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.0408148370317063,
+   "ci": [
+    0.015878395323231043,
+    0.08663172037407216
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-small/invented/H1",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-small/invented/H2",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-small/invented/H3",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-small/loop/H1",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.3644446995498598,
+   "ci": [
+    0.1366087057568229,
+    0.4519479724631482
+   ],
+   "p": 0.0001,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-small/loop/H2",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.03063412912669126,
+   "ci": [
+    0.01525857992190594,
+    0.07852819731971886
+   ],
+   "p": 0.0001,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-small/loop/H3",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.0017461692501921089,
+   "ci": [
+    0.00016470159331394296,
+    0.007360551903156829
+   ],
+   "p": 0.0071,
+   "p_holm": 0.0781,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-small/copy/H1",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.30848106177824275,
+   "ci": [
+    0.2317300422468787,
+    0.3781632238004156
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-small/copy/H2",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.06842506118275703,
+   "ci": [
+    0.016064555564560098,
+    0.156694905370467
+   ],
+   "p": 0.0013998600139986002,
+   "p_holm": 0.020997900209979003,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-small/copy/H3",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.07720419454699823,
+   "ci": [
+    0.01329101734360937,
+    0.20352617421843228
+   ],
+   "p": 0.00019998000199980003,
+   "p_holm": 0.004399560043995601,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-large-v3/invented/H1",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": -0.03951982613223459,
+   "ci": [
+    -0.09883212003486014,
+    0.015707009026860674
+   ],
+   "p": 0.9193080691930807,
+   "p_holm": 1.0,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-large-v3/invented/H2",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": -0.030750766897207477,
+   "ci": [
+    -0.08277141246425146,
+    0.014050630087632085
+   ],
+   "p": 0.9061093890610938,
+   "p_holm": 1.0,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-large-v3/invented/H3",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.03379498092661559,
+   "ci": [
+    0.011753791670912098,
+    0.06405053298117867
+   ],
+   "p": 0.000999900009999,
+   "p_holm": 0.016998300169983,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-large-v3/loop/H1",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.2917722684722761,
+   "ci": [
+    0.14698693346287062,
+    0.38765918078303
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-large-v3/loop/H2",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.0257858198297851,
+   "ci": [
+    0.013215843498443493,
+    0.06284252420953501
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-large-v3/loop/H3",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.005527598005629741,
+   "ci": [
+    0.001803740898671427,
+    0.016273908105057147
+   ],
+   "p": 0.0023997600239976003,
+   "p_holm": 0.031196880311968805,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-large-v3/copy/H1",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.4394884527134658,
+   "ci": [
+    0.223586919650157,
+    0.5522858097782097
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-large-v3/copy/H2",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.0365237160909717,
+   "ci": [
+    -0.0025549845105306114,
+    0.08276978679223781
+   ],
+   "p": 0.029897010298970104,
+   "p_holm": 0.14948505149485053,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-large-v3/copy/H3",
+   "question": "RQ1",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.020749075595996813,
+   "ci": [
+    0.00018666603547706835,
+    0.06667190221168484
+   ],
+   "p": 0.023797620237976203,
+   "p_holm": 0.14278572142785723,
+   "holds": false
+  },
+  {
+   "id": "rq2/ragtruth/Qwen3-4B/H4",
+   "question": "RQ2",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.026796529957311632,
+   "ci": [
+    0.017195319508554116,
+    0.037608875532242896
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq2/ragtruth/Qwen3-4B/H5",
+   "question": "RQ2",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.0197001603623147,
+   "ci": [
+    0.01313509607295566,
+    0.026432384076056508
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq2/ragtruth/Qwen3-4B/H6",
+   "question": "RQ2",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.04550781250000002,
+   "ci": [
+    0.006571938831691041,
+    0.08396684771587379
+   ],
+   "p": 0.0122987701229877,
+   "p_holm": 0.11068893110688931,
+   "holds": false
+  },
+  {
+   "id": "rq2/ragtruth/Phi-4-mini-instruct/H4",
+   "question": "RQ2",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.04964867359108194,
+   "ci": [
+    0.03734495510955141,
+    0.06185555869576003
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq2/ragtruth/Phi-4-mini-instruct/H5",
+   "question": "RQ2",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.02606211936427938,
+   "ci": [
+    0.014657438676877662,
+    0.036008038536825875
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq2/ragtruth/Phi-4-mini-instruct/H6",
+   "question": "RQ2",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.06453125000000004,
+   "ci": [
+    0.028683118980024912,
+    0.10079244655383576
+   ],
+   "p": 0.0007999200079992001,
+   "p_holm": 0.015198480151984802,
+   "holds": true
+  },
+  {
+   "id": "rq2/halueval/Qwen3-4B/H6",
+   "question": "RQ2",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.008926499999999948,
+   "ci": [
+    0.006039474999999977,
+    0.01212602499999997
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq2/halueval/Phi-4-mini-instruct/H6",
+   "question": "RQ2",
+   "variant": "primary",
+   "status": "tested",
+   "statistic": 0.009578500000000045,
+   "ci": [
+    0.006140499999999993,
+    0.01323953750000007
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  }
+ ],
+ "sensitivity": {
+  "noise": {
+   "n_tested": 30,
+   "n_holds": 20,
+   "changed": [
+    "rq1/whisper-tiny/invented/H3@noise"
+   ]
+  },
+  "other": {
+   "n_tested": 38,
+   "n_holds": 22,
+   "changed": [
+    "rq1/whisper-base/loop/H2@other",
+    "rq1/whisper-small/loop/H2@other",
+    "rq1/whisper-small/copy/H2@other",
+    "rq1/whisper-large-v3/loop/H3@other"
+   ]
+  },
+  "filler": {
+   "n_tested": 38,
+   "n_holds": 26,
+   "changed": []
+  },
+  "mask": {
+   "n_tested": 38,
+   "n_holds": 26,
+   "changed": []
+  }
+ },
+ "variant_tests": [
+  {
+   "id": "rq1/whisper-tiny/invented/H1@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": 0.18990683335422276,
+   "ci": [
+    0.01681760893604568,
+    0.2930213928675963
+   ],
+   "p": 0.0098,
+   "p_holm": 0.0784,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-tiny/invented/H2@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": 0.17907896283730282,
+   "ci": [
+    0.014760314384418395,
+    0.2256136731593236
+   ],
+   "p": 0.0054,
+   "p_holm": 0.054000000000000006,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-tiny/invented/H3@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": 0.0023483552283209974,
+   "ci": [
+    0.0003238427908450588,
+    0.007495360534689827
+   ],
+   "p": 0.0041,
+   "p_holm": 0.0451,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-tiny/invented/H1@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.161642041485342,
+   "ci": [
+    -0.05552727292378013,
+    0.28606655292673094
+   ],
+   "p": 0.0635,
+   "p_holm": 0.508,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-tiny/invented/H2@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.15081417096842206,
+   "ci": [
+    -0.05380158682871837,
+    0.20477348682835345
+   ],
+   "p": 0.065,
+   "p_holm": 0.508,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-tiny/invented/H3@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.002334752839741494,
+   "ci": [
+    0.00031993416141359345,
+    0.007441223038877919
+   ],
+   "p": 0.0046,
+   "p_holm": 0.069,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-tiny/invented/H1@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.18880406828010432,
+   "ci": [
+    0.013874792934412043,
+    0.29290940460137216
+   ],
+   "p": 0.0123,
+   "p_holm": 0.0984,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-tiny/invented/H2@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.17797619776318438,
+   "ci": [
+    0.013498383741602515,
+    0.22441552559776926
+   ],
+   "p": 0.0084,
+   "p_holm": 0.08399999999999999,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-tiny/invented/H3@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.0023221220503463202,
+   "ci": [
+    0.0003154505111149786,
+    0.007410832697050213
+   ],
+   "p": 0.0043,
+   "p_holm": 0.0516,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-tiny/invented/H1@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.18880406828010432,
+   "ci": [
+    0.013874792934412043,
+    0.29290940460137216
+   ],
+   "p": 0.0123,
+   "p_holm": 0.0984,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-tiny/invented/H2@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.17797619776318438,
+   "ci": [
+    0.013498383741602515,
+    0.22441552559776926
+   ],
+   "p": 0.0084,
+   "p_holm": 0.07899210078992101,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-tiny/invented/H3@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.0023221220503463202,
+   "ci": [
+    0.0003154505111149786,
+    0.007410832697050213
+   ],
+   "p": 0.0043,
+   "p_holm": 0.0516,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-tiny/loop/H1@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": 0.39186998665093586,
+   "ci": [
+    0.22604209810301698,
+    0.4537582559786334
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0029997000299970007,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-tiny/loop/H2@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": 0.015673859884891433,
+   "ci": [
+    0.011904285892508467,
+    0.018835892317811506
+   ],
+   "p": 0.00019998000199980003,
+   "p_holm": 0.003999600039996,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-tiny/loop/H3@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": 0.00033441609542694817,
+   "ci": [
+    2.0396874043498994e-05,
+    0.0011051959871129417
+   ],
+   "p": 0.0202979702029797,
+   "p_holm": 0.14208579142085792,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-tiny/loop/H1@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.3915761221298425,
+   "ci": [
+    0.22138153211838663,
+    0.45447807125278206
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-tiny/loop/H2@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.015379995363798065,
+   "ci": [
+    0.00938240852704488,
+    0.0184339641338144
+   ],
+   "p": 0.0013998600139986002,
+   "p_holm": 0.025197480251974803,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-tiny/loop/H3@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 1.4958505806017541e-05,
+   "ci": [
+    -0.0007037958795503229,
+    0.0008265264044843901
+   ],
+   "p": 0.43315668433156684,
+   "p_holm": 1.0,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-tiny/loop/H1@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.3918354652242553,
+   "ci": [
+    0.22569990387554897,
+    0.45397573799697744
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-tiny/loop/H2@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.015639338458210843,
+   "ci": [
+    0.011967359167141284,
+    0.018729433580707184
+   ],
+   "p": 0.00019998000199980003,
+   "p_holm": 0.004399560043995601,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-tiny/loop/H3@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.0003112771567582717,
+   "ci": [
+    1.3111656250292052e-05,
+    0.0010515628660864719
+   ],
+   "p": 0.020097990200979902,
+   "p_holm": 0.1406859314068593,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-tiny/loop/H1@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.3918354652242553,
+   "ci": [
+    0.22569990387554897,
+    0.45397573799697744
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-tiny/loop/H2@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.015639338458210843,
+   "ci": [
+    0.011967359167141284,
+    0.018729433580707184
+   ],
+   "p": 0.00019998000199980003,
+   "p_holm": 0.004399560043995601,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-tiny/loop/H3@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.0003112771567582717,
+   "ci": [
+    1.3111656250292052e-05,
+    0.0010515628660864719
+   ],
+   "p": 0.020097990200979902,
+   "p_holm": 0.1406859314068593,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-tiny/copy/H1@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": 0.35535979679819674,
+   "ci": [
+    0.2463831806235131,
+    0.4550755703589999
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0029997000299970007,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-tiny/copy/H2@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": 0.04990458007861763,
+   "ci": [
+    -0.1041015219783709,
+    0.2224628020002914
+   ],
+   "p": 0.2506749325067493,
+   "p_holm": 1.0,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-tiny/copy/H3@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": 0.07287431101472841,
+   "ci": [
+    0.008842451719107122,
+    0.204071655807324
+   ],
+   "p": 0.0018998100189981002,
+   "p_holm": 0.023397660233976603,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-tiny/copy/H1@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.326459140949077,
+   "ci": [
+    0.22343110211987136,
+    0.4228918373290691
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-tiny/copy/H2@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.02100392422949791,
+   "ci": [
+    -0.12266405899781128,
+    0.18202476397559297
+   ],
+   "p": 0.39276072392760725,
+   "p_holm": 1.0,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-tiny/copy/H3@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.06425170503586353,
+   "ci": [
+    0.009849136664111352,
+    0.17759686766625246
+   ],
+   "p": 0.00039996000399960006,
+   "p_holm": 0.008799120087991202,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-tiny/copy/H1@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.35100483890369916,
+   "ci": [
+    0.24265326048564984,
+    0.450116725594923
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-tiny/copy/H2@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.04554962218412005,
+   "ci": [
+    -0.10817712527290038,
+    0.21708168319305324
+   ],
+   "p": 0.2705729427057294,
+   "p_holm": 1.0,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-tiny/copy/H3@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.07119158765821787,
+   "ci": [
+    0.008601481902598667,
+    0.20066414554085396
+   ],
+   "p": 0.0017998200179982,
+   "p_holm": 0.0251974802519748,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-tiny/copy/H1@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.35100483890369916,
+   "ci": [
+    0.24265326048564984,
+    0.450116725594923
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-tiny/copy/H2@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.04554962218412005,
+   "ci": [
+    -0.10817712527290038,
+    0.21708168319305324
+   ],
+   "p": 0.2705729427057294,
+   "p_holm": 1.0,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-tiny/copy/H3@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.07119158765821787,
+   "ci": [
+    0.008601481902598667,
+    0.20066414554085396
+   ],
+   "p": 0.0017998200179982,
+   "p_holm": 0.0251974802519748,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-base/invented/H1@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-base/invented/H2@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-base/invented/H3@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-base/invented/H1@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-base/invented/H2@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-base/invented/H3@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-base/invented/H1@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-base/invented/H2@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-base/invented/H3@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-base/invented/H1@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-base/invented/H2@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-base/invented/H3@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-base/loop/H1@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": 0.3482533403967273,
+   "ci": [
+    0.2438979742656024,
+    0.45898049102662725
+   ],
+   "p": 0.00029997000299970003,
+   "p_holm": 0.0053994600539946005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-base/loop/H2@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": 0.021009476720230662,
+   "ci": [
+    0.013231321382833882,
+    0.03368218492151066
+   ],
+   "p": 0.00039996000399960006,
+   "p_holm": 0.006799320067993201,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-base/loop/H3@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": 0.006230619812820026,
+   "ci": [
+    0.0014670687357753595,
+    0.019000012592749967
+   ],
+   "p": 0.0008999100089991,
+   "p_holm": 0.0134986501349865,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-base/loop/H1@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.33576266996291715,
+   "ci": [
+    0.22528614039268327,
+    0.45149101298924715
+   ],
+   "p": 0.00029997000299970003,
+   "p_holm": 0.007199280071992801,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-base/loop/H2@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.008518806286420526,
+   "ci": [
+    -0.0030895976149618227,
+    0.020953047854717563
+   ],
+   "p": 0.0670932906709329,
+   "p_holm": 0.508,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-base/loop/H3@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.004723762434516443,
+   "ci": [
+    0.0012679254933095803,
+    0.013985271454126346
+   ],
+   "p": 0.0007999200079992001,
+   "p_holm": 0.015198480151984802,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-base/loop/H1@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.34517417152275,
+   "ci": [
+    0.23852476629265154,
+    0.4570459453851354
+   ],
+   "p": 0.00029997000299970003,
+   "p_holm": 0.0059994000599940004,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-base/loop/H2@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.017930307846253362,
+   "ci": [
+    0.009854553284328467,
+    0.028479175296305653
+   ],
+   "p": 0.0012998700129987,
+   "p_holm": 0.0207979202079792,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-base/loop/H3@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.005341103066690223,
+   "ci": [
+    0.00147233118111111,
+    0.015869524553743488
+   ],
+   "p": 0.0007999200079992001,
+   "p_holm": 0.015198480151984802,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-base/loop/H1@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.34517417152275,
+   "ci": [
+    0.23852476629265154,
+    0.4570459453851354
+   ],
+   "p": 0.00029997000299970003,
+   "p_holm": 0.0059994000599940004,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-base/loop/H2@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.017930307846253362,
+   "ci": [
+    0.009854553284328467,
+    0.028479175296305653
+   ],
+   "p": 0.0012998700129987,
+   "p_holm": 0.0207979202079792,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-base/loop/H3@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.005341103066690223,
+   "ci": [
+    0.00147233118111111,
+    0.015869524553743488
+   ],
+   "p": 0.0007999200079992001,
+   "p_holm": 0.015198480151984802,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-base/copy/H1@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": 0.30498488380450717,
+   "ci": [
+    0.2205269414428898,
+    0.3696887972757102
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0029997000299970007,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-base/copy/H2@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": 0.00501003161667422,
+   "ci": [
+    -0.0901051307221051,
+    0.10499064652026698
+   ],
+   "p": 0.42955704429557046,
+   "p_holm": 1.0,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-base/copy/H3@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": 0.0416518403424504,
+   "ci": [
+    0.016339958499989597,
+    0.08799259917101954
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0029997000299970007,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-base/copy/H1@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.28118940987828067,
+   "ci": [
+    0.20024565673460262,
+    0.34283133939762017
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-base/copy/H2@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": -0.018785442309552276,
+   "ci": [
+    -0.10804293173988319,
+    0.07438564988908214
+   ],
+   "p": 0.6555344465553444,
+   "p_holm": 1.0,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-base/copy/H3@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.03703867208193545,
+   "ci": [
+    0.014628584925254444,
+    0.07839798954500828
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-base/copy/H1@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.29934770089188656,
+   "ci": [
+    0.21439112472049032,
+    0.36483742831431387
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-base/copy/H2@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": -0.0006271512959463883,
+   "ci": [
+    -0.09593888170484223,
+    0.09944265854298123
+   ],
+   "p": 0.47285271472852713,
+   "p_holm": 1.0,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-base/copy/H3@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.0408148370317063,
+   "ci": [
+    0.015878395323231043,
+    0.08663172037407216
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-base/copy/H1@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.29934770089188656,
+   "ci": [
+    0.21439112472049032,
+    0.36483742831431387
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-base/copy/H2@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": -0.0006271512959463883,
+   "ci": [
+    -0.09593888170484223,
+    0.09944265854298123
+   ],
+   "p": 0.47285271472852713,
+   "p_holm": 1.0,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-base/copy/H3@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.0408148370317063,
+   "ci": [
+    0.015878395323231043,
+    0.08663172037407216
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-small/invented/H1@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-small/invented/H2@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-small/invented/H3@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-small/invented/H1@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-small/invented/H2@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-small/invented/H3@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-small/invented/H1@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-small/invented/H2@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-small/invented/H3@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-small/invented/H1@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-small/invented/H2@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-small/invented/H3@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "not testable",
+   "statistic": null,
+   "ci": null,
+   "p": null
+  },
+  {
+   "id": "rq1/whisper-small/loop/H1@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": 0.36496733994008035,
+   "ci": [
+    0.1404157730511055,
+    0.45140946629854106
+   ],
+   "p": 0.0001,
+   "p_holm": 0.0029997000299970007,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-small/loop/H2@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": 0.031156769516911802,
+   "ci": [
+    0.015051439547220978,
+    0.08146215400585588
+   ],
+   "p": 0.0001,
+   "p_holm": 0.0029997000299970007,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-small/loop/H3@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": 0.0017770908003281738,
+   "ci": [
+    0.0001663461051052917,
+    0.0074599933504233135
+   ],
+   "p": 0.0071,
+   "p_holm": 0.0639,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-small/loop/H1@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.3577708455928139,
+   "ci": [
+    0.1142556806485672,
+    0.4508308977058211
+   ],
+   "p": 0.0005,
+   "p_holm": 0.0105,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-small/loop/H2@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.023960275169645367,
+   "ci": [
+    0.003706936983202614,
+    0.06009362591118102
+   ],
+   "p": 0.016,
+   "p_holm": 0.194980501949805,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-small/loop/H3@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.001683853343342978,
+   "ci": [
+    0.0001178869658923221,
+    0.007271771412792776
+   ],
+   "p": 0.0107,
+   "p_holm": 0.1498,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-small/loop/H1@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.3644446995498598,
+   "ci": [
+    0.1366087057568229,
+    0.4519479724631482
+   ],
+   "p": 0.0001,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-small/loop/H2@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.03063412912669126,
+   "ci": [
+    0.01525857992190594,
+    0.07852819731971886
+   ],
+   "p": 0.0001,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-small/loop/H3@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.0017461692501921089,
+   "ci": [
+    0.00016470159331394296,
+    0.007360551903156829
+   ],
+   "p": 0.0071,
+   "p_holm": 0.0781,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-small/loop/H1@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.3644446995498598,
+   "ci": [
+    0.1366087057568229,
+    0.4519479724631482
+   ],
+   "p": 0.0001,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-small/loop/H2@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.03063412912669126,
+   "ci": [
+    0.01525857992190594,
+    0.07852819731971886
+   ],
+   "p": 0.0001,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-small/loop/H3@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.0017461692501921089,
+   "ci": [
+    0.00016470159331394296,
+    0.007360551903156829
+   ],
+   "p": 0.0071,
+   "p_holm": 0.0781,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-small/copy/H1@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": 0.3114677476092722,
+   "ci": [
+    0.23496648171307868,
+    0.3814774260889986
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0029997000299970007,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-small/copy/H2@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": 0.07141174701378648,
+   "ci": [
+    0.018202920641431107,
+    0.16076929513637583
+   ],
+   "p": 0.0008999100089991,
+   "p_holm": 0.0134986501349865,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-small/copy/H3@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": 0.07863660975168318,
+   "ci": [
+    0.01308854813763752,
+    0.2061334460800149
+   ],
+   "p": 0.00019998000199980003,
+   "p_holm": 0.003999600039996,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-small/copy/H1@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.2957036234323631,
+   "ci": [
+    0.21670251388860115,
+    0.3674363437494341
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-small/copy/H2@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.055647622836877395,
+   "ci": [
+    0.0033724650029354135,
+    0.14239324367011194
+   ],
+   "p": 0.014998500149985002,
+   "p_holm": 0.194980501949805,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-small/copy/H3@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.07353795220169124,
+   "ci": [
+    0.009363141080779598,
+    0.19926212256937406
+   ],
+   "p": 0.0006999300069993001,
+   "p_holm": 0.013998600139986002,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-small/copy/H1@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.30848106177824275,
+   "ci": [
+    0.2317300422468787,
+    0.3781632238004156
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-small/copy/H2@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.06842506118275703,
+   "ci": [
+    0.016064555564560098,
+    0.156694905370467
+   ],
+   "p": 0.0013998600139986002,
+   "p_holm": 0.020997900209979003,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-small/copy/H3@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.07720419454699823,
+   "ci": [
+    0.01329101734360937,
+    0.20352617421843228
+   ],
+   "p": 0.00019998000199980003,
+   "p_holm": 0.004399560043995601,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-small/copy/H1@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.30848106177824275,
+   "ci": [
+    0.2317300422468787,
+    0.3781632238004156
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-small/copy/H2@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.06842506118275703,
+   "ci": [
+    0.016064555564560098,
+    0.156694905370467
+   ],
+   "p": 0.0013998600139986002,
+   "p_holm": 0.020997900209979003,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-small/copy/H3@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.07720419454699823,
+   "ci": [
+    0.01329101734360937,
+    0.20352617421843228
+   ],
+   "p": 0.00019998000199980003,
+   "p_holm": 0.004399560043995601,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-large-v3/invented/H1@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": -0.03671626501250802,
+   "ci": [
+    -0.09560081134917102,
+    0.01803630489444239
+   ],
+   "p": 0.9066093390660934,
+   "p_holm": 1.0,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-large-v3/invented/H2@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": -0.027947205777480905,
+   "ci": [
+    -0.07903317592962861,
+    0.016734145682930503
+   ],
+   "p": 0.886011398860114,
+   "p_holm": 1.0,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-large-v3/invented/H3@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": 0.03511879832018383,
+   "ci": [
+    0.011467229713591516,
+    0.06688949619004382
+   ],
+   "p": 0.0017998200179982,
+   "p_holm": 0.023397660233976603,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-large-v3/invented/H1@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": -0.05420378524614289,
+   "ci": [
+    -0.12131885186448131,
+    0.0067537972243217025
+   ],
+   "p": 0.9602039796020398,
+   "p_holm": 1.0,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-large-v3/invented/H2@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": -0.04543472601111577,
+   "ci": [
+    -0.10467819662030463,
+    0.004777321957726588
+   ],
+   "p": 0.9608039196080392,
+   "p_holm": 1.0,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-large-v3/invented/H3@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.030075953952208967,
+   "ci": [
+    0.009544540770631469,
+    0.05640515928265775
+   ],
+   "p": 0.0021997800219978004,
+   "p_holm": 0.037396260373962605,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-large-v3/invented/H1@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": -0.03951982613223459,
+   "ci": [
+    -0.09883212003486014,
+    0.015707009026860674
+   ],
+   "p": 0.9193080691930807,
+   "p_holm": 1.0,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-large-v3/invented/H2@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": -0.030750766897207477,
+   "ci": [
+    -0.08277141246425146,
+    0.014050630087632085
+   ],
+   "p": 0.9061093890610938,
+   "p_holm": 1.0,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-large-v3/invented/H3@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.03379498092661559,
+   "ci": [
+    0.011753791670912098,
+    0.06405053298117867
+   ],
+   "p": 0.000999900009999,
+   "p_holm": 0.016998300169983,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-large-v3/invented/H1@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": -0.03951982613223459,
+   "ci": [
+    -0.09883212003486014,
+    0.015707009026860674
+   ],
+   "p": 0.9193080691930807,
+   "p_holm": 1.0,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-large-v3/invented/H2@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": -0.030750766897207477,
+   "ci": [
+    -0.08277141246425146,
+    0.014050630087632085
+   ],
+   "p": 0.9061093890610938,
+   "p_holm": 1.0,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-large-v3/invented/H3@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.03379498092661559,
+   "ci": [
+    0.011753791670912098,
+    0.06405053298117867
+   ],
+   "p": 0.000999900009999,
+   "p_holm": 0.016998300169983,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-large-v3/loop/H1@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": 0.2929415928546075,
+   "ci": [
+    0.1506862222103978,
+    0.3866331937097969
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0029997000299970007,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-large-v3/loop/H2@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": 0.026955144212116516,
+   "ci": [
+    0.013045143250118324,
+    0.06651983188374876
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0029997000299970007,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-large-v3/loop/H3@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": 0.0056543098538066605,
+   "ci": [
+    0.0020161783466757345,
+    0.016542595268566884
+   ],
+   "p": 0.0007999200079992001,
+   "p_holm": 0.012798720127987202,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-large-v3/loop/H1@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.2893689223714515,
+   "ci": [
+    0.14160926292065057,
+    0.3868118789016452
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-large-v3/loop/H2@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.0233824737289605,
+   "ci": [
+    0.01065558517956145,
+    0.059098863771851744
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-large-v3/loop/H3@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.0051914195028932575,
+   "ci": [
+    0.0014101539349491434,
+    0.016040465665428424
+   ],
+   "p": 0.0031996800319968005,
+   "p_holm": 0.05119488051194881,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-large-v3/loop/H1@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.2917722684722761,
+   "ci": [
+    0.14698693346287062,
+    0.38765918078303
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-large-v3/loop/H2@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.0257858198297851,
+   "ci": [
+    0.013215843498443493,
+    0.06284252420953501
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-large-v3/loop/H3@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.005527598005629741,
+   "ci": [
+    0.001803740898671427,
+    0.016273908105057147
+   ],
+   "p": 0.0023997600239976003,
+   "p_holm": 0.031196880311968805,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-large-v3/loop/H1@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.2917722684722761,
+   "ci": [
+    0.14698693346287062,
+    0.38765918078303
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-large-v3/loop/H2@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.0257858198297851,
+   "ci": [
+    0.013215843498443493,
+    0.06284252420953501
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-large-v3/loop/H3@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.005527598005629741,
+   "ci": [
+    0.001803740898671427,
+    0.016273908105057147
+   ],
+   "p": 0.0023997600239976003,
+   "p_holm": 0.031196880311968805,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-large-v3/copy/H1@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": 0.43934287056419474,
+   "ci": [
+    0.2264129878732597,
+    0.5505423666154455
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0029997000299970007,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-large-v3/copy/H2@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": 0.03637813394170063,
+   "ci": [
+    -0.001666275283827828,
+    0.08512976643882947
+   ],
+   "p": 0.027597240275972403,
+   "p_holm": 0.14208579142085792,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-large-v3/copy/H3@noise",
+   "question": "RQ1",
+   "variant": "noise",
+   "status": "tested",
+   "statistic": 0.021253156794839634,
+   "ci": [
+    0.0003997432834890038,
+    0.0683358507530057
+   ],
+   "p": 0.022097790220977902,
+   "p_holm": 0.14208579142085792,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-large-v3/copy/H1@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.43899357837730024,
+   "ci": [
+    0.22699509856832706,
+    0.5501423137252042
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-large-v3/copy/H2@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.036028841754806126,
+   "ci": [
+    -0.0008869040531536088,
+    0.08343949277065911
+   ],
+   "p": 0.027197280271972803,
+   "p_holm": 0.24477552244775522,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-large-v3/copy/H3@other",
+   "question": "RQ1",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.021635165054335825,
+   "ci": [
+    0.0019105469307480174,
+    0.06895820436790773
+   ],
+   "p": 0.015798420157984203,
+   "p_holm": 0.194980501949805,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-large-v3/copy/H1@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.4394884527134658,
+   "ci": [
+    0.223586919650157,
+    0.5522858097782097
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-large-v3/copy/H2@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.0365237160909717,
+   "ci": [
+    -0.0025549845105306114,
+    0.08276978679223781
+   ],
+   "p": 0.029897010298970104,
+   "p_holm": 0.14948505149485053,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-large-v3/copy/H3@filler",
+   "question": "RQ1",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.020749075595996813,
+   "ci": [
+    0.00018666603547706835,
+    0.06667190221168484
+   ],
+   "p": 0.023797620237976203,
+   "p_holm": 0.14278572142785723,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-large-v3/copy/H1@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.4394884527134658,
+   "ci": [
+    0.223586919650157,
+    0.5522858097782097
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq1/whisper-large-v3/copy/H2@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.0365237160909717,
+   "ci": [
+    -0.0025549845105306114,
+    0.08276978679223781
+   ],
+   "p": 0.029897010298970104,
+   "p_holm": 0.14948505149485053,
+   "holds": false
+  },
+  {
+   "id": "rq1/whisper-large-v3/copy/H3@mask",
+   "question": "RQ1",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.020749075595996813,
+   "ci": [
+    0.00018666603547706835,
+    0.06667190221168484
+   ],
+   "p": 0.023797620237976203,
+   "p_holm": 0.14278572142785723,
+   "holds": false
+  },
+  {
+   "id": "rq2/ragtruth/Qwen3-4B/H4@filler",
+   "question": "RQ2",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.02629588741627864,
+   "ci": [
+    0.01662211634667257,
+    0.037276861948043576
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq2/ragtruth/Qwen3-4B/H5@filler",
+   "question": "RQ2",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.01919951782128171,
+   "ci": [
+    0.012560885055613626,
+    0.025920982935315053
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq2/ragtruth/Qwen3-4B/H4@mask",
+   "question": "RQ2",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.02705566569627238,
+   "ci": [
+    0.017249856615686808,
+    0.03810713011500866
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq2/ragtruth/Qwen3-4B/H5@mask",
+   "question": "RQ2",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.019959296101275448,
+   "ci": [
+    0.012999802066608284,
+    0.026935086563400414
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq2/ragtruth/Qwen3-4B/H4@other",
+   "question": "RQ2",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.02741569418514822,
+   "ci": [
+    0.018774489858422214,
+    0.03692561931834946
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq2/ragtruth/Qwen3-4B/H5@other",
+   "question": "RQ2",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.02031932459015129,
+   "ci": [
+    0.014578711490525715,
+    0.02588272629501624
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq2/ragtruth/Qwen3-4B/H6@filler",
+   "question": "RQ2",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.046679687499999956,
+   "ci": [
+    0.008597000328909064,
+    0.0839931997917106
+   ],
+   "p": 0.008899110088991101,
+   "p_holm": 0.08399999999999999,
+   "holds": false
+  },
+  {
+   "id": "rq2/ragtruth/Qwen3-4B/H6@mask",
+   "question": "RQ2",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.04898437499999997,
+   "ci": [
+    0.009508363810818602,
+    0.08784215780370264
+   ],
+   "p": 0.007899210078992101,
+   "p_holm": 0.07899210078992101,
+   "holds": false
+  },
+  {
+   "id": "rq2/ragtruth/Qwen3-4B/H6@other",
+   "question": "RQ2",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.03652343749999998,
+   "ci": [
+    0.0020478331062400174,
+    0.0707883071279595
+   ],
+   "p": 0.0178982101789821,
+   "p_holm": 0.194980501949805,
+   "holds": false
+  },
+  {
+   "id": "rq2/ragtruth/Phi-4-mini-instruct/H4@filler",
+   "question": "RQ2",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.050995151881800704,
+   "ci": [
+    0.03826989010947906,
+    0.06342385721412369
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq2/ragtruth/Phi-4-mini-instruct/H5@filler",
+   "question": "RQ2",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.027408597654998146,
+   "ci": [
+    0.015623536165530522,
+    0.03780032539550335
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq2/ragtruth/Phi-4-mini-instruct/H4@mask",
+   "question": "RQ2",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.05108628288888506,
+   "ci": [
+    0.03858137019188128,
+    0.06355928614035411
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq2/ragtruth/Phi-4-mini-instruct/H5@mask",
+   "question": "RQ2",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.0274997286620825,
+   "ci": [
+    0.016167760404142657,
+    0.03757577024376008
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq2/ragtruth/Phi-4-mini-instruct/H4@other",
+   "question": "RQ2",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.04971206069748946,
+   "ci": [
+    0.03772950523699879,
+    0.061183873631666316
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq2/ragtruth/Phi-4-mini-instruct/H5@other",
+   "question": "RQ2",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.0261255064706869,
+   "ci": [
+    0.014948674212477503,
+    0.035886250844386486
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq2/ragtruth/Phi-4-mini-instruct/H6@filler",
+   "question": "RQ2",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.06328124999999996,
+   "ci": [
+    0.02745828461359347,
+    0.09979266340127887
+   ],
+   "p": 0.0007999200079992001,
+   "p_holm": 0.015198480151984802,
+   "holds": true
+  },
+  {
+   "id": "rq2/ragtruth/Phi-4-mini-instruct/H6@mask",
+   "question": "RQ2",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.06398437499999998,
+   "ci": [
+    0.028288425907699234,
+    0.09998486879519435
+   ],
+   "p": 0.0007999200079992001,
+   "p_holm": 0.015198480151984802,
+   "holds": true
+  },
+  {
+   "id": "rq2/ragtruth/Phi-4-mini-instruct/H6@other",
+   "question": "RQ2",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.05800781249999998,
+   "ci": [
+    0.025752138380758766,
+    0.08963103211728077
+   ],
+   "p": 0.00029997000299970003,
+   "p_holm": 0.007199280071992801,
+   "holds": true
+  },
+  {
+   "id": "rq2/halueval/Qwen3-4B/H6@filler",
+   "question": "RQ2",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.00869399999999998,
+   "ci": [
+    0.005839424999999999,
+    0.011846524999999983
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq2/halueval/Qwen3-4B/H6@mask",
+   "question": "RQ2",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.008763500000000035,
+   "ci": [
+    0.005919462499999967,
+    0.011910212499999975
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq2/halueval/Qwen3-4B/H6@other",
+   "question": "RQ2",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.008444499999999966,
+   "ci": [
+    0.005958000000000019,
+    0.011141012499999959
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq2/halueval/Phi-4-mini-instruct/H6@filler",
+   "question": "RQ2",
+   "variant": "filler",
+   "status": "tested",
+   "statistic": 0.009586500000000053,
+   "ci": [
+    0.006216775000000032,
+    0.013181549999999959
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq2/halueval/Phi-4-mini-instruct/H6@mask",
+   "question": "RQ2",
+   "variant": "mask",
+   "status": "tested",
+   "statistic": 0.009864500000000054,
+   "ci": [
+    0.006224862499999926,
+    0.013702049999999993
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  },
+  {
+   "id": "rq2/halueval/Phi-4-mini-instruct/H6@other",
+   "question": "RQ2",
+   "variant": "other",
+   "status": "tested",
+   "statistic": 0.009218999999999977,
+   "ci": [
+    0.006035487500000081,
+    0.012613587499999943
+   ],
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0037996200379962005,
+   "holds": true
+  }
+ ]
+}

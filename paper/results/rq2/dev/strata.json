@@ -1,0 +1,42 @@
+{
+ "ragtruth/Qwen3-4B": {
+  "answer_len": [
+   101.0,
+   145.0
+  ],
+  "word_pos": [
+   0.3293714356462458,
+   0.6623376623376623
+  ]
+ },
+ "ragtruth/Phi-4-mini-instruct": {
+  "answer_len": [
+   101.0,
+   145.0
+  ],
+  "word_pos": [
+   0.3293714356462458,
+   0.6623376623376623
+  ]
+ },
+ "halueval/Qwen3-4B": {
+  "answer_len": [
+   2.0,
+   8.0
+  ],
+  "word_pos": [
+   0.25,
+   0.6
+  ]
+ },
+ "halueval/Phi-4-mini-instruct": {
+  "answer_len": [
+   2.0,
+   8.0
+  ],
+  "word_pos": [
+   0.25,
+   0.6
+  ]
+ }
+}

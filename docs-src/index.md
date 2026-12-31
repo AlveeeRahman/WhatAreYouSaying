@@ -63,6 +63,7 @@ Local Whisper and Moonshine weights, vLLM and llama.cpp servers.
 
 ```{toctree}
 :hidden:
+:caption: What Are You Saying features
 
 install-and-use
 Light mode <light-mode>
@@ -72,6 +73,12 @@ Tools <tools>
 Backends <backends>
 Figure <figure>
 results
+```
+
+```{toctree}
+:hidden:
+:caption: Project
+
 Reproducibility <reproducibility-guide>
 Audit <reproducibility-audit>
 Limitations <limitations>

@@ -7,6 +7,9 @@
   ways explain long.wav --start 120 --end 150 --prev-text-auto --out out/     # a stretch of a long file, with Whisper's earlier text
   ways explain clip.wav --light --out out/   # whisper-tiny on the CPU with a coarse grid, for small laptops
   ways explain clip.wav --prev-text "what was said before" --word-sources --out out/   # per word: audio, earlier text, earlier words
+  ways explain long.wav --trace trace.json --window 3 --word-sources --out out/   # replay one window of a decoding trace exactly
+  ways decode long.wav --fallback --seed 0 --trace-out trace.json   # long-form decoding with temperature fallback, every window reported
+  ways scan long.wav --fallback --seed 0 --out out/   # every window's word sources, words ranked by earlier-text over audio support
   ways tools                                 # the registered tools; --schema prints their JSON schemas
   ways sound-token clip.wav --backend hf-whisper=openai/whisper-base --backend hf-moonshine=UsefulSensors/moonshine-base --aadd --out out/clip
   ways aud-cam clip.wav --backend hf-whisper=openai/whisper-base --aadd --granular --out out/clip
@@ -71,6 +74,8 @@ def cmd_explain(a):
     prev = _text_arg(a.prev_text, a.prev_text_file, "prev-text")
     if prev is not None and a.prev_text_auto:
         raise SystemExit("ways explain: give --prev-text, --prev-text-file or --prev-text-auto, not two of them")
+    if a.trace is not None or a.window is not None:
+        return _explain_trace(a, transcript, prev)
     wav = _load(a.audio)
     kw = {}
     if a.backend == "openai-compat":
@@ -134,6 +139,164 @@ def cmd_explain(a):
         for w in att.word_sources:
             prev = "-" if w["d_prev_text"] is None else f"{w['d_prev_text']:.2f}"
             print(f"  {w['word'][:16]:16} {w['surprisal']:9.2f} {w['d_audio']:8.2f} {prev:>12} {w['d_own_text']:13.2f}")
+
+
+def _explain_trace(a, transcript, prev):
+    """ways explain --trace T --window N: score window N of a decoding trace exactly (ways.trace)."""
+    from . import explain, load_backend
+    from .attribution import cut
+    from .metrics import clip_summary, token_summary
+    from .trace import TraceError, load, replay_features, timestamp_tokens, window_transcript
+
+    if a.trace is None:
+        raise SystemExit("ways explain: --window needs --trace")
+    given = [f for f, v in (("--transcript", transcript), ("--prev-text", prev), ("--prev-text-auto", a.prev_text_auto),
+                            ("--start", a.start), ("--end", a.end)) if v not in (None, False)]
+    if given:
+        raise SystemExit(f"ways explain: --trace gives the window's span, earlier text and transcript, so it cannot be used with {', '.join(given)}")
+    if a.backend != "hf-whisper":
+        raise SystemExit("ways explain: --trace replays a Whisper decoder, so it needs the hf-whisper backend")
+    try:
+        trace = load(a.trace)
+        n = a.window if a.window is not None else (0 if len(trace.windows) == 1 else None)
+        if n is None:
+            raise TraceError(f"this trace has {len(trace.windows)} windows. Choose one with --window.")
+        w = trace.window(n)
+        wav = _load(a.audio)
+        start, end = trace.span(n, len(wav) / 16000)
+        piece, _ = cut(wav, start, end)
+        kw = dict(revision=a.revision) if a.revision else {}
+        if a.light:
+            kw["device"] = "cpu"
+        be = load_backend(a.backend, a.model, **kw)
+        with replay_features(be, trace, wav, start, end):
+            tr, how = window_transcript(be, w, wav=piece)
+            att = explain(be, wav, patch_s=a.patch, n_bands=a.bands, batch=a.batch, log=print if a.verbose else None, transcript=tr,
+                          start=start, end=end, word_sources=a.word_sources, prev_text_map=a.prev_text_map)
+    except ValueError as e:
+        raise SystemExit(f"ways explain: {e}") from None
+    probs = None
+    if a.aadd:
+        from .quality import Quality
+
+        probs = Quality(a.aadd_model).frames(piece)
+    rows = token_summary(att, probs)
+    summ = clip_summary(att, rows, probs)
+    replay = dict(trace=Path(a.trace).name, format=trace.source_format, window=n, start_s=w.start_s, end_s=w.end_s,
+                  audio_start_s=trace.audio_start_s, features=trace.features, temperature=w.temperature, trace_model=w.model or trace.model,
+                  scoring_model=be.model_id, **how, timestamp_tokens=timestamp_tokens(be, w, offset_s=start) if w.output_ids is not None else [])
+    out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    stem = f"{Path(a.audio).stem}_window{n}"
+    att.save(out / f"{stem}.npz")
+    doc = dict(summary=summ, replay=replay, tokens=rows)
+    if att.word_sources is not None:
+        doc["word_sources"] = _word_rows(att)
+    (out / f"{stem}.json").write_text(json.dumps(doc, indent=1, default=float))
+    if probs is not None:
+        np.save(out / f"{stem}_aadd.npy", probs)
+    if a.figure:
+        from .plots import clip_figure
+
+        clip_figure(att, probs, piece, out / f"{stem}.png", title=f"{stem}  ·  {att.model}", **(dict(widths=LIGHT_FIGURE_WIDTHS) if a.light else {}))
+    print(json.dumps(summ, indent=1, default=float))
+    print(f"trace window {n}: {w.start_s:g} to {w.end_s:g} s, prompt from {how['prompt_from']}, output from {how['output_from']}"
+          + (f" (tokenised by WAYS: {', '.join(how['tokenised'])})" if how.get("tokenised") else "") + f", features {trace.features}")
+    if replay["trace_model"] and replay["trace_model"] != be.model_id:
+        print(f"note: the trace was decoded by {replay['trace_model']} and is scored by {be.model_id}")
+    if att.prev_text:
+        print("earlier text:", att.prev_text)
+    print("transcript:", att.text)
+    if att.word_sources is not None:
+        _print_sources(att.word_sources)
+
+
+def _print_sources(words):
+    print("word sources, the rise in surprisal (nats) when one source is taken away:")
+    print(f"  {'word':16} {'surprisal':>9} {'audio':>8} {'earlier text':>12} {'earlier words':>13}")
+    for w in words:
+        prev = "-" if w["d_prev_text"] is None else f"{w['d_prev_text']:.2f}"
+        print(f"  {w['word'][:16]:16} {w['surprisal']:9.2f} {w['d_audio']:8.2f} {prev:>12} {w['d_own_text']:13.2f}")
+
+
+def _fallback_args(a) -> dict:
+    return dict(temperature_fallback=a.fallback, seed=a.seed, compression_ratio_threshold=a.compression_ratio_threshold,
+                logprob_threshold=a.logprob_threshold, no_speech_threshold=a.no_speech_threshold)
+
+
+def _long_form_trace(a, be, wav):
+    """The trace of ways decode and ways scan: read from --trace, or decoded here."""
+    from .trace import from_long_form, load
+
+    if getattr(a, "trace", None):
+        if a.fallback or a.seed is not None:
+            raise SystemExit(f"ways {a.cmd}: --trace gives the windows, so --fallback and --seed do not apply")
+        return load(a.trace)
+    lf = be.decode_windows(wav, **_fallback_args(a))
+    return from_long_form(lf, model=be.model_id, audio=Path(a.audio).name, wav=wav)
+
+
+def _window_table(trace):
+    print(f"  {'window':>6} {'start':>8} {'end':>8} {'T':>4} {'ratio':>6} {'logprob':>8} {'no speech':>9}  text")
+    for i, w in enumerate(trace.windows):
+        e = w.extra
+
+        def num(v, f):
+            return "-" if v is None else format(v, f)
+        flag = " (skipped)" if e.get("skipped") else ""
+        print(f"  {i:6d} {w.start_s:8.2f} {w.end_s:8.2f} {num(w.temperature, '4.1f')} {num(e.get('compression_ratio'), '6.2f')} "
+              f"{num(e.get('avg_logprob'), '8.2f')} {num(e.get('no_speech_prob'), '9.2f')}{flag}")
+
+
+def cmd_decode(a):
+    """Long-form decoding of a whole file, with or without temperature fallback, and its trace."""
+    from . import load_backend
+    from .trace import TraceError
+
+    wav = _load(a.audio)
+    be = load_backend("hf-whisper", a.model, **(dict(revision=a.revision) if a.revision else {}))
+    try:
+        trace = _long_form_trace(a, be, wav)
+    except TraceError as e:
+        raise SystemExit(f"ways decode: {e}") from None
+    if a.trace_out:
+        trace.save(a.trace_out)
+    _window_table(trace)
+    tok = be.proc.tokenizer
+    used = [w for w in trace.windows if not w.extra.get("skipped")]
+    if all(w.output_ids is not None for w in used):
+        ids = [t for w in used for t in (w.output_ids if w.extra.get("kept") is None else w.output_ids[:w.extra["kept"]])]
+        text = tok.decode(ids, skip_special_tokens=True).strip()
+    else:
+        text = " ".join(w.output_text.strip() if w.output_ids is None else tok.decode(w.output_ids, skip_special_tokens=True).strip() for w in used)
+    print("text:", text)
+
+
+def cmd_scan(a):
+    """Word sources over every window of a long file, ranked (ways.scan)."""
+    from . import load_backend
+    from .scan import SCORE, scan, write
+    from .trace import TraceError
+
+    wav = _load(a.audio)
+    be = load_backend("hf-whisper", a.model, **(dict(revision=a.revision) if a.revision else {}))
+    try:
+        trace = _long_form_trace(a, be, wav)
+        if a.trace_out:
+            trace.save(a.trace_out)
+        res = scan(be, wav, trace, log=print if a.verbose else None)
+    except (TraceError, ValueError) as e:
+        raise SystemExit(f"ways scan: {e}") from None
+    meta = dict(model=be.model_id, audio=Path(a.audio).name, trace=Path(a.trace).name if a.trace else None, features=trace.features,
+                decoding=trace.decoding)
+    csv_path, json_path = write(res, Path(a.out) / Path(a.audio).stem, meta)
+    _window_table(trace)
+    print(f"ranked {len(res.ranked)} words by {SCORE}. This is a list of words to check, not a hallucination detector.")
+    print(f"  {'rank':>4} {'window':>6} {'start':>7} {'score':>7} {'audio':>7} {'earlier text':>12}  word")
+    for r in res.ranked[:a.top]:
+        t = "-" if r["start_s"] is None else f"{r['start_s']:.2f}"
+        prev = "-" if r["d_prev_text"] is None else f"{r['d_prev_text']:.2f}"
+        print(f"  {r['rank']:4d} {r['window']:6d} {t:>7} {r['score']:7.2f} {r['d_audio']:7.2f} {prev:>12}  {r['word']}")
+    print(f"wrote {csv_path} and {json_path}")
 
 
 def _word_rows(att, top=3):
@@ -235,6 +398,9 @@ def cmd_quality(a):
 
 
 def main(argv=None):
+    import sys
+
+    args = sys.argv[1:] if argv is None else list(argv)
     p = argparse.ArgumentParser(prog="ways", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     e = sub.add_parser("explain", help="per-token erasure attribution for one clip")
@@ -261,12 +427,32 @@ def main(argv=None):
                    help="per word, the rise in surprisal when the audio, the earlier text or the words before it are taken away (white-box backends)")
     e.add_argument("--prev-text-map", action="store_true",
                    help="with --word-sources and earlier text: per word, the rise when each earlier-text token is taken away")
+    e.add_argument("--trace", default=None, help="a decoding trace (ways-trace/1 or a single-window case): score one of its windows exactly (hf-whisper)")
+    e.add_argument("--window", type=int, default=None, help="with --trace: the window to score, counted from 0")
     e.add_argument("--aadd", action="store_true", help="also run AADD and report the noise-focus ratio")
     e.add_argument("--aadd-model", default="v3")
     e.add_argument("--figure", action="store_true")
     e.add_argument("--out", default="ways_out")
     e.add_argument("-v", "--verbose", action="store_true")
     e.set_defaults(fn=cmd_explain)
+    for name, help_text, fn in (("decode", "long-form decoding of a whole file, every window reported (hf-whisper)", cmd_decode),
+                                ("scan", "word sources for every long-form window, words ranked by earlier-text over audio support (hf-whisper)", cmd_scan)):
+        d = sub.add_parser(name, help=help_text)
+        d.add_argument("audio")
+        d.add_argument("--model", default="openai/whisper-base")
+        d.add_argument("--revision", default=None)
+        d.add_argument("--trace", default=None, help="use the windows of this decoding trace instead of decoding")
+        d.add_argument("--fallback", action="store_true", help="Whisper's temperature fallback (0.0, 0.2, ... 1.0), greedy without it")
+        d.add_argument("--seed", type=int, default=None, help="seed for the sampling of the fallback")
+        d.add_argument("--compression-ratio-threshold", type=float, default=2.4, help="with --fallback, default 2.4")
+        d.add_argument("--logprob-threshold", type=float, default=-1.0, help="with --fallback, default -1.0")
+        d.add_argument("--no-speech-threshold", type=float, default=0.6, help="with --fallback, default 0.6")
+        d.add_argument("--trace-out", default=None, help="write the windows as a ways-trace/1 file")
+        if name == "scan":
+            d.add_argument("--top", type=int, default=20, help="ranked words to print, default 20 (the files hold all)")
+            d.add_argument("--out", default="ways_out")
+            d.add_argument("-v", "--verbose", action="store_true")
+        d.set_defaults(fn=fn)
     l = sub.add_parser("latent", help="per-layer Grad-CAM and spill-over under erasure of the degraded audio (white-box backends)")
     l.add_argument("audio")
     l.add_argument("--backend", default="hf-whisper", choices=["hf-whisper", "hf-moonshine"])
@@ -300,7 +486,7 @@ def main(argv=None):
     q.add_argument("--aadd-model", default="v3")
     q.add_argument("--out", default=None)
     q.set_defaults(fn=cmd_quality)
-    a = p.parse_args(argv)
+    a = p.parse_args(args)
     from .quality import MissingAADD
 
     try:

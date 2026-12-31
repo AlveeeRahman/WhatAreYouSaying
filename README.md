@@ -9,7 +9,7 @@
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.12%2B-blue.svg" alt="Python 3.12+"></a>
   <a href="requirements.txt"><img src="https://img.shields.io/badge/PyTorch-2.11-EE4C2C.svg" alt="PyTorch 2.11"></a>
   <a href="https://github.com/gertelrina/aadd"><img src="https://img.shields.io/badge/AADD-v3.1-191919.svg" alt="AADD v3.1"></a>
-  <a href="tests/"><img src="https://img.shields.io/badge/tests-96%20passed-brightgreen.svg" alt="tests: 96 passed"></a>
+  <a href="tests/"><img src="https://img.shields.io/badge/tests-122%20passed-brightgreen.svg" alt="tests: 122 passed"></a>
   <a href="provenance/clean_env_run.log"><img src="https://img.shields.io/badge/clean--env%20run-passed-brightgreen.svg" alt="clean-environment run: passed"></a>
   <a href="#reproducibility"><img src="https://img.shields.io/badge/CI-not%20set%20up%20yet-lightgrey.svg" alt="CI: not set up yet"></a>
 </p>
@@ -239,6 +239,61 @@ att.word_sources        # one dict per word: surprisal, d_audio, d_prev_text, d_
 ```
 
 `prev_text_map=True` adds the map, and the JSON file gets the same `word_sources` list.
+
+### Long recordings: fallback, exact replay and a whole-file scan
+
+Whisper decodes a long recording in 30 s windows. Each window reads the text of the windows before it,
+and a window that fails Whisper's checks is decoded again by sampling at a higher temperature. Three
+options follow such a decode window by window (issue #15).
+
+**Temperature fallback.** `ways decode long.wav --fallback --seed 0 --trace-out trace.json` decodes
+with Whisper's rule. The temperatures are 0.0, 0.2, 0.4, 0.6, 0.8 and 1.0. A window is decoded again at
+the next temperature while its compression ratio is above 2.4 or its average log-probability is below
+-1.0. It is skipped as silence when its no-speech probability is above 0.6 and its log-probability is
+below -1.0. The decoding is transformers' long-form generate, read window by window. The compression
+ratio is the one of OpenAI's whisper, zlib over the text, because the 2.4 threshold is defined on it.
+The seed makes the sampling repeatable. Every window is reported: start and end, the temperature it
+was kept at, compression ratio, average log-probability, no-speech probability, every attempt, the
+prompt ids and the output ids. Without `--fallback` the decode is greedy and gives the same text as
+`transcribe_long` on audio longer than 30 s. In Python, `backend.decode_windows(wav, temperature_fallback=True, seed=0)`.
+
+**Exact replay of a window.** `ways explain long.wav --trace trace.json --window 3` scores window 3 of a
+decoding trace under teacher forcing. The decoder input is the trace's prompt ids followed by its
+output ids, the audio is the window's span, and only the text tokens of the output are scored.
+Timestamp tokens stay in the sequence as the decoder saw them and are listed in the JSON file. The
+trace schema `ways-trace/1` is described in `ways/trace.py` and in the
+[command-line page](docs-src/cli.md). A trace WAYS wrote
+itself is in features `"file"` mode. The replay then rebuilds the window's log-mel input from the whole
+file, as long-form decoding computed it, and the tests check it against the input the encoder
+received. A trace from another decoder is usually in `"window"` mode: the window's audio alone, padded
+with silence to 30 s. Its scores are then those of this model in PyTorch on that audio, which can
+differ from what another runtime computed. A single-window case file (prompt ids, output ids and the
+window's own audio) is read through an adapter. A window given only as text is tokenised by WAYS, and
+the output says so.
+
+**A whole-file scan.** `ways scan long.wav` decodes the file (with `--fallback` when asked, or takes
+the windows of `--trace`), replays every window and runs word sources on it with its earlier text. It
+writes `long_scan.csv` and `long_scan.json`, the words ranked by
+
+```
+score = d_prev_text - d_audio      (nats, with d_prev_text = 0 in a window without earlier text)
+```
+
+A word scores high when deleting the earlier text costs it more than silencing the audio. The scan is a
+reference-free ranking of words to check first. It is not a hallucination detector: a word the speaker
+really repeats from earlier can score high, and an invented word that the decoder copied from its own
+earlier words in the window need not. Output that long-form decoding threw away and decoded again in
+the next window is listed apart and not ranked. Window boundaries follow transformers' long-form
+seeking, so a window starts where the previous one's last complete segment ended. In a controlled
+test (`tests/test_long_form_models.py`), the earlier text of a constructed recording plants an 8-word
+sentence over 8 s of pink noise, and the output writes it before the real speech. The 8 planted words
+take the first 8 ranks with whisper-tiny and with whisper-base (precision at 8 of 1.0).
+
+```bash
+ways decode long.wav --fallback --seed 0 --trace-out trace.json
+ways explain long.wav --trace trace.json --window 2 --word-sources --out out/
+ways scan long.wav --trace trace.json --out out/
+```
 
 ### On a small laptop
 
@@ -826,6 +881,9 @@ commands a workflow would run are `make test` and `make lint`.
   the detector-backbone check, clean-environment run, provenance, scoring a given transcript,
   Whisper's earlier text, stretches of long recordings, word sources, the light mode and its test
   clip, and packaging for PyPI as `whatareyousaying`.
+* Done (1.1.0): temperature fallback in long-form decoding with a report for every window, exact
+  replay of one window from a decoding trace, and a whole-file scan that ranks the words with the
+  least audio support and the most support from the earlier text (issue #15).
 * Next: a CI workflow once Actions minutes are available (the test command is fixed), a live vLLM
   transcription run, a larger model on the same clips. Each is open to contributors in
   [docs/help-wanted.md](docs/help-wanted.md).
@@ -867,7 +925,9 @@ commands a workflow would run are `make test` and `make lint`.
 | `ways/plots.py` | the method, comparison and controlled-summary figures |
 | `ways/provenance.py` | the provenance manifest (claimed and runtime dependencies, hashes, model commits, public paths) |
 | `ways/tools/` | the tool framework: `base.py` (Tool, ToolResult), `registry.py` (register, get, schemas, entry-point discovery), `sound_token.py`, `aud_cam.py`, `cross_check.py` |
-| `ways/cli.py` | `ways sound-token`, `ways aud-cam`, `ways cross-check`, `ways explain` (with `--transcript`, `--prev-text`, `--start`, `--end`, `--light`, `--word-sources`), `ways latent`, `ways quality` |
+| `ways/trace.py` | decoding traces (`ways-trace/1`), the single-window case adapter and exact window replay |
+| `ways/scan.py` | `ways scan`: word sources over every long-form window, words ranked by `d_prev_text - d_audio` |
+| `ways/cli.py` | `ways sound-token`, `ways aud-cam`, `ways cross-check`, `ways explain` (with `--transcript`, `--prev-text`, `--start`, `--end`, `--light`, `--word-sources`, `--trace`, `--window`), `ways decode`, `ways scan`, `ways latent`, `ways quality` |
 | `tests/` | operator, formula, figure and tool checks; mock OpenAI-compatible server and the HTTP test, and the comparison of the original path with 0.4.1 (`make test-default-path`) |
 | `experiments/` | sample selection, the three-model runs, the detector runs, the controlled LibriSpeech set (`controlled.py`), the VoiceBank-DEMAND set (`demand.py`), the latent runs, made-up words in long pauses (`hallucination_case.py`), the README's word sources and light-mode figures (`readme_figures.py`); `common.py` holds the data-folder layout and the pinned model revisions |
 | `experiments/results/` | per-clip rows, per-token tables, summaries, provenance (npz maps are not committed) |

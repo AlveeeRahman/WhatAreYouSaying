@@ -1,0 +1,72 @@
+#!/bin/sh
+# The anonymised supplementary archive: the code and the committed results needed to rebuild every table
+# and figure, with identifying strings replaced, then scanned. Nothing is uploaded.
+# Usage: sh paper/make_anon_zip.sh [out.zip]   (from the repository root, on a clean tree)
+# Writes the archive (default: dist/supplementary-anon.zip) and paper/results/anon_scan.log. The strings to
+# scan for are read from ANON_PATTERNS (default logs/anon-patterns.txt) and the replacements from ANON_SUBS
+# (default logs/anon-subs.tsv). Neither file is committed, so the repository names no one, and the log numbers them.
+# Third-party addresses (the dependencies' own repositories) are kept, and only this project's own names,
+# addresses and accounts are replaced.
+set -eu
+OUT=${1:-dist/supplementary-anon.zip}
+PRIVATE=${ANON_PATTERNS:-logs/anon-patterns.txt}
+SUBS=${ANON_SUBS:-logs/anon-subs.tsv}
+[ -s "$PRIVATE" ] || { echo "no private pattern file at $PRIVATE (one pattern per line, kept out of the repository)"; exit 1; }
+[ -s "$SUBS" ] || { echo "no replacement file at $SUBS (a regex, a tab and its replacement per line, kept out of the repository)"; exit 1; }
+STAGE=$(mktemp -d)
+trap 'rm -rf "$STAGE"' EXIT
+mkdir -p "$STAGE/supplement" "$(dirname "$OUT")"
+git archive HEAD ways paper experiments/hallucination_case.py experiments/common.py requirements.txt pyproject.toml LICENSE \
+    | tar -x -C "$STAGE/supplement"
+rm -f "$STAGE/supplement/paper/make_anon_zip.sh" "$STAGE/supplement/paper/refs/references.md" \
+    "$STAGE/supplement/paper/results/anon_scan.log"
+python3 - "$STAGE/supplement" "$SUBS" <<'EOF'
+import re
+import sys
+from pathlib import Path
+
+root = Path(sys.argv[1])
+subs = [(r"(Copyright \(c\) \d{4}) .+", r"\1 Anonymous authors")]
+for line in Path(sys.argv[2]).read_text().splitlines():
+    if line.strip():
+        a, b = line.split("\t", 1)
+        subs.append((a, b))
+for p in root.rglob("*"):
+    if p.is_file() and (p.suffix in {".py", ".md", ".toml", ".txt", ".json", ".sh", ".cfg", ".csv"} or p.name == "LICENSE"):
+        t = p.read_text(errors="replace")
+        n = t
+        for a, b in subs:
+            n = re.sub(a, b, n)
+        if n != t:
+            p.write_text(n)
+EOF
+(cd "$STAGE" && rm -f out.zip && zip -q -X -r out.zip supplement)
+python3 -c "import sys, tomllib; tomllib.load(open(sys.argv[1], 'rb'))" "$STAGE/supplement/pyproject.toml"
+cp "$STAGE/out.zip" "$OUT"
+OUT_ABS="$(cd "$(dirname "$OUT")" && pwd)/$(basename "$OUT")"
+LOG=paper/results/anon_scan.log
+{
+  echo "anonymised archive built from $(git rev-parse --short HEAD), $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  echo "files: $(unzip -Z1 "$OUT" | grep -vc '/$')"
+  echo "sha256: $(sha256sum "$OUT_ABS" | cut -d' ' -f1)"
+  echo "scan of every file in the archive, case-insensitive, for these patterns:"
+} > "$LOG"
+SCAN="$STAGE/scan"
+mkdir -p "$SCAN" && (cd "$SCAN" && unzip -q "$OUT_ABS")
+find "$SCAN" -name '*.gz' | while read -r f; do gzip -dc "$f" > "$f.scan.txt"; done
+echo "gzip members decompressed for the scan: $(find "$SCAN" -name '*.gz' | wc -l)" >> "$LOG"
+FOUND=0
+scan() {
+  n=$(grep -rIil -- "$1" "$SCAN" | wc -l)
+  echo "  $2: $n files" >> "$LOG"
+  [ "$n" -eq 0 ] || { FOUND=1; grep -rIil -- "$1" "$SCAN" | sed "s#$SCAN/#    #" >> "$LOG"; }
+}
+i=0
+while IFS= read -r pat; do
+  [ -n "$pat" ] || continue
+  i=$((i + 1))
+  scan "$pat" "private pattern $i"
+done < "$PRIVATE"
+if [ "$FOUND" -eq 0 ]; then echo "result: clean" >> "$LOG"; else echo "result: NOT clean" >> "$LOG"; fi
+cat "$LOG"
+[ "$FOUND" -eq 0 ]
