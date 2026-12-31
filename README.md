@@ -857,10 +857,11 @@ commands a workflow would run are `make test` and `make lint`.
   those runs. The next run of each script writes a new one.
 * `scripts/reproduce_clean_env.sh` builds a fresh venv, installs only `requirements.txt`, runs the
   tests, imports every third-party module the code uses, and records what loaded. It passed for
-  both torch builds. CPU: 86 tests, 16 claimed packages, 61 distributions loaded, 84 versions in
-  `provenance/requirements-lock.txt`. CUDA 12.8 on the GPU above: 96 tests, 64 loaded, 103 versions
-  in `provenance/requirements-lock-cu128.txt`. The comparison of the original path with 0.4.1 runs
-  on its own (`make test-default-path`).
+  both torch builds on the 1.1.0 release. CPU: 122 tests, 16 claimed packages, 60 distributions
+  loaded, 84 versions in `provenance/requirements-lock.txt`. CUDA 12.8 on the GPU above: 137 tests,
+  63 loaded, 103 versions in `provenance/requirements-lock-cu128.txt`. The comparison of the
+  original path with 0.4.1 runs on its own (`make test-default-path`), and passed on the CPU and the
+  GPU, white box and black box.
 
 </details>
 

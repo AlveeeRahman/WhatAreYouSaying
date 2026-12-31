@@ -199,3 +199,18 @@ picks anyway, because older releases of matplotlib and pandas do not allow numpy
 5.0 needs huggingface_hub 1.3. The run after word sources were added failed one test: transformers 5.0.0's
 Moonshine encoder returns no attention mask, which word sources read. The backend now also passes the
 input mask, which 5.0.0 reads in the decoder, and the run passed.
+
+## 7. Version 1.1.0: the same checks on the release
+
+Run on 2026-12-30 on a separate checkout of the tag `v1.1.0` (commit `9cedcc0`), Python 3.12.3, one
+NVIDIA RTX 4000 Ada.
+
+| check | result |
+|---|---|
+| `TORCH_INDEX=cpu scripts/reproduce_clean_env.sh` | passed: 122 tests, 16 claimed packages, 60 distributions loaded (3.8x), 84 versions in `provenance/requirements-lock.txt` |
+| `TORCH_INDEX=cu128 scripts/reproduce_clean_env.sh` on the GPU, torch 2.11.0+cu128 | passed: 135 tests, 63 loaded (3.9x), 103 versions in `provenance/requirements-lock-cu128.txt`. The 2 tests of `tests/test_openai_compat.py` were skipped because `WAYS_DATA` was set but empty, which that file read as a folder path. Run again with the data folder given, both passed, so 137 in all. The file now treats an empty `WAYS_DATA` as unset, as the other test files do |
+| the original path against 0.4.1 (`make test-default-path`), CPU and GPU, white box and black box | 4 passed |
+
+The long-form tests of issue #15 are among the GPU tests: the fallback on real speech with a seed
+that repeats it, and the scan that ranks 8 planted words first with whisper-tiny and whisper-base.
+
