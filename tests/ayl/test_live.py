@@ -95,7 +95,7 @@ FAKE_MIC = (
 
 
 def test_card_test_through_the_microphone_class_saves_nothing(monkeypatch, capsys):
-    answers = iter(["", "three"])
+    answers = iter(["yes", "", "three"])
     no_writes_or_network(monkeypatch)
     rep = live.card_test(rounds=1, seed=3, do_explain=False, inp=lambda *_: next(answers), mic_cmd=[sys.executable, "-c", FAKE_MIC], pause=None)
     out = capsys.readouterr().out
@@ -107,7 +107,7 @@ def test_summary_out_holds_numbers_only(monkeypatch, tmp_path, capsys):
     import json
 
     target = tmp_path / "summary.json"
-    answers = iter(["", "two"])
+    answers = iter(["yes", "", "two"])
     no_writes_or_network(monkeypatch, allowed=[target])
     live.card_test(rounds=1, seed=4, do_explain=False, summary_out=str(target), inp=lambda *_: next(answers), mic_cmd=[sys.executable, "-c", FAKE_MIC], pause=None)
     assert "Only the numbers you asked for" in capsys.readouterr().out
@@ -123,3 +123,36 @@ def test_summary_out_holds_numbers_only(monkeypatch, tmp_path, capsys):
             for x in v:
                 yield from strings(x)
     assert set(strings(d)) <= set(live.CARDS) | {"latency", "duration", "f0_st", "loudness_db"}
+
+
+def test_card_test_stops_without_consent(monkeypatch, capsys):
+    no_writes_or_network(monkeypatch)
+    rep = live.card_test(rounds=1, seed=5, do_explain=False, inp=lambda *_: "no", mic_cmd=[sys.executable, "-c", FAKE_MIC], pause=None)
+    assert rep is None
+    assert "Nothing was recorded" in capsys.readouterr().out
+
+
+def test_slow_answers_are_captured_whole():
+    """An answer that starts 3.5 s after the question and lasts 0.4 s is captured to its end, not cut off."""
+    from ayl.measure import measure_answer
+
+    rng = np.random.default_rng(0)
+    n = int(12 * live.SR)
+    stream = (rng.standard_normal(n) * 1e-3).astype(np.float32)
+    q = int(1.0 * live.SR)
+    t = np.arange(int(0.4 * live.SR)) / live.SR
+    s0 = q + int(3.5 * live.SR)
+    stream[s0 : s0 + len(t)] += (0.3 * np.sin(2 * np.pi * 150 * t) * np.hanning(len(t))).astype(np.float32)
+    x = live.capture_answer(lambda a, b: stream[a:b], q)
+    a = measure_answer(x, live.SR, live.PRE_S)
+    assert a is not None
+    assert abs(a.latency - 3.5) < 0.05 and abs(a.duration - 0.4) < 0.1
+
+
+def test_level_is_read_over_the_answer_only():
+    """A short answer recorded about 30 dB over the background reads near 30 dB, not lower."""
+    rng = np.random.default_rng(1)
+    noise = (rng.standard_normal(int(0.25 * live.SR)) * 0.01).astype(np.float32)
+    t = np.arange(int(0.25 * live.SR)) / live.SR
+    speech = (0.01 * 10 ** (30 / 20) * np.sqrt(2) * np.sin(2 * np.pi * 150 * t)).astype(np.float32)
+    assert abs(live.snr_check(noise, speech) - 30) < 3

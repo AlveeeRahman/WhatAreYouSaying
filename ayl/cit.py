@@ -105,7 +105,7 @@ class Result:
 def compare(trials, item, boot=2000, perm=5000, seed=0):
     """Standardised differences between the answers to item and the answers to every other item."""
     ok, vals = _values(trials)
-    lab = np.array([t.item == item for t in ok])
+    lab = np.array([t.item == item for t in ok], dtype=bool)
     rng = np.random.default_rng(seed)
     out = []
     for m in MEASURES:
@@ -114,13 +114,13 @@ def compare(trials, item, boot=2000, perm=5000, seed=0):
         d = _d(a, b)
         bs = []
         ia, ib = np.where(lab)[0], np.where(~lab)[0]
-        for _ in range(boot):
+        for _ in range(boot if len(ia) and len(ib) else 0):
             bs.append(_d(v[rng.choice(ia, len(ia))], v[rng.choice(ib, len(ib))]))
         bs = np.array(bs)
         bs = bs[np.isfinite(bs)]
         ci = (float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))) if len(bs) else (np.nan, np.nan)
         hits = 0
-        for _ in range(perm):
+        for _ in range(perm if len(ia) and len(ib) else 0):
             s = rng.permutation(lab)
             dp = _d(v[s], v[~s])
             hits += bool(np.isfinite(dp) and np.isfinite(d) and dp >= d)
