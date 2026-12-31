@@ -9,6 +9,7 @@ from ayl import __version__
 def build_parser():
     p = argparse.ArgumentParser(
         prog="ayl",
+        epilog="The same commands run as `ways ayl ...`. Python: `from ayl.live import card_test`.",
         description="Within-speaker voice and timing measures for a spoken concealed-information test. A research tool: "
         "it reports differences with their uncertainty, never a verdict, and saves nothing by default.",
     )

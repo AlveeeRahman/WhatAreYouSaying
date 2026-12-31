@@ -10,3 +10,10 @@ def test_info_runs(capsys):
 
 def test_version():
     assert __version__.startswith("0.1")
+
+
+def test_ways_ayl_runs_the_ayl_commands(capsys):
+    from ways.cli import main as ways_main
+
+    assert ways_main(["ayl", "info"]) == 0
+    assert "keeps audio in memory only" in capsys.readouterr().out
