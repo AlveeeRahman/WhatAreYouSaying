@@ -15,9 +15,3 @@ claude.md
 docs-src/_build/
 logs/
 dist/
-experiments/results/ayl-cues/*.pt
-experiments/results/ayl-cues/*.tmp
-experiments/results/ayl-cues-tiny/
-experiments/results/ayl-cues-large/*.pt
-experiments/results/ayl-cues-large/*.tmp
-experiments/results/ayl-cues-large-tiny/

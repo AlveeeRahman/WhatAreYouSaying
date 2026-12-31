@@ -15,10 +15,6 @@
   ways aud-cam clip.wav --backend hf-whisper=openai/whisper-base --aadd --granular --out out/clip
   ways quality clip.wav                      # AADD v3 degradation timeline, 20 ms
   ways latent clip.wav --backend hf-whisper --model openai/whisper-base --aadd --figure --out out/
-
-Are You Lying features (pip install "whatareyousaying[ayl]"), the same commands as `ayl`:
-  ways ayl info                              # what AYL measures and what it keeps (nothing)
-  ways ayl card-test --rounds 20             # the spoken card test from the microphone, in memory
 """
 import argparse
 import json
@@ -401,24 +397,12 @@ def cmd_quality(a):
         np.save(a.out, probs)
 
 
-def _ayl(argv):
-    """`ways ayl ...` runs the Are You Lying features, which ship in the `ayl` package of this distribution."""
-    try:
-        from ayl.cli import main as ayl_main
-    except ImportError as e:
-        raise SystemExit("ways ayl: the Are You Lying features need the ayl extra: pip install \"whatareyousaying[ayl]\"") from e
-    return ayl_main(argv)
-
-
 def main(argv=None):
     import sys
 
     args = sys.argv[1:] if argv is None else list(argv)
-    if args[:1] == ["ayl"]:
-        return _ayl(args[1:])
     p = argparse.ArgumentParser(prog="ways", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("ayl", help="Are You Lying features: the spoken card test and its measures (see `ways ayl --help`)")
     e = sub.add_parser("explain", help="per-token erasure attribution for one clip")
     e.add_argument("audio")
     e.add_argument("--backend", default="hf-whisper", choices=["hf-whisper", "hf-moonshine", "openai-compat"])

@@ -17,14 +17,14 @@ Every step has a final status. The ones not done in full come first.
 | A2. Fix 3 described as a measurement | done, no change needed | `b3db092` |
 | A3. Full check list at one head | done at `cea2a9a` | progress file, `logs/study/checks-A3/` (local) |
 | A6. Branch deleted, release files rebuilt | done. Wheel sha256 `ac12086a20b5978e373fe86e425a4221b733afd971f52856767a89effe4e468d`, sdist `2ae0118e421c36e51ad1e4000061098f37846167e5296fd87af981f5112d6134`, in the draft release v1.0.0, no tag | `d6c9171` |
-| B1. `waysV2` with `research/ayl` merged | done, all 8 ayl files present with the same blobs, `research/ayl` deleted | `b56e120` |
+| B1. `waysV2` with the earlier text branch merged | done, all 8 text files present with the same blobs, the earlier text branch deleted | `b56e120` |
 | B2. Study code outside the package | done. `git diff d6c9171 HEAD -- ways tests pyproject.toml` is empty | `892150d` |
 | M1. Exact Shapley values and interactions | done | `paper/study/game.py`, `8547c0a` |
 | M2. Delete, filler, mask | done, every test runs under each operator in its own Holm family | `game.py`, `6c7ecd5` |
 | M3. Silence, matched noise, another utterance | done | `paper/study/rq1.py` |
 | M4. Generated benchmark | done: 184 dev and 192 test recordings, split by speaker, same bytes on a rebuild | `paper/study/bench.py`, `981c851`, manifest `69cd82a` |
-| M5. Length confound in ayl | done: length and position strata and covariate models fitted on dev, applied to test | `paper/study/tables_rq2.py`, `f4468af`, `1a59653` |
-| M6. Source (c) in ayl | done | `paper/study/text.py`, `2b95c58` |
+| M5. Length confound in text | done: length and position strata and covariate models fitted on dev, applied to test | `paper/study/tables_rq2.py`, `f4468af`, `1a59653` |
+| M6. Source (c) in text | done | `paper/study/text.py`, `2b95c58` |
 | S1. Pre-registration before any test result | done. Frozen at `58bf84c` (02:59 on 26 Dec), SHA-256 `19aec650879afa253e1b20290b34aa01b3591217a48e43480717e99e3ea326d7`. The first test result is `4577dda` (03:23) | `paper/prereg.md` |
 | S2. RQ1 speech on the test split | done: all four Whisper models scored once from clean commits, AUROC and AP per class with 95% intervals over recordings. whisper-base and whisper-small had invented words in too few test recordings (4 and 3) for the tests, as the pre-registration allows | decodes `4577dda`, scores tiny `0b89844`, base `42f3d96`, small `a88e051`, large-v3 `959d4d7`, tables `0752ba0`, `paper/results/rq1/test/tables.md` |
 | S5. Holm across the pre-registered tests | done: one family of 38 runnable tests over both questions, 26 hold at 0.05, every test listed in Appendix A of the draft | `0752ba0`, `70f39c1`, `paper/results/tests__test.json` |
@@ -71,7 +71,7 @@ with the text tests in the same family, and no conclusion changed, speech or tex
 holds). Audio from another utterance changes four, each from holding to failing. Source: `paper/results/tests__test.json`,
 `paper/results/rq1/test/tables.md`, Appendix A of `paper/draft.md`.
 
-Text (ayl). On RAGTruth, adding the passages' support to a model of word position and answer length raised the
+Text (text). On RAGTruth, adding the passages' support to a model of word position and answer length raised the
 word-level AUROC for both Qwen3-4B (0.663 to 0.689) and Phi-4-mini (0.663 to 0.712), and it also beat the same model
 with surprisal in place of the passages' support. Those four tests held after Holm. For whole answers the gain was
 larger but less certain. For Qwen3-4B it went from 0.697 to 0.743 with an interval from 0.007 to 0.084, and this is

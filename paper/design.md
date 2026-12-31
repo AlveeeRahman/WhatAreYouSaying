@@ -12,7 +12,7 @@ may change after the pre-registration commit.
   earlier text, the window's own earlier words) separate spoken words from invented, looped and copied
   ones on a held-out split, better than the model's own uncertainty and Whisper's own hallucination
   signals?
-* **RQ2, text (`ayl`).** Does the same three-source design, with the retrieved passages in place of the
+* **RQ2, text (`text`).** Does the same three-source design, with the retrieved passages in place of the
   audio, separate hallucinated from supported tokens and answers of RAG answers, once answer length and
   token position are accounted for?
 
@@ -73,7 +73,7 @@ rotary positions, so deleting tokens moves the later ones.
 | other | the same length of another recording of the same split, by another speaker, chosen by a seed per window |
 
 **Text source A (passages).** delete (primary), filler, and "other": another item's passages of the
-same split, which the ayl pilot ran as "replaced".
+same split, which the text pilot ran as "replaced".
 
 The primary operators are the 1.0.0 ones, so the study measures what WAYS ships. The sensitivity
 analysis changes one operator at a time and recomputes every pre-registered result. A conclusion
@@ -141,7 +141,7 @@ The study takes them from the same teacher-forced full-vocabulary pass as every 
 
 ## 6. Text (RQ2, method fixes 5 and 6)
 
-**Data.** RAGTruth (MIT, word-level hallucination spans, the ayl pilot's set) and HaluEval QA (paired
+**Data.** RAGTruth (MIT, word-level hallucination spans, the text pilot's set) and HaluEval QA (paired
 supported and hallucinated answers to the same question with its knowledge passage). The licence of
 each is read from its repository's licence file before any download and written into the results. A
 dataset that needs a sign-in or accepted terms is skipped and named.

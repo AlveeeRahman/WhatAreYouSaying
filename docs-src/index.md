@@ -77,13 +77,6 @@ results
 
 ```{toctree}
 :hidden:
-:caption: Are You Lying features
-
-AYL card test <ayl>
-```
-
-```{toctree}
-:hidden:
 :caption: Project
 
 Reproducibility <reproducibility-guide>

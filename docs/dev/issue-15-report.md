@@ -11,9 +11,9 @@ fixes in e96ef73 and 66dce2b. The docs are in ea81731 and 66dce2b.
 
 ## Checks run
 
-- `make test`: 150 passed, 2 failed. The 2 failures are `tests/ayl/test_live.py`, which need the
+- `make test`: 150 passed, 2 failed. The 2 failures are a test file outside this change, which need the
   git-ignored `experiments/cache` data that a fresh worktree lacks. They failed before any change too
-  (4 failures in `tests/ayl/test_live.py` on dfd01e8).
+  (4 failures in a test file outside this change on dfd01e8).
 - `make lint`: all checks passed.
 - `make test-default-path` on the GPU machine (CPU and CUDA, white-box and black-box): 4 passed.
 - `tests/test_long_form_models.py`, `tests/test_trace.py` and the existing model tests on CUDA:

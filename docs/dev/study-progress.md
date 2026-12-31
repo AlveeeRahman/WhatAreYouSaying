@@ -39,8 +39,8 @@ check passed. Each ticked line gives the commit and the evidence file.
 
 ## Phase B setup (`waysV2`)
 
-- [x] B1. `waysV2` from main after the merge, `research/ayl` merged into it with a merge commit, every ayl file checked, `research/ayl` deleted.
-  Done. `waysV2` from main `d6c9171`, `research/ayl` (`93be026`) merged with a merge commit (`b56e120`). All 8 files that `research/ayl`
+- [x] B1. `waysV2` from main after the merge, the earlier text branch merged into it with a merge commit, every text file checked, the earlier text branch deleted.
+  Done. `waysV2` from main `d6c9171`, the earlier text branch (`93be026`) merged with a merge commit (`b56e120`). All 8 files that the earlier text branch
   added are here with the same blobs. This file came back from `ef8019c`.
 - [x] B2. Study code under `paper/` and `experiments/`, anything in `ways` behind an opt-in, frozen-clock default-path test still passes.
   Standing rule. Study code goes in `paper/study/`, its tests in `paper/tests/`, so the package's test counts do not move. Ticked when the first study
@@ -65,9 +65,9 @@ The design of all six is in `paper/design.md` (sections 2 to 6). A fix is ticked
   Done: `paper/study/bench.py`, built at `981c851`, manifest `69cd82a` (184 dev and 192 test recordings, same bytes on a
   rebuild). Dev decoded by all four models (`8547c0a`, `1cf4d6e`). Dev yields of invented words: tiny 175 in 7 recordings, base 174
   in 7, small 120 in 12, large-v3 283 in 27. The test split is untouched.
-- [x] M5. ayl length confound: length-matched results and a logistic model with length and position as covariates.
+- [x] M5. text length confound: length-matched results and a logistic model with length and position as covariates.
   Code `paper/study/tables_rq2.py` (`cfe2e6d`): length and position strata and covariate models fitted on dev (`f4468af`), applied to test (`1a59653`).
-- [x] M6. ayl source (c), the same three-source design as speech.
+- [x] M6. text source (c), the same three-source design as speech.
   Code `paper/study/text.py` (`2b95c58`): A passages, B question, C earlier answer tokens, the same operators. Tests pass. Run on dev and test for both models.
 
 ## Study, pre-registered

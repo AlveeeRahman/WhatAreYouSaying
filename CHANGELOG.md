@@ -2,10 +2,7 @@
 
 **Unreleased.** On branch waysV2, not yet in a release.
 
-Three additions for long recordings, from issue #15, and the Are You Lying features inside the toolchain.
-
-- **`ways ayl ...`.** The AYL commands run from `ways` as well as from `ayl`, with a clear message when the `ayl`
-  extra is missing. The docs group the pages into What Are You Saying features and Are You Lying features.
+Three additions for long recordings, from issue #15.
 
 - **Temperature fallback in long-form decoding.** `WhisperBackend.transcribe_long(wav,
   temperature_fallback=True, seed=0)` and `decode_windows` decode with Whisper's rule: temperatures
