@@ -63,16 +63,29 @@ Local Whisper and Moonshine weights, vLLM and llama.cpp servers.
 
 ```{toctree}
 :hidden:
+:caption: What Are You Saying features
 
 install-and-use
 Light mode <light-mode>
 Command line <cli>
 how-it-works
 Tools <tools>
-AYL card test <ayl>
 Backends <backends>
 Figure <figure>
 results
+```
+
+```{toctree}
+:hidden:
+:caption: Are You Lying features
+
+AYL card test <ayl>
+```
+
+```{toctree}
+:hidden:
+:caption: Project
+
 Reproducibility <reproducibility-guide>
 Audit <reproducibility-audit>
 Limitations <limitations>
