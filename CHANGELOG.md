@@ -1,8 +1,8 @@
 # Changelog
 
-**Unreleased.** On branch waysV2, not yet in a release.
+## 1.1.0
 
-Three additions for long recordings, from issue #15.
+2026-12-30. Three additions for long recordings, from issue #15. Nothing from 1.0.0 changes by default.
 
 - **Temperature fallback in long-form decoding.** `WhisperBackend.transcribe_long(wav,
   temperature_fallback=True, seed=0)` and `decode_windows` decode with Whisper's rule: temperatures

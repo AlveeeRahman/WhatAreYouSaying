@@ -9,7 +9,7 @@
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.12%2B-blue.svg" alt="Python 3.12+"></a>
   <a href="requirements.txt"><img src="https://img.shields.io/badge/PyTorch-2.11-EE4C2C.svg" alt="PyTorch 2.11"></a>
   <a href="https://github.com/gertelrina/aadd"><img src="https://img.shields.io/badge/AADD-v3.1-191919.svg" alt="AADD v3.1"></a>
-  <a href="tests/"><img src="https://img.shields.io/badge/tests-96%20passed-brightgreen.svg" alt="tests: 96 passed"></a>
+  <a href="tests/"><img src="https://img.shields.io/badge/tests-122%20passed-brightgreen.svg" alt="tests: 122 passed"></a>
   <a href="provenance/clean_env_run.log"><img src="https://img.shields.io/badge/clean--env%20run-passed-brightgreen.svg" alt="clean-environment run: passed"></a>
   <a href="#reproducibility"><img src="https://img.shields.io/badge/CI-not%20set%20up%20yet-lightgrey.svg" alt="CI: not set up yet"></a>
 </p>
@@ -881,6 +881,9 @@ commands a workflow would run are `make test` and `make lint`.
   the detector-backbone check, clean-environment run, provenance, scoring a given transcript,
   Whisper's earlier text, stretches of long recordings, word sources, the light mode and its test
   clip, and packaging for PyPI as `whatareyousaying`.
+* Done (1.1.0): temperature fallback in long-form decoding with a report for every window, exact
+  replay of one window from a decoding trace, and a whole-file scan that ranks the words with the
+  least audio support and the most support from the earlier text (issue #15).
 * Next: a CI workflow once Actions minutes are available (the test command is fixed), a live vLLM
   transcription run, a larger model on the same clips. Each is open to contributors in
   [docs/help-wanted.md](docs/help-wanted.md).

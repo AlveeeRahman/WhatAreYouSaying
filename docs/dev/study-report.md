@@ -162,4 +162,4 @@ recompute summaries from the committed test scores and run no model.
 
 Section 9, rules. Kept: one author on every commit except that merge commit (see A5), only the two named branches, one change to main, no Actions,
 no token read or logged, one GPU run at a time, public docs in plain English with no em dashes or semicolons, the
-9 ms erasure bug untouched, the two users not named, Hermes not touched.
+9 ms erasure bug untouched, the two users not named, other local projects not touched.
