@@ -256,6 +256,15 @@ was kept at, compression ratio, average log-probability, no-speech probability, 
 prompt ids and the output ids. Without `--fallback` the decode is greedy and gives the same text as
 `transcribe_long` on audio longer than 30 s. In Python, `backend.decode_windows(wav, temperature_fallback=True, seed=0)`.
 
+**Beam search.** `--beam-size 5` decodes every attempt at temperature 0 with beam search of width 5,
+the default of faster-whisper and the rule of OpenAI's whisper. Attempts at a higher temperature still
+sample one sequence, because transformers' long-form generate has no `best_of`. faster-whisper keeps the
+best of 5 samples there, so a sampled window can still differ from its decode. transformers sets the
+beam width to 1 when a window starts sampling and does not set it back, so without a fix every window
+after the first fallback would decode greedily. WAYS sets the width again for each window, and every
+attempt in the report records the width it ran with (`num_beams`). In Python,
+`backend.decode_windows(wav, temperature_fallback=True, seed=0, beam_size=5)`.
+
 **Exact replay of a window.** `ways explain long.wav --trace trace.json --window 3` scores window 3 of a
 decoding trace under teacher forcing. The decoder input is the trace's prompt ids followed by its
 output ids, the audio is the window's span, and only the text tokens of the output are scored.
@@ -289,7 +298,7 @@ sentence over 8 s of pink noise, and the output writes it before the real speech
 take the first 8 ranks with whisper-tiny and with whisper-base (precision at 8 of 1.0).
 
 ```bash
-ways decode long.wav --fallback --seed 0 --trace-out trace.json
+ways decode long.wav --fallback --seed 0 --beam-size 5 --trace-out trace.json
 ways explain long.wav --trace trace.json --window 2 --word-sources --out out/
 ways scan long.wav --trace trace.json --out out/
 ```

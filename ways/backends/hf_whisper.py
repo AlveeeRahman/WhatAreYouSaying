@@ -17,7 +17,8 @@ tokens, so a prompt token is never scored.
 
 Long-form decoding. `transcribe_long` runs transformers' long-form generate. With
 `temperature_fallback=True` it goes through `decode_windows`, which runs the same generate with
-Whisper's temperature fallback and records every window (see `decode_windows`). `transcript_from_ids`
+Whisper's temperature fallback and records every window (see `decode_windows`). `beam_size` decodes
+with beam search at temperature 0, as OpenAI's whisper and faster-whisper do. `transcript_from_ids`
 and `span_features` replay one recorded window exactly (see ways.trace).
 """
 from __future__ import annotations
@@ -85,6 +86,15 @@ class LongForm:
     text: str
     windows: list[DecodedWindow]
     settings: dict
+
+
+def _beams(beam_size: int | None) -> int:
+    """The beam width of a decode: 1 (greedy) for None."""
+    if beam_size is None:
+        return 1
+    if int(beam_size) != beam_size or beam_size < 1:
+        raise ValueError(f"beam_size must be a whole number of at least 1, not {beam_size}")
+    return int(beam_size)
 
 
 def text_compression_ratio(text: str) -> float:
@@ -240,16 +250,18 @@ class WhisperBackend(Backend):
             raise RuntimeError("generate did not return the prompt in front of the transcript. This transformers version is not supported.")
         return self._sequence(prompt, seq[len(prompt):], used, "model", times=times)
 
-    def transcribe_long(self, wav: np.ndarray, temperature_fallback: bool = False, seed: int | None = None) -> str:
+    def transcribe_long(self, wav: np.ndarray, temperature_fallback: bool = False, seed: int | None = None,
+                        beam_size: int | None = None) -> str:
         """Text of audio of any length, decoded as Whisper's long-form mode does: 30 s windows, each
         conditioned on the text decoded before it (condition_on_prev_tokens), greedy, with no
         temperature fallback. Audio of 30 s or less is one window.
 
         temperature_fallback=True decodes with Whisper's temperature fallback instead, through
-        decode_windows (which also reports every window), and seed makes its sampling repeatable."""
+        decode_windows (which also reports every window), and seed makes its sampling repeatable. beam_size
+        above 1 decodes with beam search at temperature 0, also through decode_windows."""
         wav = np.asarray(wav, np.float32)
-        if temperature_fallback or seed is not None:
-            return self.decode_windows(wav, temperature_fallback=temperature_fallback, seed=seed).text
+        if temperature_fallback or seed is not None or _beams(beam_size) > 1:
+            return self.decode_windows(wav, temperature_fallback=temperature_fallback, seed=seed, beam_size=beam_size).text
         if len(wav) <= self.max_seconds * SR:
             return self.transcribe(wav).text
         f = self.proc.feature_extractor(wav, sampling_rate=SR, return_tensors="pt", truncation=False, padding="longest",
@@ -267,7 +279,8 @@ class WhisperBackend(Backend):
 
     def decode_windows(self, wav: np.ndarray, temperature_fallback: bool = False, seed: int | None = None,
                        temperatures: tuple[float, ...] = FALLBACK_TEMPERATURES, compression_ratio_threshold: float = 2.4,
-                       logprob_threshold: float = -1.0, no_speech_threshold: float = 0.6, keep_features: bool = False) -> LongForm:
+                       logprob_threshold: float = -1.0, no_speech_threshold: float = 0.6, keep_features: bool = False,
+                       beam_size: int | None = None) -> LongForm:
         """Long-form decoding of a whole file with a report of every window.
 
         The decoding is transformers' long-form generate (WhisperGenerationMixin.generate with timestamps
@@ -299,6 +312,18 @@ class WhisperBackend(Backend):
         tokens of all windows decode to generate's text and that each window starts where long-form
         seeking puts it, and decode twice with one seed.
 
+        beam_size above 1 decodes every attempt at temperature 0 with beam search of that width, the rule of
+        OpenAI's whisper and faster-whisper (whose default is 5). Attempts at a higher temperature sample one
+        sequence: transformers' long-form generate has no best_of, so the sampled attempts are not the best
+        of several as they are in faster-whisper. The average log-probability of a beam attempt is the
+        beam's sequences_scores, its summed log-probability over its length, which is what transformers
+        compares with logprob_threshold. With beam_size above 1, each attempt records the beam width it ran
+        with (num_beams) and the settings hold beam_size; greedy decodes report what they did before.
+        transformers sets the width to 1 when it starts sampling and does not set it back, so after the
+        first window that falls back every later window would decode greedily. WAYS sets the width again
+        at the start of each window, and tests/test_trace.py checks that every temperature-0 attempt of
+        every window ran with beam_size beams. beam_size None or 1 is greedy decoding, unchanged.
+
         keep_features=True keeps each window's encoder input in DecodedWindow.features."""
         from transformers.models.whisper.generation_whisper import WhisperNoSpeechDetection, _get_attr_from_logit_processors
 
@@ -316,7 +341,9 @@ class WhisperBackend(Backend):
             needs, skip = orig_need(seek_sequence, seek_outputs, index, logits_processor, generation_config, vocab_size, temperature)
             out = seek_outputs[index]
             lp = None
-            if isinstance(out, dict) and out.get("scores") is not None:
+            if isinstance(out, dict) and out.get("sequences_scores") is not None:
+                lp = float(out["sequences_scores"])
+            elif isinstance(out, dict) and out.get("scores") is not None:
                 lp = float(m._retrieve_avg_logprobs(out["scores"], seek_sequence, temperature or 0.0))
             nsp = None
             if generation_config.no_speech_threshold is not None:
@@ -324,6 +351,8 @@ class WhisperBackend(Backend):
             windows[-1].attempts.append(dict(temperature=float(temperature or 0.0), compression_ratio=text_compression_ratio(text_of(seek_sequence)),
                                              avg_logprob=lp, no_speech_prob=nsp, fallback=bool(needs), skipped=bool(skip),
                                              output_ids=[int(t) for t in seek_sequence if int(t) != self.eot]))
+            if beams > 1:
+                windows[-1].attempts[-1]["num_beams"] = int(generation_config.num_beams or 1)
             return needs, skip
 
         def with_fallback(**kw):
@@ -332,6 +361,8 @@ class WhisperBackend(Backend):
                                          prompt_ids=[int(t) for t in kw["decoder_input_ids"][0]], output_ids=[], temperature=0.0,
                                          compression_ratio=None, avg_logprob=None, no_speech_prob=None, kept=0,
                                          features=kw["segment_input"][:1].detach().cpu().clone() if keep_features else None))
+            if beams > 1:
+                kw["generation_config"].num_beams = beams
             result = orig_fallback(**kw)
             w, last = windows[-1], windows[-1].attempts[-1]
             w.output_ids = [int(t) for t in result[0][0]]
@@ -351,7 +382,12 @@ class WhisperBackend(Backend):
         orig_fallback, orig_need, orig_segment = m.generate_with_fallback, m._need_fallback, m._retrieve_segment
         kw = dict(language=self.language, task="transcribe", return_timestamps=True, condition_on_prev_tokens=True,
                   return_dict_in_generate=True, output_scores=True)
+        beams = _beams(beam_size)
+        if beams > 1:
+            kw.update(num_beams=beams)
         settings = dict(temperature_fallback=bool(temperature_fallback), seed=seed)
+        if beams > 1:
+            settings.update(beam_size=beams)
         if temperature_fallback:
             kw.update(temperature=tuple(float(t) for t in temperatures), compression_ratio_threshold=float(compression_ratio_threshold),
                       logprob_threshold=float(logprob_threshold), no_speech_threshold=float(no_speech_threshold))

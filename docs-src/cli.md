@@ -124,6 +124,7 @@ ways decode long.wav --fallback --seed 0 --trace-out trace.json
 | `--trace` | | print the windows of this trace instead of decoding |
 | `--fallback` | off | Whisper's temperature fallback: 0.0, 0.2, 0.4, 0.6, 0.8 and 1.0 in turn. Without it the decode is greedy |
 | `--seed` | | seed of the fallback's sampling, so the same seed gives the same output |
+| `--beam-size` | | beam search of this width for every attempt at temperature 0, as faster-whisper (default 5) and OpenAI's whisper decode. Without it the temperature-0 attempts are greedy |
 | `--compression-ratio-threshold` | `2.4` | with `--fallback`: decode again when the compression ratio (zlib over the text) is above this |
 | `--logprob-threshold` | `-1.0` | with `--fallback`: decode again when the average log-probability is below this |
 | `--no-speech-threshold` | `0.6` | with `--fallback`: skip the window as silence when its no-speech probability is above this and its log-probability is below the log-probability threshold |
