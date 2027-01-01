@@ -10,6 +10,7 @@
   ways explain long.wav --trace trace.json --window 3 --word-sources --out out/   # replay one window of a decoding trace exactly
   ways decode long.wav --fallback --seed 0 --trace-out trace.json   # long-form decoding with temperature fallback, every window reported
   ways scan long.wav --fallback --seed 0 --out out/   # every window's word sources, words ranked by earlier-text over audio support
+  ways decode long.wav --fallback --seed 0 --beam-size 5   # the same, with beam search at temperature 0 as faster-whisper decodes
   ways tools                                 # the registered tools; --schema prints their JSON schemas
   ways sound-token clip.wav --backend hf-whisper=openai/whisper-base --backend hf-moonshine=UsefulSensors/moonshine-base --aadd --out out/clip
   ways aud-cam clip.wav --backend hf-whisper=openai/whisper-base --aadd --granular --out out/clip
@@ -218,9 +219,19 @@ def _print_sources(words):
         print(f"  {w['word'][:16]:16} {w['surprisal']:9.2f} {w['d_audio']:8.2f} {prev:>12} {w['d_own_text']:13.2f}")
 
 
+def _beam_width(v: str) -> int:
+    try:
+        n = int(v)
+    except ValueError:
+        n = 0
+    if n < 1:
+        raise argparse.ArgumentTypeError(f"the beam width is a whole number of at least 1, not {v!r}")
+    return n
+
+
 def _fallback_args(a) -> dict:
     return dict(temperature_fallback=a.fallback, seed=a.seed, compression_ratio_threshold=a.compression_ratio_threshold,
-                logprob_threshold=a.logprob_threshold, no_speech_threshold=a.no_speech_threshold)
+                logprob_threshold=a.logprob_threshold, no_speech_threshold=a.no_speech_threshold, beam_size=a.beam_size)
 
 
 def _long_form_trace(a, be, wav):
@@ -228,8 +239,8 @@ def _long_form_trace(a, be, wav):
     from .trace import from_long_form, load
 
     if getattr(a, "trace", None):
-        if a.fallback or a.seed is not None:
-            raise SystemExit(f"ways {a.cmd}: --trace gives the windows, so --fallback and --seed do not apply")
+        if a.fallback or a.seed is not None or a.beam_size is not None:
+            raise SystemExit(f"ways {a.cmd}: --trace gives the windows, so --fallback, --seed and --beam-size do not apply")
         return load(a.trace)
     lf = be.decode_windows(wav, **_fallback_args(a))
     return from_long_form(lf, model=be.model_id, audio=Path(a.audio).name, wav=wav)
@@ -444,6 +455,8 @@ def main(argv=None):
         d.add_argument("--trace", default=None, help="use the windows of this decoding trace instead of decoding")
         d.add_argument("--fallback", action="store_true", help="Whisper's temperature fallback (0.0, 0.2, ... 1.0), greedy without it")
         d.add_argument("--seed", type=int, default=None, help="seed for the sampling of the fallback")
+        d.add_argument("--beam-size", type=_beam_width, default=None,
+                       help="beam search of this width at temperature 0 (faster-whisper's default is 5), greedy without it")
         d.add_argument("--compression-ratio-threshold", type=float, default=2.4, help="with --fallback, default 2.4")
         d.add_argument("--logprob-threshold", type=float, default=-1.0, help="with --fallback, default -1.0")
         d.add_argument("--no-speech-threshold", type=float, default=0.6, help="with --fallback, default 0.6")

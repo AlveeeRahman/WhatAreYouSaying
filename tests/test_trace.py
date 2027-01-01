@@ -107,6 +107,60 @@ def test_without_fallback_the_decode_is_greedy_and_the_same_as_transcribe_long(d
     assert not any(k in be.model.__dict__ for k in ("generate_with_fallback", "_need_fallback", "_retrieve_segment", "_retrieve_compression_ratio"))
 
 
+def _long_form_text(be, wav, **kw):
+    """transformers' long-form generate called directly, with nothing of WAYS in between."""
+    f = be.long_form_features(wav)
+    with torch.no_grad():
+        out = be.model.generate(f.input_features, attention_mask=f.attention_mask, language="en", task="transcribe", return_timestamps=True,
+                                condition_on_prev_tokens=True, **kw)
+    seq = out["sequences"] if isinstance(out, dict) else out
+    return be.proc.tokenizer.decode(seq[0], skip_special_tokens=True).strip()
+
+
+def test_beam_search_is_transformers_beam_decode_and_width_one_is_the_greedy_decode():
+    be = _long_form_whisper()
+    wav = _noise(65.0, seed=6)
+    beam = be.decode_windows(wav, beam_size=3)
+    assert len(beam.windows) >= 2 and beam.settings == dict(temperature_fallback=False, seed=None, beam_size=3)
+    assert all(len(w.attempts) == 1 and w.attempts[0]["num_beams"] == 3 for w in beam.windows)
+    assert beam.text == _long_form_text(be, wav, num_beams=3) == be.transcribe_long(wav, beam_size=3)
+    greedy, one = be.decode_windows(wav), be.decode_windows(wav, beam_size=1)
+    assert one.settings == greedy.settings and [w.attempts for w in one.windows] == [w.attempts for w in greedy.windows] and one.text == greedy.text
+    assert "num_beams" not in greedy.windows[0].attempts[0] and "beam_size" not in greedy.settings
+    for bad in (0, -2, 2.5):
+        with pytest.raises(ValueError, match="beam_size must be a whole number"):
+            be.decode_windows(wav, beam_size=bad)
+
+
+def test_beam_search_keeps_its_width_in_every_window_after_a_fallback():
+    """transformers sets num_beams to 1 when a window starts sampling and does not set it back. Without
+    WAYS setting it again, every window after the first fallback would run its temperature-0 attempt greedily."""
+    be = _long_form_whisper()
+    wav = _noise(65.0)
+    runs = [be.decode_windows(wav, temperature_fallback=True, seed=11, logprob_threshold=0.0, beam_size=3) for _ in range(2)]
+    lf = runs[0]
+    assert len(lf.windows) >= 2 and lf.windows[0].temperature > 0.0
+    for w in lf.windows:
+        assert [t["num_beams"] for t in w.attempts] == [3 if t["temperature"] == 0.0 else 1 for t in w.attempts]
+        assert w.attempts[0]["temperature"] == 0.0 and len(w.attempts) > 1
+        assert all(t["no_speech_prob"] is None or 0.0 <= t["no_speech_prob"] <= 1.0 for t in w.attempts)
+    assert lf.settings["beam_size"] == 3 and lf.settings["temperature_fallback"]
+    assert [w.attempts for w in runs[0].windows] == [w.attempts for w in runs[1].windows] and runs[0].text == runs[1].text
+
+
+def test_a_beam_attempt_reports_the_log_probability_its_decision_used():
+    be = _long_form_whisper()
+    wav = _noise(40.0, seed=3)
+    for thresholds in (dict(logprob_threshold=0.0), dict(compression_ratio_threshold=1.0), dict(), dict(logprob_threshold=-50.0)):
+        lf = be.decode_windows(wav, temperature_fallback=True, seed=0, beam_size=2, **thresholds)
+        crt, lpt, nst = (lf.settings[k] for k in ("compression_ratio_threshold", "logprob_threshold", "no_speech_threshold"))
+        for w in lf.windows:
+            for t in w.attempts:
+                silent = t["no_speech_prob"] > nst and t["avg_logprob"] < lpt
+                assert t["skipped"] == silent
+                assert t["fallback"] == ((t["compression_ratio"] > crt or t["avg_logprob"] < lpt) and not silent)
+
+
 def test_windows_follow_long_form_seeking_and_carry_the_earlier_text(decoded):
     be, wav, (a, _), _, greedy = decoded
     for lf in (a, greedy):
@@ -355,8 +409,15 @@ def test_the_cli_replays_a_trace_window_and_scans_a_trace(tmp_path, monkeypatch,
                           (["--trace", str(tmp_path / "t.json"), "--window", "9"], "window 9 is not in this trace")):
         with pytest.raises(SystemExit, match=message):
             main(["explain", str(tmp_path / "long.wav"), *args, "--out", str(tmp_path / "x")])
-    with pytest.raises(SystemExit, match="--fallback and --seed do not apply"):
+    with pytest.raises(SystemExit, match="--fallback, --seed and --beam-size do not apply"):
         main(["scan", str(tmp_path / "long.wav"), "--trace", str(tmp_path / "t.json"), "--seed", "2"])
+    with pytest.raises(SystemExit, match="--fallback, --seed and --beam-size do not apply"):
+        main(["decode", str(tmp_path / "long.wav"), "--trace", str(tmp_path / "t.json"), "--beam-size", "5"])
+    main(["decode", str(tmp_path / "long.wav"), "--beam-size", "2", "--trace-out", str(tmp_path / "b.json")])
+    b = load(tmp_path / "b.json")
+    assert b.decoding["beam_size"] == 2 and all(x.extra["attempts"][0]["num_beams"] == 2 for x in b.windows)
+    with pytest.raises(SystemExit):
+        main(["decode", str(tmp_path / "long.wav"), "--beam-size", "0"])
 
 
 def test_the_cli_replays_a_single_window_case_on_its_own_audio(tmp_path, monkeypatch):
